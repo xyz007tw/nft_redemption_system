@@ -419,6 +419,76 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 4B. 斗內支持 × 全球百站廣告協播回饋專區（取代原眾籌區塊） */}
+      <section
+        id="donate-support"
+        className="w-full max-w-6xl px-4 sm:px-6 py-20 border-t border-white/10 scroll-mt-24"
+      >
+        <div className="rounded-3xl bg-gradient-to-br from-rose-950/60 via-slate-900 to-purple-950/60 border border-rose-400/35 p-8 sm:p-12 shadow-[0_0_50px_rgba(244,63,94,0.18)] relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-rose-500/20 rounded-full blur-[100px] pointer-events-none" />
+          <div className="relative z-10 text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-black tracking-wide mb-4">
+              {isChinese ? '💖 斗內一下・回您一把｜取代傳統眾籌的即時回饋計畫' : '💖 DONATE & GET INSTANT GLOBAL EXPOSURE'}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">
+              {isChinese
+                ? '支持 AI 研發，系統 0 秒回饋您「24H 全球百站廣告協播」'
+                : 'Support AI R&D & Unlock 24/7 Global Ad Broadcasting Instantly'}
+            </h2>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+              {isChinese
+                ? '不必再等漫長眾籌期！只要隨手斗內支持總工程師 SEN 持續開發免費 AI-SKILLS，系統立即回饋超好用的「萬商自助廣告系統」，讓您的品牌、副業或推薦連結在全球多語系站群 24 小時自動曝光。'
+                : 'Skip waiting for crowdfunding. Sponsor our AI R&D and instantly receive automated global ad placements across our multilingual network — with 100% of your donation counting toward your affiliate tier.'}
+            </p>
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div className="rounded-2xl bg-black/35 border border-white/10 p-6">
+              <div className="text-2xl mb-3">☕</div>
+              <h3 className="text-lg font-black text-white mb-2">
+                {isChinese ? '$3+ 隨喜請喝珍奶' : '$3+ Buy Us a Boba'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {isChinese
+                  ? '純支持總工程師持續打造零門檻 AI 工具，金額 100% 計入您個人的「級差升等累積業績」，輕鬆累積升級資格。'
+                  : 'Pure community support for free AI tools — 100% counts toward your personal affiliate tier qualification.'}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-black/35 border border-rose-400/40 p-6">
+              <div className="text-2xl mb-3">🚀</div>
+              <h3 className="text-lg font-black text-rose-200 mb-2">
+                {isChinese ? '$15 起・0 秒開通萬商廣告' : '$15+ Instant Ad Studio'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {isChinese
+                  ? '付款完成 0 秒自動寄發專屬帳號密碼，立即自助上架多語系廣告卡，在全球站群協播曝光 30 天起！'
+                  : 'Zero-second automated account activation after checkout — publish multilingual ad cards across our global sites immediately.'}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-black/35 border border-white/10 p-6">
+              <div className="text-2xl mb-3">👑</div>
+              <h3 className="text-lg font-black text-amber-200 mb-2">
+                {isChinese ? '3x～50x 霸屏曝光權重' : '3x–50x Priority Exposure'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {isChinese
+                  ? '從百站常駐型到萬商至尊型皆可自由選擇，支援信用卡（PayUni）、PayPal 與 USDT，一次斗內立刻啟動。'
+                  : 'Flexible tiers from Resident to Supreme placement. Supports Card (PayUni), PayPal, and USDT with instant activation.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/sponsor"
+              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-black text-base sm:text-lg shadow-[0_0_30px_rgba(244,63,94,0.45)] transition-all transform hover:scale-105"
+            >
+              {isChinese ? '💖 立即前往斗內支持・開啟全球曝光 →' : '💖 Go to Donate & Sponsor Hub →'}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Agency 客製建置與需求單專區 */}
       <VideoShoppableSection />
 

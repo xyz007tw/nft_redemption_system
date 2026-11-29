@@ -314,22 +314,22 @@ export default function ChatWidget() {
           </div>
         )}
 
-        {/* AI 頂配教材 Floating Pill (位於 AI 客服正上方) */}
+        {/* 斗內支持 Floating Pill (位於 AI 客服正上方，取代原 AI 頂配教材鈕) */}
         {!isOpen && (
           <a
-            href="/#tutor-courses"
-            onClick={(e) => handleJumpToSection(e, 'tutor-courses')}
-            className="group flex items-center gap-2 bg-gradient-to-r from-amber-500 via-emerald-500 to-cyan-500 hover:from-amber-400 hover:to-cyan-400 text-black font-black px-4 py-2.5 rounded-full shadow-[0_0_25px_rgba(16,185,129,0.6)] border border-white/40 hover:scale-105 transition-all duration-300 text-sm whitespace-nowrap"
+            href="/#donate-support"
+            onClick={(e) => handleJumpToSection(e, 'donate-support')}
+            className="group flex items-center gap-2 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-black px-4 py-2.5 rounded-full shadow-[0_0_25px_rgba(244,63,94,0.6)] border border-white/40 hover:scale-105 transition-all duration-300 text-sm whitespace-nowrap"
           >
-            <span className="text-base">🎓</span>
+            <span className="text-base">💖</span>
             <span>
-              {lang === 'zh-TW' ? 'AI頂配教材' :
-               lang === 'zh-CN' ? 'AI顶配教材' :
-               lang === 'ja-JP' ? 'AIマスター教材' :
-               lang === 'ko-KR' ? 'AI 마스터 교재' :
-               lang === 'vi-VN' ? 'Giáo trình AI' :
-               lang === 'id-ID' ? 'Kursus Master AI' :
-               'AI Master Courses'}
+              {lang === 'zh-TW' ? '斗內支持' :
+               lang === 'zh-CN' ? '斗内支持' :
+               lang === 'ja-JP' ? '支援・寄付' :
+               lang === 'ko-KR' ? '후원하기' :
+               lang === 'vi-VN' ? 'Ủng hộ & Tài trợ' :
+               lang === 'id-ID' ? 'Donasi & Sponsor' :
+               'Donate & Sponsor'}
             </span>
           </a>
         )}
@@ -520,21 +520,21 @@ export default function ChatWidget() {
 
         {/* 底部橫向三合一導覽列 */}
         <div className="bg-slate-950/95 backdrop-blur-xl border-t border-white/15 px-2.5 py-2 shadow-[0_-4px_25px_rgba(0,0,0,0.65)] grid grid-cols-3 gap-2">
-          {/* 左：AI 頂配教材 */}
+          {/* 左：斗內支持 */}
           <a
-            href="/#tutor-courses"
-            onClick={(e) => handleJumpToSection(e, 'tutor-courses')}
-            className="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-gradient-to-r from-amber-500 via-emerald-500 to-cyan-500 text-slate-950 font-black text-xs shadow-md whitespace-nowrap"
+            href="/#donate-support"
+            onClick={(e) => handleJumpToSection(e, 'donate-support')}
+            className="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-black text-xs shadow-md whitespace-nowrap"
           >
-            <span>🎓</span>
+            <span>💖</span>
             <span>
-              {lang === 'zh-TW' ? 'AI頂配教材' :
-               lang === 'zh-CN' ? 'AI顶配教材' :
-               lang === 'ja-JP' ? 'AI教材' :
-               lang === 'ko-KR' ? 'AI교재' :
-               lang === 'vi-VN' ? 'Giáo trình' :
-               lang === 'id-ID' ? 'Kursus AI' :
-               'AI Courses'}
+              {lang === 'zh-TW' ? '斗內支持' :
+               lang === 'zh-CN' ? '斗内支持' :
+               lang === 'ja-JP' ? '支援・寄付' :
+               lang === 'ko-KR' ? '후원하기' :
+               lang === 'vi-VN' ? 'Ủng hộ' :
+               lang === 'id-ID' ? 'Donasi' :
+               'Donate'}
             </span>
           </a>
 
