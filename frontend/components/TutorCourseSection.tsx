@@ -113,8 +113,8 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 108,
-      name_zh: '教材 08｜LiveGood 智能協辦與 AI 協播自動化系統',
-      name_en: 'Course 08 | LiveGood Smart Copilot & Automated AI Broadcasting Matrix',
+      name_zh: '教材 08｜全球網購訂閱型變現與AI協播自動化系統',
+      name_en: 'Course 08 | Global E-Commerce Subscription Monetization & AI Broadcasting Matrix',
       amount: 1,
       price: 12,
       discount_text: isChinese ? '⚡ 國際訂閱制漏斗・自動協播・體驗價 $12' : '⚡ Global Subscription Funnel · Starter $12',
