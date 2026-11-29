@@ -4,7 +4,8 @@ export type { VipSignedDownloadLinks, VipDownloadLinkItem } from './vipLinks';
 export { toDownloadLinkItems } from './vipLinks';
 
 export const COURSE_NAMES: Record<number, string> = {
-  100: '🏆 全套 10 門課 VIP 終身旗艦合輯（贈 2 枚微享 NFT 憑證）',
+  100: '🏆 教材 11｜全套 10 門課 VIP 買斷旗艦合輯（含熱銷教材＋贈萬商廣告系統 1 年）',
+  112: '👑 教材 12｜終身全站課程 VIP 通行證（未來所有新課永久免費＋贈萬商廣告系統 3 年）',
   101: '20年首席架構師 · AI-ATM 自動商業變現大師班',
   102: 'SaaS-AVME 3.0 雙引擎 · AI 短影音自動化大師手冊',
   103: 'WordPress 多語系 · 自動化 SEO 站群變現術',
@@ -12,7 +13,7 @@ export const COURSE_NAMES: Record<number, string> = {
   105: '25% 聯盟裂變與全球金流自動交付系統解密',
   106: '全球電子書自動交付與 100% 倒抵 SaaS 系統架構',
   107: 'LINE 貼圖 AI 批量生圖與全自動裁切上架實戰',
-  108: 'LiveGood 智能協辦與 AI 協播自動化全案解密',
+  108: '全球網購訂閱型變現與AI協播自動化系統',
   109: '零成本獲客：AI 尋客 365 天全自動拓客實操指南',
   110: 'Web3 NFT 數位憑證與智能合約商務賦能大師手冊',
   9: '20年首席架構師 · AI-ATM 自動商業變現大師班',
@@ -22,7 +23,7 @@ export const COURSE_NAMES: Record<number, string> = {
   40: '25% 聯盟裂變與全球金流自動交付系統解密',
   45: '全球電子書自動交付與 100% 倒抵 SaaS 系統架構',
   50: 'LINE 貼圖 AI 批量生圖與全自動裁切上架實戰',
-  55: 'LiveGood 智能協辦與 AI 協播自動化全案解密',
+  55: '全球網購訂閱型變現與AI協播自動化系統',
   60: '零成本獲客：AI 尋客 365 天全自動拓客實操指南',
   65: 'Web3 NFT 數位憑證與智能合約商務賦能大師手冊',
 };
@@ -67,9 +68,34 @@ function escapeHtml(str: string): string {
  */
 export async function autoEnrollVipStudent(email: string, pkgId: number, txnId: string): Promise<EnrollResult> {
   try {
+    const numericPkgId = Number(pkgId);
+    const wpPkgId = numericPkgId === 112 ? 100 : numericPkgId;
+    const cleanEmail = email.toLowerCase().trim();
+
+    // Auto-activate bundled Global Ad Studio access for Set 11 ($198 -> 1 Year) & Set 12 ($600 -> 3 Years)
+    if (cleanEmail.includes('@') && (numericPkgId === 100 || numericPkgId === 112)) {
+      try {
+        const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
+        const isLifetimePass = numericPkgId === 112;
+        await activateOrExtendSponsorAdAccount({
+          email: cleanEmail,
+          paidAmountUsdt: isLifetimePass ? 600 : 198,
+          explicitDaysToAdd: isLifetimePass ? 1095 : 365,
+          explicitPlanTier: isLifetimePass ? 'GOLD_888' : 'RESIDENT_120',
+          idempotencyKey: `VIP_COURSE_${numericPkgId}_${txnId}`,
+          adminNote: isLifetimePass
+            ? `教材 12 終身通行證 ($600) 加贈萬商廣告系統 3 年 (1,095天)`
+            : `教材 11 全套合輯 ($198) 加贈萬商廣告系統 1 年 (365天)`,
+          sendWelcomeEmail: true
+        });
+      } catch (adBonusErr) {
+        console.error('[VIP Auto-Enroll] Bonus Ad Studio activation error:', adBonusErr);
+      }
+    }
+
     const params = new URLSearchParams({
-      email: email.toLowerCase().trim(),
-      pkg_id: String(pkgId),
+      email: cleanEmail,
+      pkg_id: String(wpPkgId),
       txn_id: String(txnId)
     });
 

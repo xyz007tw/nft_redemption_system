@@ -149,11 +149,23 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 100,
-      name_zh: '🏆 全套 10 門課 VIP 終身旗艦合輯（含熱銷旗艦新書＋全部 10 門課終身解鎖）',
-      name_en: 'VIP 100 | All 10 Courses + Bestselling Flagship E-Book Lifetime Bundle',
-      amount: 2,
+      name_zh: '🏆 教材 11｜全套 10 門課 VIP 買斷旗艦合輯（含熱銷新書＋贈「萬商廣告系統 1 年」使用權）',
+      name_en: 'VIP 100 | All 10 Courses + Bestselling Book + 1-Year Global Ad Studio Bundle',
+      amount: 1,
       price: 198,
-      discount_text: isChinese ? '👑 主力首選・含熱銷旗艦課＋前面10門課全解鎖・享25%分潤' : '👑 Most Popular · Flagship Course + All 10 Courses Lifetime · 25% Affiliate',
+      discount_text: isChinese ? '👑 現省$173+・含前面10門課＋熱銷教材＋贈萬商廣告1年(365天)・享25%分潤' : '👑 Save $173+ · All 10 Courses + Flagship Book + 1-Year Ad Studio · 25% Affiliate',
+      product_type: 'DIRECT_COURSE',
+      course_link: 'https://vip.5208.uk/dashboard/',
+      promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
+      promo_html_en: BIGMONEY_PROMO_HTML_EN
+    },
+    {
+      id: 112,
+      name_zh: '👑 教材 12｜終身全站課程 VIP 通行證（未來所有新課永久免費解鎖＋萬商廣告系統 3 年）',
+      name_en: 'VIP 112 | All-Access Lifetime Pass (All Future Courses Free Forever + 3-Year Ad Studio)',
+      amount: 1,
+      price: 600,
+      discount_text: isChinese ? '♾️ 永久免再付費・未來全站新課自動免費解鎖＋贈萬商廣告3年＋直升3%推廣級差' : '♾️ Never Pay Again · All Future Courses Free + 3-Year Ad Studio + Instant 3% Tier',
       product_type: 'DIRECT_COURSE',
       course_link: 'https://vip.5208.uk/dashboard/',
       promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
@@ -163,11 +175,17 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
 
   const syncedPriceMap: Record<number, number> = {
     101: 19, 102: 15, 103: 15, 104: 19, 105: 19,
-    106: 19, 107: 6, 108: 12, 109: 9, 110: 19, 100: 198,
+    106: 19, 107: 6, 108: 12, 109: 9, 110: 19, 100: 198, 112: 600,
   };
-  const displayCourses = (courses && courses.length > 0 ? courses : fallbackCourses).map((c) =>
-    syncedPriceMap[c.id] !== undefined ? { ...c, price: syncedPriceMap[c.id] } : c
-  );
+  const baseCourses = (courses && courses.length > 0 ? courses : fallbackCourses).map((c) => {
+    if (c.id === 100) {
+      return { ...c, ...fallbackCourses.find((f) => f.id === 100), price: 198 };
+    }
+    return syncedPriceMap[c.id] !== undefined ? { ...c, price: syncedPriceMap[c.id] } : c;
+  });
+  const displayCourses = baseCourses.some((c) => c.id === 112)
+    ? baseCourses
+    : [...baseCourses, fallbackCourses.find((f) => f.id === 112)!];
   const [selectedCourseId, setSelectedCourseId] = useState<number>(displayCourses[0].id);
   const selectedCourse = displayCourses.find(c => c.id === selectedCourseId) || displayCourses[0];
   const selectedCourseIndex = displayCourses.findIndex(c => c.id === selectedCourse.id);

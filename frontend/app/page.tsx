@@ -294,8 +294,8 @@ export default function Home() {
               <ul className="space-y-3 text-sm text-gray-200 mb-8">
                 <li>✓ <strong>{isChinese ? '全部 10 門實戰課（49 講）終身解鎖' : 'All 10 master courses (49 lessons) lifetime'}</strong></li>
                 <li>✓ <strong>{isChinese ? '全套 40 冊 4 語系 PDF 電子書＋10 套源碼' : 'All 40 multilingual PDFs + 10 source packs'}</strong></li>
-                <li>✓ {isChinese ? '熱銷旗艦課《24H AI 自動來客流》完整版' : 'Bestselling flagship AI Traffic Engine edition'}</li>
-                <li>✓ {isChinese ? '自動開通 25% 聯盟推廣分潤資格' : 'Includes 25% affiliate commission eligibility'}</li>
+                <li>✓ <strong>{isChinese ? '🎁 加贈「萬商自助廣告系統」1 年（365 天）使用權' : '🎁 Bonus: 1-Year (365-Day) Global Ad Studio Access'}</strong></li>
+                <li>✓ {isChinese ? '熱銷旗艦教材完整版＋自動開通 25% 聯盟分潤' : 'Bestselling flagship book + 25% affiliate eligibility'}</li>
               </ul>
             </div>
             <div className="flex flex-col gap-3">
@@ -322,37 +322,53 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Plan C: Agency ($990+ / Custom + Global Ad Studio Upsell) */}
-          <div className="rounded-3xl bg-white/[0.03] border border-white/10 p-8 flex flex-col justify-between hover:border-purple-400/50 transition-all">
+          {/* Plan C: All-Access Lifetime Pass ($600 Set 12) */}
+          <div className="rounded-3xl bg-white/[0.03] border border-purple-400/40 p-8 flex flex-col justify-between hover:border-purple-400/70 transition-all">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-purple-400 mb-2">
-                {isChinese ? '品牌／代理商高階版 · Agency' : 'Agency · Custom & Global Ads'}
+              <div className="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
+                {isChinese ? '第 12 套 · 永久免再付費通行證' : 'Set 12 · All-Access Lifetime Pass'}
               </div>
               <h3 className="text-2xl font-black mb-2">
-                {isChinese ? '獨立品牌系統＋全球廣告曝光' : 'Turnkey Brand System + Ad Exposure'}
+                {isChinese ? '終身全站課程 VIP 通行證' : 'All-Access Lifetime Pass'}
               </h3>
-              <div className="flex items-baseline gap-1 my-5">
-                <span className="text-4xl sm:text-5xl font-black text-white">$990+</span>
-                <span className="text-sm text-gray-400">USD / {isChinese ? '客製建置' : 'Custom'}</span>
+              <div className="flex items-baseline gap-2 my-5">
+                <span className="text-4xl sm:text-5xl font-black text-purple-300">$600</span>
+                <span className="text-sm text-gray-400">USD / {isChinese ? '一次買斷・永不續費' : 'One-time Forever'}</span>
               </div>
-              <p className="text-sm text-gray-400 mb-6">
+              <p className="text-sm text-gray-300 mb-6">
                 {isChinese
-                  ? '為企業主、品牌與高階作者打造專屬獨立站、自動收單金流與跨國流量曝光矩陣。'
-                  : 'For brands and agencies seeking a turnkey multilingual SEO network, custom checkout, and global ad placement.'}
+                  ? '把 20 年首席架構師現在與未來所有的 AI 實戰課一次買斷！未來全站新課永久免費解鎖。'
+                  : 'Never pay for another course again — unlock every current and future AI course, e-book, and source pack forever.'}
               </p>
-              <ul className="space-y-3 text-sm text-gray-300 mb-8">
-                <li>✓ {isChinese ? '專屬多語系電子書出版與自動交付系統' : 'Dedicated multilingual e-book SaaS store'}</li>
-                <li>✓ <strong>{isChinese ? '贈送 Global Ad Studio 全球廣告曝光位' : 'Includes Global Ad Studio ad placements'}</strong></li>
-                <li>✓ {isChinese ? '首年 $990 享 100% 平台抽佣倒抵零風險' : '100% commission offset guarantee on $990'}</li>
-                <li>✓ {isChinese ? '20 年首席架構師 SEN 1 對 1 技術對接' : '1-on-1 architecture setup with CTO SEN'}</li>
+              <ul className="space-y-3 text-sm text-gray-200 mb-8">
+                <li>✓ <strong>{isChinese ? '♾️ 未來雲教室所有新課與新教材永久免費解鎖' : '♾️ All future courses & e-books unlocked free forever'}</strong></li>
+                <li>✓ <strong>{isChinese ? '🚀 加贈「萬商自助廣告系統」3 年（1,095 天）高權重曝光' : '🚀 Bonus: 3-Year (1,095-Day) Global Ad Studio (Gold)'}</strong></li>
+                <li>✓ {isChinese ? '立即全解鎖現有 10 門課（49 講）＋ 40 冊 PDF ＋ 源碼' : 'Instant access to all 10 current courses & 40 PDFs'}</li>
+                <li>✓ <strong>{isChinese ? '💰 自消費達 $600，系統自動晉升 3% 推廣級差資格' : '💰 Instant 3% Affiliate Tier qualification ($600)'}</strong></li>
               </ul>
             </div>
-            <a
-              href="#video-shoppable-service"
-              className="w-full py-3.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/50 text-center font-bold text-purple-100 transition-all"
-            >
-              {isChinese ? '預約總工程師客製諮詢 →' : 'Book Architecture Consultation →'}
-            </a>
+            <div className="flex flex-col gap-3">
+              <PayUniButton
+                packageId={112}
+                priceInUSDT={600}
+                productType="DIRECT_COURSE"
+                productName={
+                  isChinese
+                    ? '👑 教材 12｜終身全站課程 VIP 通行證 ($600)'
+                    : 'VIP 112 | All-Access Lifetime Pass ($600)'
+                }
+              />
+              <PayPalButton
+                packageId={112}
+                priceInUSDT={600}
+                productType="DIRECT_COURSE"
+                productName={
+                  isChinese
+                    ? '👑 教材 12｜終身全站課程 VIP 通行證 ($600)'
+                    : 'VIP 112 | All-Access Lifetime Pass ($600)'
+                }
+              />
+            </div>
           </div>
         </div>
       </section>
