@@ -3,6 +3,9 @@ import { EBookProject, FranchiseeProfile } from '@/lib/ebookEngine';
 import { loadEBookCloudStore, signEBookAccess } from '@/lib/ebookAuth';
 import { DEFAULT_EBOOK_STORE } from '@/lib/ebookDefaultStore';
 import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
+import { AGY_VIDEO_EBOOK } from '@/lib/ebookCatalog/agyVideoBook';
+
+export const VIP_198_BUNDLED_BOOK_IDS = [AGY_VIDEO_EBOOK.id, AGY_BUFFER_EBOOK.id];
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',
@@ -151,10 +154,12 @@ export async function grantVipBundleEBookAccess(params: {
     if (!store.reader_purchases) store.reader_purchases = {};
     if (!store.reader_purchases[cleanEmail]) store.reader_purchases[cleanEmail] = [];
 
-    const bundledBookId = AGY_BUFFER_EBOOK.id;
-    if (!store.reader_purchases[cleanEmail].includes(bundledBookId)) {
-      store.reader_purchases[cleanEmail].push(bundledBookId);
+    for (const bid of VIP_198_BUNDLED_BOOK_IDS) {
+      if (!store.reader_purchases[cleanEmail].includes(bid)) {
+        store.reader_purchases[cleanEmail].push(bid);
+      }
     }
+    const bundledBookId = AGY_VIDEO_EBOOK.id;
 
     const payload = STORE_PREFIX + JSON.stringify(store);
     await supabase.from('packages').upsert(

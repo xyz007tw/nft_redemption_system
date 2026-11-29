@@ -7,7 +7,7 @@ import {
   loadEBookCloudStore,
   verifyEBookAccess
 } from '@/lib/ebookAuth';
-import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
+import { VIP_198_BUNDLED_BOOK_IDS } from '@/lib/ebookSettlement';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,7 +80,7 @@ export async function GET(req: Request) {
     (verifyEBookAccess(cleanEmail, book.id, sig) || verifyEBookAccess(cleanEmail, 'ALL_VIP', sig));
   const hasVip198Access =
     Boolean(cleanEmail) &&
-    book.id === AGY_BUFFER_EBOOK.id &&
+    VIP_198_BUNDLED_BOOK_IDS.includes(book.id) &&
     (await hasVip198BundleEntitlement(cleanEmail));
   const hasDbPurchase =
     (Boolean(cleanEmail) && hasPurchasedEBookInStore(store, cleanEmail, book.id)) || hasVip198Access;

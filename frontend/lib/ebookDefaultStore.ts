@@ -1,6 +1,7 @@
 import type { EBookProject } from '@/lib/ebookEngine';
 import type { EBookCloudStoreShape } from '@/lib/ebookAuth';
 import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
+import { AGY_VIDEO_EBOOK } from '@/lib/ebookCatalog/agyVideoBook';
 
 export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
   franchisees: {
@@ -21,6 +22,7 @@ export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
     }
   },
   books: [
+    AGY_VIDEO_EBOOK,
     AGY_BUFFER_EBOOK,
     {
       id: 'ebook-demo-001',
@@ -192,9 +194,12 @@ export function hydrateEBookCloudStore(parsedStore: EBookCloudStoreShape): EBook
     return defBook ? mergeBookDefaults(defBook, b) : b;
   });
 
-  // 確保旗艦新書 (AGY_BUFFER_EBOOK) 自動出現在書庫首位，即使舊版雲端資料尚未存入
+  // 確保旗艦新書 (AGY_BUFFER_EBOOK 與 AGY_VIDEO_EBOOK) 自動出現在書庫首位，即使舊版雲端資料尚未存入
   if (!hydratedBooks.some((b) => b.id === AGY_BUFFER_EBOOK.id)) {
     hydratedBooks.unshift(AGY_BUFFER_EBOOK);
+  }
+  if (!hydratedBooks.some((b) => b.id === AGY_VIDEO_EBOOK.id)) {
+    hydratedBooks.unshift(AGY_VIDEO_EBOOK);
   }
 
   parsedStore.books = hydratedBooks;

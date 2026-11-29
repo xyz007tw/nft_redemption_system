@@ -7,7 +7,7 @@ import { EBookProject, FranchiseeProfile, scanBannedContent, generateStandaloneE
 import { putObjectToDedicatedR2, R2_PRIMARY_PUBLIC_DOMAIN, R2_DEV_PUBLIC_DOMAIN } from '@/lib/r2Storage';
 import { verifyAdminRequest } from '@/lib/adminAuth';
 import { buildSanitizedEBookStoreResponse, hasVip198BundleEntitlement, loadEBookCloudStore } from '@/lib/ebookAuth';
-import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
+import { VIP_198_BUNDLED_BOOK_IDS } from '@/lib/ebookSettlement';
 import { DEFAULT_EBOOK_STORE } from '@/lib/ebookDefaultStore';
 
 // 🤖 旗艦級電子書大腦模型序列 (優先採用 Google 4 Argon 系列，若遇更新或特定環境自動彈性容錯至最新旗艦序列)
@@ -98,7 +98,7 @@ export async function GET(req: Request) {
     readerEmail: verifyReaderEmail,
     readerSig,
     targetBookId,
-    extraUnlockedBookIds: hasVip198 ? [AGY_BUFFER_EBOOK.id] : []
+    extraUnlockedBookIds: hasVip198 ? VIP_198_BUNDLED_BOOK_IDS : []
   });
 
   return NextResponse.json(

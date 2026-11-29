@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/lib/LanguageContext';
 import { EBookProject, getEBookLocalizedContent, getEffectiveBookPrice } from '@/lib/ebookEngine';
 import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
+import { AGY_VIDEO_EBOOK } from '@/lib/ebookCatalog/agyVideoBook';
 import PayUniButton from '@/components/PayUniButton';
 import PayPalButton from '@/components/PayPalButton';
 
@@ -17,6 +18,7 @@ export default function FeaturedEBookShowcaseSection({ initialBooks }: FeaturedE
 
   // 備援官方力作展示書目 (支援 繁中/簡中/英文/日文/越南文/印尼文 完整在地化)
   const fallbackBooks: EBookProject[] = [
+    AGY_VIDEO_EBOOK,
     AGY_BUFFER_EBOOK,
     {
       id: 'ebook-demo-001',
@@ -878,7 +880,7 @@ export default function FeaturedEBookShowcaseSection({ initialBooks }: FeaturedE
                   </div>
                 )}
 
-                {currentBook.id === 'ebook-agy-buffer-001' && (
+                {(currentBook.id === 'ebook-agy-buffer-001' || currentBook.id === 'ebook-agy-video-001') && (
                   <a
                     href="#tutor-courses"
                     className="block px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[11px] font-bold transition-all"

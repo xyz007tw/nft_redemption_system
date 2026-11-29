@@ -530,7 +530,7 @@ export default function ReaderEBookStorePage() {
                   </div>
                 )}
 
-                {selectedBook.id === 'ebook-agy-buffer-001' && (
+                {(selectedBook.id === 'ebook-agy-buffer-001' || selectedBook.id === 'ebook-agy-video-001') && (
                   <Link
                     href="/#tutor-courses"
                     className="block mb-3 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[11px] font-bold transition-all"

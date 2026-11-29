@@ -604,18 +604,26 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                   </span>
                 </div>
                 {(selectedCourse.id === 100 || Number(selectedCourse.price) >= 198) && (
-                  <div className="mt-3 p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-200 leading-relaxed">
-                    <span className="font-black text-amber-300 block mb-0.5">
+                  <div className="mt-3 p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-200 leading-relaxed space-y-1.5">
+                    <span className="font-black text-amber-300 block">
                       {isChinese
-                        ? '🎁 $198 合輯已合併收錄最新暢銷書（免費全文解鎖）：'
-                        : '🎁 Included Free in $198 Master Bundle:'}
+                        ? '🎁 $198 合輯已合併收錄兩本最新暢銷書（免費全文解鎖）：'
+                        : '🎁 Both Zero-Code Flagship E-Books Included Free in $198 Bundle:'}
                     </span>
                     <a
-                      href="/ebook-store?book=ebook-agy-buffer-001"
-                      className="text-cyan-300 hover:text-cyan-200 underline font-bold"
+                      href="/ebook-store?book=ebook-agy-video-001"
+                      className="block text-pink-300 hover:text-pink-200 underline font-bold"
                     >
                       {isChinese
-                        ? '📖 《不寫一行程式！用對話打造你的 24H AI 自動來客流》免費試閱 1~2 章 ➔'
+                        ? '🎬 《不寫程式！用聊天做出 24H 爆款短影音工廠》（原價 $12 / 優惠 $9）免費試閱 ➔'
+                        : '🎬 Zero-Code Viral Video Factory (Ch 1-2 Free Preview) ➔'}
+                    </a>
+                    <a
+                      href="/ebook-store?book=ebook-agy-buffer-001"
+                      className="block text-cyan-300 hover:text-cyan-200 underline font-bold"
+                    >
+                      {isChinese
+                        ? '📖 《不寫一行程式！用對話打造你的 24H AI 自動來客流》（原價 $39 / 優惠 $27）免費試閱 ➔'
                         : '📖 Zero-Code AI Traffic Engine (Ch 1-2 Free Preview) ➔'}
                     </a>
                   </div>
