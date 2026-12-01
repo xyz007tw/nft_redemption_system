@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 export const dynamic = 'force-dynamic';
 import { GoogleGenAI } from '@google/genai';
 import { BLOG_CATEGORIES, BlogCategoryId, BlogPost } from '@/lib/blogEngine';
-import { loadAllBlogPosts, saveDailyBlogPost } from '@/lib/blogStore';
+import { loadAllBlogPosts, loadBlogPostBySlug, saveDailyBlogPost } from '@/lib/blogStore';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
 
@@ -62,15 +63,15 @@ export async function GET(req: Request) {
     const summaryMode = searchParams.get('summary') === '1';
     const limitParam = parseInt(searchParams.get('limit') || '0', 10);
 
-    const allPosts = await loadAllBlogPosts();
-
     if (slug) {
-      const found = allPosts.find((p) => p.slug === slug);
+      const found = await loadBlogPostBySlug(slug);
       return NextResponse.json({
         success: Boolean(found),
         post: found || null,
       });
     }
+
+    const allPosts = await loadAllBlogPosts();
 
     const filtered =
       category && category !== 'all'
@@ -135,8 +136,15 @@ export async function POST(req: Request) {
         );
       }
 
-      const updatedPosts = await saveDailyBlogPost(post);
+      const updatedPosts = await saveDailyBlogPost(post, {
+        r2AlreadySynced: Boolean(body.r2_synced),
+      });
       await notifyIndexNowForBlogSlug(post.slug);
+      try {
+        revalidatePath('/blog');
+        revalidatePath(`/blog/${post.slug}`);
+        revalidatePath('/sitemap.xml');
+      } catch {}
       return NextResponse.json({
         success: true,
         message: `Published SEO blogger post: ${post.slug}`,
@@ -222,6 +230,11 @@ export async function POST(req: Request) {
       const generatedPost: BlogPost = JSON.parse(text);
       const updatedPosts = await saveDailyBlogPost(generatedPost);
       await notifyIndexNowForBlogSlug(generatedPost.slug);
+      try {
+        revalidatePath('/blog');
+        revalidatePath(`/blog/${generatedPost.slug}`);
+        revalidatePath('/sitemap.xml');
+      } catch {}
 
       return NextResponse.json({
         success: true,

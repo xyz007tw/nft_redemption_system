@@ -8,7 +8,7 @@ export function OfficialBlogShowcaseSection() {
   const [posts, setPosts] = React.useState<BlogPost[]>(SEED_BLOG_POSTS.slice(0, 6));
 
   React.useEffect(() => {
-    fetch('/api/blog')
+    fetch('/api/blog?limit=6')
       .then((r) => r.json())
       .then((data) => {
         if (data.success && Array.isArray(data.posts) && data.posts.length > 0) {

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 export const dynamic = 'force-dynamic';
 import { GoogleGenAI } from '@google/genai';
-import { loadAllBlogPosts, saveDailyBlogPost } from '@/lib/blogStore';
+import { loadBlogPostBySlug, saveDailyBlogPost } from '@/lib/blogStore';
 import { BlogTranslationPackage } from '@/lib/blogEngine';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
@@ -30,8 +31,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: 'Missing slug or target_lang' }, { status: 400 });
     }
 
-    const allPosts = await loadAllBlogPosts();
-    const post = allPosts.find((p) => p.slug === slug);
+    const post = await loadBlogPostBySlug(slug);
 
     if (!post) {
       return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
@@ -161,6 +161,10 @@ Output strictly valid JSON with this schema (no markdown code fence):
       [target_lang]: translatedPackage,
     };
     await saveDailyBlogPost(post);
+    try {
+      revalidatePath('/blog');
+      revalidatePath(`/blog/${slug}`);
+    } catch {}
 
     return NextResponse.json({
       success: true,

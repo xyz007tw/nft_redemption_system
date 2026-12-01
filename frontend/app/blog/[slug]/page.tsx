@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { loadAllBlogPosts } from '@/lib/blogStore';
+import { loadAllBlogPosts, loadBlogPostBySlug } from '@/lib/blogStore';
 import { BlogPostDetailClient } from '@/components/BlogPostDetailClient';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -12,8 +12,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const posts = await loadAllBlogPosts();
-  const post = posts.find((p) => p.slug === slug);
+  const post = await loadBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -52,14 +51,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const allPosts = await loadAllBlogPosts();
-  const post = allPosts.find((p) => p.slug === slug);
+  const [post, allPosts] = await Promise.all([
+    loadBlogPostBySlug(slug),
+    loadAllBlogPosts(),
+  ]);
 
   if (!post) {
     notFound();
   }
 
-  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug);
+  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 4);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',

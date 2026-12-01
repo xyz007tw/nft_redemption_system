@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { loadAllBlogPosts } from '@/lib/blogStore';
 import { BlogHubClient } from '@/components/BlogHubClient';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: '📝 斜槓創客實戰部落格｜知識自動販賣機 AI-ATM・25%分潤・AI頂配教材開箱 | 微享 WeiXiang AI',
