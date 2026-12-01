@@ -196,7 +196,9 @@ export default function Home() {
             href="#pricing"
             className="text-sm font-semibold text-gray-400 hover:text-emerald-300 transition-colors underline underline-offset-4"
           >
-            {isChinese ? '或直接查看 $6～$198 方案價格' : 'Or jump straight to $6–$198 pricing'}
+            {isChinese
+              ? '或直接查看「一杯咖啡價起・一次買斷終身使用」超值方案 →'
+              : 'Or explore high-value one-time lifetime plans →'}
           </a>
         </div>
 
