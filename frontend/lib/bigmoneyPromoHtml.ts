@@ -539,7 +539,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
     <!-- 底部結帳指引卡片 -->
     <div style="text-align: center; padding: 24px 16px; background: #0f172a; border-radius: 14px; border: 1px solid #334155;">
         <h3 style="font-size: 20px; font-weight: 800; color: #ffffff; margin: 0 0 10px 0;" data-bm="cta_bottom_t">用系統的槓桿，放大好點子的價值</h3>
-        <p style="color: #94a3b8; font-size: 13px; margin: 0 0 16px 0;" data-bm="cta_bottom_d">支援【信用卡/ATM 刷卡】與【Web3 USDT】雙軌結帳（含 2 枚微享 NFT 贈送＋雙引擎系統教材＋25% 推廣分潤權）</p>
+        <p style="color: #94a3b8; font-size: 13px; margin: 0 0 16px 0;" data-bm="cta_bottom_d">支援【信用卡/ATM 刷卡】與【Web3 USDT】雙軌結帳（含萬商廣告系統 1 年贈送＋雙引擎系統教材＋25% 推廣分潤權）</p>
         <a href="#course-checkout-box" class="checkout-hint-badge" style="margin: 0 auto;">
             <span>👇</span> <span data-bm="footer_direct_hint">立即前往下方 STEP 1 選擇 USDT 或信用卡刷卡完成開通</span>
         </a>
@@ -621,7 +621,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             port_t5_title: "YT影分身流＋WP-SEO雙軌流量",
             port_t5_desc: "YouTube 多語系矩陣搭配 WordPress 深度 SEO 站群，打造雙向公域護城河。",
             cta_bottom_t: "用系統的槓桿，放大好點子的價值",
-            cta_bottom_d: "支援【信用卡/ATM 刷卡】與【Web3 USDT】雙軌結帳（含 2 枚微享 NFT 贈送＋雙引擎系統教材＋25% 推廣分潤權）",
+            cta_bottom_d: "支援【信用卡/ATM 刷卡】與【Web3 USDT】雙軌結帳（含萬商廣告系統 1 年贈送＋雙引擎系統教材＋25% 推廣分潤權）",
             footer_direct_hint: "立即前往下方 STEP 1 選擇 USDT 或信用卡刷卡完成開通"
         },
         en: {
