@@ -518,6 +518,7 @@ export default function Home() {
           <div>
             <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '商業合作與推廣' : 'Business & Growth'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
+              <li><Link href="/alliance" className="hover:text-emerald-300">{isChinese ? '🤝 AI 群伙同盟 SaaS (/alliance)' : '🤝 Team AI-Duplication SaaS'}</Link></li>
               <li><Link href="/sponsor" className="hover:text-emerald-300">{isChinese ? 'Global Ad Studio 全球廣告贊助' : 'Global Ad Studio Sponsorship'}</Link></li>
               <li><Link href="/dashboard" className="hover:text-emerald-300">{isChinese ? '會員後台 / 25% 聯盟分潤' : 'Member & 25% Affiliate Dashboard'}</Link></li>
               <li><a href="#video-shoppable-service" className="hover:text-emerald-300">{isChinese ? 'AI 系統客製開發諮詢' : 'Custom AI System Inquiry'}</a></li>

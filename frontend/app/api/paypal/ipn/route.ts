@@ -256,6 +256,56 @@ export async function POST(req: Request) {
           console.error('[PayPal IPN] NFT AdNetwork activation error:', nftAdErr);
         }
       }
+    } else if (productType === 'ALLIANCE_SAAS' || [201, 202, 203].includes(Number(packageId))) {
+      if (email && email.includes('@')) {
+        try {
+          const { activateOrExtendAllianceMember } = await import('@/lib/allianceStore');
+          const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
+          const member = activateOrExtendAllianceMember({
+            email,
+            pkgId: Number(packageId),
+            amountUsdt: priceUsdt,
+          });
+          await activateOrExtendSponsorAdAccount({
+            email,
+            paidAmountUsdt: priceUsdt,
+            walletAddress,
+            explicitDaysToAdd: 365,
+            explicitPlanTier: priceUsdt >= 600 ? 'GOLD_888' : 'RESIDENT_120',
+            idempotencyKey: `ALLIANCE_SAAS_${txnId}`,
+            adminNote: `AI 群伙同盟 SaaS (${member.tier}, ${member.weight}x 權重, 365天)`,
+            sendWelcomeEmail: false,
+          });
+          if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+            const nodemailer = await import('nodemailer');
+            const transporter = nodemailer.default.createTransport({
+              service: 'gmail',
+              auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+            });
+            const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party';
+            await transporter.sendMail({
+              from: `"WeiXiang AI 群伙同盟" <${process.env.EMAIL_USER}>`,
+              to: email,
+              subject: `🤝 【開通成功】您的 AI 群伙同盟 SaaS（${member.weight}x 權重）已啟動！`,
+              html: `
+                <div style="font-family: sans-serif; max-width: 640px; padding: 24px; border: 1px solid #e5e7eb; border-radius: 16px;">
+                  <h2 style="color: #0f172a; margin-top: 0;">🎉 歡迎加入 WeiXiang AI 群伙同盟 SaaS！</h2>
+                  <p>您的付款（$${priceUsdt} USD）已確認，系統已 0 秒為您開通 <strong>${member.tier}（32 站群 ${member.weight}x 曝光權重・365 天）</strong>：</p>
+                  <div style="background: #f8fafc; padding: 18px; border-radius: 12px; margin: 18px 0; border: 1px solid #cbd5e1;">
+                    <p style="margin: 6px 0;"><strong>🔐 會員工作台：</strong><a href="${siteUrl}/alliance/studio">${siteUrl}/alliance/studio</a></p>
+                    <p style="margin: 6px 0;"><strong>📧 登入信箱：</strong>${member.email}</p>
+                    <p style="margin: 6px 0;"><strong>🔑 專屬通行碼：</strong><code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">${member.passcode}</code></p>
+                    <p style="margin: 6px 0;"><strong>🌐 專屬預熱頁：</strong><a href="${siteUrl}/go/${member.code}">${siteUrl}/go/${member.code}</a></p>
+                  </div>
+                  <p style="font-size: 13px; color: #475569;">登入後只需填入您的「專屬聯盟推薦網址」，即可立即啟動 32 站群原生推薦卡協播與 24H AI 幫您談單！</p>
+                </div>
+              `,
+            });
+          }
+        } catch (allianceErr) {
+          console.error('[PayPal IPN] Alliance SaaS activation error:', allianceErr);
+        }
+      }
     } else if (email && email.includes('@')) {
       try {
         console.log(`[PayPal IPN] Auto enrolling user ${email} into package ${pkgNumericId}...`);
