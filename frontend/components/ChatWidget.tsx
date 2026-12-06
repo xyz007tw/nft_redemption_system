@@ -323,13 +323,13 @@ export default function ChatWidget() {
           >
             <span className="text-base">💖</span>
             <span>
-              {lang === 'zh-TW' ? '斗內支持' :
-               lang === 'zh-CN' ? '斗内支持' :
-               lang === 'ja-JP' ? '支援・寄付' :
-               lang === 'ko-KR' ? '후원하기' :
-               lang === 'vi-VN' ? 'Ủng hộ & Tài trợ' :
-               lang === 'id-ID' ? 'Donasi & Sponsor' :
-               'Donate & Sponsor'}
+              {lang === 'zh-TW' ? '斗內送AI技能' :
+               lang === 'zh-CN' ? '斗内送AI技能' :
+               lang === 'ja-JP' ? '支援でAIスキル贈呈' :
+               lang === 'ko-KR' ? '후원 시 AI 스킬 증정' :
+               lang === 'vi-VN' ? 'Ủng hộ nhận Kỹ năng AI' :
+               lang === 'id-ID' ? 'Donasi Bonus Skill AI' :
+               'Donate for AI Skills'}
             </span>
           </a>
         )}
@@ -528,13 +528,13 @@ export default function ChatWidget() {
           >
             <span>💖</span>
             <span>
-              {lang === 'zh-TW' ? '斗內支持' :
-               lang === 'zh-CN' ? '斗内支持' :
-               lang === 'ja-JP' ? '支援・寄付' :
-               lang === 'ko-KR' ? '후원하기' :
-               lang === 'vi-VN' ? 'Ủng hộ' :
-               lang === 'id-ID' ? 'Donasi' :
-               'Donate'}
+              {lang === 'zh-TW' ? '斗內送AI技能' :
+               lang === 'zh-CN' ? '斗内送AI技能' :
+               lang === 'ja-JP' ? 'AIスキル贈呈' :
+               lang === 'ko-KR' ? 'AI스킬증정' :
+               lang === 'vi-VN' ? 'Tặng AI Skill' :
+               lang === 'id-ID' ? 'Bonus AI' :
+               'AI Skills'}
             </span>
           </a>
 

@@ -3,7 +3,7 @@
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/LanguageContext';
-import PayUniButton from '@/components/PayUniButton';
+import BuyNFTButton from '@/components/BuyNFTButton';
 import PayPalButton from '@/components/PayPalButton';
 import TutorCourseSection from '@/components/TutorCourseSection';
 import VideoShoppableSection from '@/components/VideoShoppableSection';
@@ -180,8 +180,8 @@ export default function Home() {
 
         <p className="text-base sm:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed">
           {isChinese
-            ? '無需寫程式、無需專業寫作背景——從多語系精裝排版、雙語互動閱讀器到全球信用卡／PayPal 收款與 3 秒自動發貨，一站完成。'
-            : 'No coding or writing background required — from bilingual publishing and interactive readers to global Card/PayPal checkout and instant automated delivery.'}
+            ? '無需寫程式、無需專業寫作背景——從多語系精裝排版、雙語互動閱讀器到全球 PayPal／USDT 收款與 3 秒自動發貨，一站完成。'
+            : 'No coding or writing background required — from bilingual publishing and interactive readers to global PayPal/USDT checkout and instant automated delivery.'}
         </p>
 
         {/* Single Primary CTA */}
@@ -301,16 +301,6 @@ export default function Home() {
               </ul>
             </div>
             <div className="flex flex-col gap-3">
-              <PayUniButton
-                packageId={100}
-                priceInUSDT={198}
-                productType="DIRECT_COURSE"
-                productName={
-                  isChinese
-                    ? '🏆 全套 10 門課 VIP 終身旗艦合輯 ($198)'
-                    : 'VIP 100 | All 10 Courses + Flagship Bundle ($198)'
-                }
-              />
               <PayPalButton
                 packageId={100}
                 priceInUSDT={198}
@@ -321,6 +311,7 @@ export default function Home() {
                     : 'VIP 100 | All 10 Courses + Flagship Bundle ($198)'
                 }
               />
+              <BuyNFTButton packageId={100} priceInUSDT={198} />
             </div>
           </div>
 
@@ -350,16 +341,6 @@ export default function Home() {
               </ul>
             </div>
             <div className="flex flex-col gap-3">
-              <PayUniButton
-                packageId={112}
-                priceInUSDT={600}
-                productType="DIRECT_COURSE"
-                productName={
-                  isChinese
-                    ? '👑 教材 12｜終身全站課程 VIP 通行證 ($600)'
-                    : 'VIP 112 | All-Access Lifetime Pass ($600)'
-                }
-              />
               <PayPalButton
                 packageId={112}
                 priceInUSDT={600}
@@ -370,6 +351,7 @@ export default function Home() {
                     : 'VIP 112 | All-Access Lifetime Pass ($600)'
                 }
               />
+              <BuyNFTButton packageId={112} priceInUSDT={600} />
             </div>
           </div>
         </div>
@@ -404,14 +386,11 @@ export default function Home() {
             {/* 金流與保障標章 */}
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                <span className="px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-400/40 text-blue-200">
-                  💳 Visa / MasterCard / PayUni
-                </span>
                 <span className="px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">
                   🅿️ PayPal 全球刷卡
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-gray-300">
-                  USDT (選用)
+                <span className="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
+                  💎 Web3 USDT 即時結帳
                 </span>
               </div>
               <p className="text-xs text-emerald-300 font-semibold">

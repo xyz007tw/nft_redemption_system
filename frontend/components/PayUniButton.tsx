@@ -12,7 +12,12 @@ interface PayUniButtonProps {
   bookId?: string;
 }
 
-export default function PayUniButton({ packageId, priceInUSDT, productType, productName, bookId }: PayUniButtonProps) {
+export default function PayUniButton(_props: PayUniButtonProps) {
+  // PayUni (統一金流) disabled per policy; retain PayPal & USDT payment gateways only.
+  return null;
+}
+
+export function _UnusedLegacyPayUniButton({ packageId, priceInUSDT, productType, productName, bookId }: PayUniButtonProps) {
   const { address } = useAccount();
   const { t, lang } = useLanguage();
   const isChinese = lang.includes('zh');
