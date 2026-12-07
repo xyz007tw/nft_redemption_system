@@ -1,16 +1,39 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
 import nodemailer from 'nodemailer';
+import {
+  resolveTenantPrivateAiContext,
+  incrementTenantAiUsage,
+} from '@/lib/allianceStore';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
 
-// 🛡️ AI 客服巡檢代理 (Model Health Patrol Agent)：當主模型遭官方停用 (Deprecated / 404) 或配額限流 (429 / 503) 時，
-// 自動巡檢查核並無縫切換至下一個最高 CP 值之官方模型（嚴格避開昂貴的 3.X Thinking 推理模型以防成本失控）
+// 🛡️ AI 客服巡檢代理 (Model Health Patrol Agent)：
+// 統一唯一主力指定最高 CP 值模型 `gemini-2.5-flash-lite`（關閉 Thinking Tokens），
+// 遭遇異常時依序無縫切換備援模型（嚴格避開昂貴的 3.X Thinking 推理模型以防成本失控）
 const CP_VALUE_MODEL_CHAIN = [
-  'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
+  'gemini-2.5-flash',
   'gemini-2.0-flash'
 ];
+
+// Simple per-IP rate limiter (25 messages / hour) to prevent bot abuse
+const chatIpLimiter = new Map<string, { count: number; resetAt: number }>();
+function checkChatIpRateLimit(req: Request, maxPerHour = 25): boolean {
+  const ip =
+    req.headers.get('cf-connecting-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown';
+  const now = Date.now();
+  const entry = chatIpLimiter.get(ip);
+  if (!entry || now > entry.resetAt) {
+    chatIpLimiter.set(ip, { count: 1, resetAt: now + 60 * 60 * 1000 });
+    return true;
+  }
+  if (entry.count >= maxPerHour) return false;
+  entry.count += 1;
+  return true;
+}
 
 // 🌐 跨網域 CORS Header 標準：支援微享全球四大 WordPress 網站 (5208.uk, 5201788.cc, 1801314.cc, 131466.uk) 統一連線諮詢
 const CORS_HEADERS = {
@@ -330,17 +353,24 @@ async function sendUnknownQuestionEmail(userMessage: string, aiReply: string, la
  * 巡代理查核與自動切換最 CP 值模型執行器 (Patrol Agent Model Failover Executor)
  * 當主模型停用或異常時，自動巡檢並切換至下一個可用的高 CP 值模型
  */
-async function generateChatWithModelPatrol(contents: any[], systemInstruction: string): Promise<{ text: string; usedModel: string; switchedFrom?: string }> {
+async function generateChatWithModelPatrol(
+  contents: any[],
+  systemInstruction: string,
+  customClient?: GoogleGenAI
+): Promise<{ text: string; usedModel: string; switchedFrom?: string }> {
+  const client = customClient || ai;
   let lastError: any = null;
   for (let i = 0; i < CP_VALUE_MODEL_CHAIN.length; i++) {
     const candidateModel = CP_VALUE_MODEL_CHAIN[i];
     try {
-      const response = await ai.models.generateContent({
+      const response = await client.models.generateContent({
         model: candidateModel,
         contents,
         config: {
           systemInstruction,
           temperature: 0.7,
+          maxOutputTokens: 600,
+          thinkingConfig: { thinkingBudget: 0 },
         }
       });
       return {
@@ -356,10 +386,159 @@ async function generateChatWithModelPatrol(contents: any[], systemInstruction: s
   throw lastError || new Error('All CP-value Gemini models failed.');
 }
 
+function buildTenantLocalConciergeReply(
+  member: {
+    displayName: string;
+    headline: string;
+    subheadline: string;
+    affiliateUrl: string;
+    contactInfo: string;
+    aiCustomPitch?: string;
+  },
+  reason: 'NO_PRIVATE_KEY' | 'QUOTA_REACHED' | 'KEY_ERROR',
+  language: string
+): string {
+  const isEn = String(language || '').startsWith('en');
+  const pitchLine = member.aiCustomPitch ? `\n💡 ${member.aiCustomPitch}` : '';
+  if (isEn) {
+    return [
+      `👋 Welcome to **${member.displayName}**!`,
+      `${member.headline}`,
+      member.subheadline,
+      pitchLine,
+      `\n🚀 **Get Started / Register Here:** ${member.affiliateUrl}`,
+      `💬 **Direct Team Support:** ${member.contactInfo}`,
+      reason === 'NO_PRIVATE_KEY'
+        ? '\n_(Instant Smart Guide Mode — Team Leader can connect their own Gemini API key in Studio to enable full live AI chat.)_'
+        : '\n_(Live AI assistant is currently resting — please use the direct link or contact above for immediate assistance!)_',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+  return [
+    `👋 您好！歡迎來到 **${member.displayName}** 專屬服務窗口：`,
+    `✨ ${member.headline}`,
+    member.subheadline,
+    pitchLine,
+    `\n🚀 **立即免費了解／專屬推薦通道：** ${member.affiliateUrl}`,
+    `💬 **團隊專屬輔導聯絡方式：** ${member.contactInfo}`,
+    reason === 'NO_PRIVATE_KEY'
+      ? '\n（目前為「零消耗智慧導購模式」；團隊長可於工作台綁定私人 Google Gemini API Key，即刻切換開啟 24H 真人級 AI 對話談單！）'
+      : '\n（本團隊 AI 客服已達本月上限或暫時休眠，請直接點擊上方推薦通道或聯繫輔導窗口，專人為您服務！）',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 export async function POST(req: Request) {
   try {
-    const { message, history, language } = await req.json();
+    if (!checkChatIpRateLimit(req, 25)) {
+      return NextResponse.json(
+        { reply: '⏳ 您提問的速度太快囉，請稍候片刻再繼續諮詢！' },
+        { status: 429, headers: CORS_HEADERS }
+      );
+    }
 
+    const { message, history, language, tenantCode } = await req.json();
+    const safeMessage = String(message || '').trim().slice(0, 1000);
+    if (!safeMessage) {
+      return NextResponse.json({ reply: '請問有什麼可以協助您的呢？' }, { status: 200, headers: CORS_HEADERS });
+    }
+
+    // Limit conversation memory to last 6 turns (3 rounds) to eliminate context snowballing
+    const formattedHistory = (Array.isArray(history) ? history : [])
+      .slice(-6)
+      .map((msg: any) => ({
+        role: msg.role === 'ai' ? 'model' : 'user',
+        parts: [{ text: String(msg.content || '').slice(0, 800) }],
+      }));
+
+    // =========================================================================
+    // 🔐 AI 群伙同盟 (/go/[code]) 專屬「私人型 API (BYOK-Only)」路由
+    // 絕對不消耗微享官方平台 API 額度！僅限團隊長切換自備私人 API Key 啟用。
+    // =========================================================================
+    const cleanTenant = String(tenantCode || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (cleanTenant) {
+      const ctx = await resolveTenantPrivateAiContext(cleanTenant);
+      if (!ctx.found || !ctx.member) {
+        return NextResponse.json(
+          { reply: '找不到此團隊專屬客服設定，請確認網址是否正確。' },
+          { status: 200, headers: CORS_HEADERS }
+        );
+      }
+
+      // If leader has NOT bound a private Gemini API key (or reached their own monthly cap),
+      // serve instant zero-token local concierge reply — $0 platform API cost!
+      if (!ctx.privateApiKey || !ctx.keyOwner) {
+        const localReply = buildTenantLocalConciergeReply(
+          ctx.member,
+          ctx.quotaExceeded ? 'QUOTA_REACHED' : 'NO_PRIVATE_KEY',
+          language || 'zh-TW'
+        );
+        return NextResponse.json(
+          {
+            reply: localReply,
+            activeModel: 'local-concierge-zero-cost',
+            privateApiMode: ctx.quotaExceeded ? 'QUOTA_FALLBACK' : 'LOCAL_CONCIERGE',
+          },
+          { headers: CORS_HEADERS }
+        );
+      }
+
+      // Team Leader HAS bound their own Private Gemini API Key -> run gemini-2.5-flash-lite with their key!
+      const teamPitch = ctx.keyOwner.aiCustomPitch || ctx.member.aiCustomPitch || '';
+      const tenantSystemPrompt = `你是「${ctx.member.displayName}」專屬的 24H AI 談單與輔導客服助理。
+請嚴格圍繞本團隊的業務與推薦資訊，親切、專業、精簡地回覆訪客（字數控制在 250 字以內），並自然引導訪客點擊下方推薦連結或聯繫輔導窗口：
+
+- 團隊／推廣者名稱：${ctx.member.displayName}
+- 主打標語：${ctx.member.headline}
+- 核心說明：${ctx.member.subheadline}
+${teamPitch ? `- 團隊長專屬補充話術：\n${teamPitch}` : ''}
+- 專屬推薦／註冊通道網址：${ctx.member.affiliateUrl}
+- 專屬輔導聯絡方式：${ctx.member.contactInfo}
+
+【嚴格規則】
+1. 回答完訪客問題後，適時附上專屬推薦通道網址 (${ctx.member.affiliateUrl}) 與聯絡方式 (${ctx.member.contactInfo})。
+2. 不可捏造未提供的價格或誇大不實回報；若訪客詢問超出資料範圍的細節，請親切引導其直接聯繫「${ctx.member.contactInfo}」。
+3. 請使用訪客的語言 (${language || 'zh-TW'}) 回覆。`;
+
+      try {
+        const privateClient = new GoogleGenAI({ apiKey: ctx.privateApiKey });
+        const patrolResult = await generateChatWithModelPatrol(
+          [...formattedHistory, { role: 'user', parts: [{ text: safeMessage }] }],
+          tenantSystemPrompt,
+          privateClient
+        );
+        await incrementTenantAiUsage(ctx.keyOwner.code);
+        return NextResponse.json(
+          {
+            reply: patrolResult.text.trim(),
+            activeModel: patrolResult.usedModel,
+            privateApiMode: 'LEADER_PRIVATE_API',
+          },
+          { headers: CORS_HEADERS }
+        );
+      } catch (privateErr) {
+        console.warn(`[Alliance Private AI] Leader key error for ${cleanTenant}:`, privateErr);
+        const fallbackReply = buildTenantLocalConciergeReply(
+          ctx.member,
+          'KEY_ERROR',
+          language || 'zh-TW'
+        );
+        return NextResponse.json(
+          {
+            reply: fallbackReply,
+            activeModel: 'local-concierge-fallback',
+            privateApiMode: 'KEY_ERROR_FALLBACK',
+          },
+          { headers: CORS_HEADERS }
+        );
+      }
+    }
+
+    // =========================================================================
+    // 🌐 微享官方主站 AI 智能客服（使用微享官方 GEMINI_API_KEY，統一跑 gemini-2.5-flash-lite）
+    // =========================================================================
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json(
         { reply: '⚠️ 系統管理員未設置 Gemini API 金鑰，請稍後再試。' },
@@ -367,15 +546,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const formattedHistory = (history || []).map((msg: any) => ({
-      role: msg.role === 'ai' ? 'model' : 'user',
-      parts: [{ text: msg.content }],
-    }));
-
     const patrolResult = await generateChatWithModelPatrol(
       [
         ...formattedHistory,
-        { role: 'user', parts: [{ text: message }] }
+        { role: 'user', parts: [{ text: safeMessage }] }
       ],
       SYSTEM_KNOWLEDGE.replace('\${用戶偏好語言}', language || 'zh-TW')
     );
@@ -385,7 +559,7 @@ export async function POST(req: Request) {
     const cleanReply = rawReply.replace(/\[\[NOTIFY_ADMIN_EMAIL\]\]/g, '').trim();
 
     if (shouldNotifyEmail) {
-      await sendUnknownQuestionEmail(message, cleanReply, language || 'zh-TW');
+      await sendUnknownQuestionEmail(safeMessage, cleanReply, language || 'zh-TW');
     }
 
     return NextResponse.json({

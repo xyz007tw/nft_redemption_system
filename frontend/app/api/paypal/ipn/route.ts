@@ -261,7 +261,7 @@ export async function POST(req: Request) {
         try {
           const { activateOrExtendAllianceMember } = await import('@/lib/allianceStore');
           const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
-          const issued = activateOrExtendAllianceMember({
+          const issued = await activateOrExtendAllianceMember({
             email,
             pkgId: Number(packageId),
             amountUsdt: priceUsdt,

@@ -11,6 +11,7 @@ interface MemberProfile {
   weight: number;
   maxUrls: number;
   seatQuota?: number;
+  parentLeaderCode?: string;
   displayName: string;
   affiliateUrl: string;
   headline: string;
@@ -20,6 +21,14 @@ interface MemberProfile {
   views: number;
   clicks: number;
   expiresAt: string;
+  hasPrivateApiKey?: boolean;
+  inheritedLeaderApiKey?: boolean;
+  apiKeyMasked?: string;
+  apiKeyUpdatedAt?: string;
+  aiMonthlyLimit?: number;
+  aiUsageMonth?: string;
+  aiUsageCount?: number;
+  aiCustomPitch?: string;
 }
 
 interface AdStatus {
@@ -46,6 +55,15 @@ export default function AllianceStudioPage() {
   const [copyMsg, setCopyMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Private AI API Vault state (Team Leader BYOK)
+  const [apiKeyInput, setApiKeyInput] = useState('');
+  const [showKey, setShowKey] = useState(false);
+  const [aiMonthlyLimit, setAiMonthlyLimit] = useState<string>('0');
+  const [aiCustomPitch, setAiCustomPitch] = useState<string>('');
+  const [apiStatusMsg, setApiStatusMsg] = useState('');
+  const [apiLoading, setApiLoading] = useState(false);
+  const [showGuide, setShowGuide] = useState(true);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -61,6 +79,10 @@ export default function AllianceStudioPage() {
         setMember(data.member);
         setAdStatus(data.adStatus || null);
         setVouchers(data.vouchers || []);
+        setAiMonthlyLimit(String(data.member.aiMonthlyLimit || 0));
+        setAiCustomPitch(data.member.aiCustomPitch || '');
+        setApiKeyInput('');
+        setApiStatusMsg('');
       } else {
         setStatusMsg(`❌ ${data.error || '登入失敗'}`);
       }
@@ -107,6 +129,77 @@ export default function AllianceStudioPage() {
     }
   };
 
+  const handleTestPrivateApiKey = async () => {
+    if (!member) return;
+    if (!apiKeyInput.trim()) {
+      setApiStatusMsg('⚠️ 請先貼上您的 Google Gemini API Key 再進行測試連線');
+      return;
+    }
+    setApiLoading(true);
+    setApiStatusMsg('');
+    try {
+      const res = await fetch('/api/alliance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'test_api_key',
+          email: member.email,
+          passcode: member.passcode,
+          apiKey: apiKeyInput.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setApiStatusMsg(data.message || '✅ 連線測試成功！');
+      } else {
+        setApiStatusMsg(data.error || '❌ 連線測試失敗');
+      }
+    } catch {
+      setApiStatusMsg('❌ 測試連線異常，請稍後再試');
+    } finally {
+      setApiLoading(false);
+    }
+  };
+
+  const handleSavePrivateApiKey = async (clear = false) => {
+    if (!member) return;
+    if (!clear && !apiKeyInput.trim() && !member.hasPrivateApiKey) {
+      setApiStatusMsg('⚠️ 請先貼上您的 Google Gemini API Key（AIza... 開頭）');
+      return;
+    }
+    setApiLoading(true);
+    setApiStatusMsg('');
+    try {
+      const res = await fetch('/api/alliance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'save_api_key',
+          email: member.email,
+          passcode: member.passcode,
+          apiKey: clear ? '' : apiKeyInput.trim(),
+          clear,
+          aiMonthlyLimit: Number(aiMonthlyLimit) || 0,
+          aiCustomPitch,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.member) {
+        setMember(data.member);
+        if (clear || apiKeyInput.trim()) {
+          setApiKeyInput('');
+        }
+        setApiStatusMsg(data.message || '✅ 私人 AI 客服設定已更新！');
+      } else {
+        setApiStatusMsg(`❌ ${data.error || '設定失敗'}`);
+      }
+    } catch {
+      setApiStatusMsg('❌ 網路連線異常，請稍後再試');
+    } finally {
+      setApiLoading(false);
+    }
+  };
+
   const handleCopyUnclaimedVouchers = () => {
     const unclaimed = vouchers.filter((v) => !v.claimedByEmail).map((v) => v.voucherCode);
     if (unclaimed.length === 0) return;
@@ -117,6 +210,8 @@ export default function AllianceStudioPage() {
   };
 
   const bridgeUrl = member ? `https://nft1314.party/go/${member.code}` : '';
+  const isTeamLeader = member ? (member.seatQuota || 0) > 0 || !member.parentLeaderCode : false;
+  const aiActive = Boolean(member?.hasPrivateApiKey || member?.inheritedLeaderApiKey);
 
   return (
     <main className="min-h-screen bg-[#0a0a0f] text-white px-4 py-12 font-sans">
@@ -180,13 +275,13 @@ export default function AllianceStudioPage() {
               <div>
                 <div className="text-sm font-black">
                   {adStatus?.active
-                    ? `🟢 萬商廣告系統（32 站群協播）運行中｜剩餘 ${adStatus.remainingDays} 天`
-                    : '🔒 尚未串接「萬商廣告系統」（僅個人預熱頁可使用，尚未接入 32 站群推流）'}
+                    ? `🟢 萬商廣告系統（32 ➔ 100 站群 WordPress 協播）運行中｜剩餘 ${adStatus.remainingDays} 天`
+                    : '🔒 尚未串接「萬商廣告系統」（僅個人預熱頁可使用，尚未接入 32 ➔ 100 站群推流）'}
                 </div>
                 <p className="text-xs text-gray-300 mt-1">
                   {adStatus?.active
                     ? '隨時可至 /ad-studio 管理您的廣告素材，或透過斗內 $15（+1 個月）／ $120（+1 年）續加天數。'
-                    : '只要自行斗內 $15（可協播 1 個月）或 $120（可協播 1 年），付款 0 秒即自動開通並將本子系統掛上 32 站群！'}
+                    : '只要自行斗內 $15（可協播 1 個月）或 $120（可協播 1 年），付款 0 秒即自動開通並掛上 32 ➔ 100 站群 WordPress！'}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
@@ -221,6 +316,195 @@ export default function AllianceStudioPage() {
                 <div className="text-xs text-gray-400">推薦連結真實點擊</div>
                 <div className="text-2xl font-black text-amber-400 mt-1">{member.clicks}</div>
               </div>
+            </div>
+
+            {/* 🔐 Private AI Chatbot API Switcher (BYOK-Only for Team Leaders) */}
+            <div className="rounded-3xl bg-gradient-to-br from-indigo-950/60 via-slate-900/90 to-slate-950 border border-indigo-400/40 p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-black text-indigo-200 flex items-center gap-2">
+                    <span>🔑</span>
+                    <span>團隊長專屬「私人型 AI 客服 API」切換中心（gemini-2.5-flash-lite）</span>
+                  </h2>
+                  <p className="text-xs text-gray-300 mt-1">
+                    本系統 AI 客服採「<strong>私人 API 專屬制</strong>」：未設定私人 API 時，預熱頁會自動隱藏 AI 客服按鈕；團隊長綁定自己的 Google Gemini API 後，自己與旗下全組織（5～50 套）立即同步開啟 24H 專屬 AI 談單客服！
+                  </p>
+                </div>
+                <span
+                  className={`px-3 py-1.5 rounded-full text-xs font-black whitespace-nowrap self-start sm:self-center ${
+                    aiActive
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/50'
+                      : 'bg-slate-800 text-gray-300 border border-white/15'
+                  }`}
+                >
+                  {aiActive ? '🟢 AI 客服已啟用' : '⚪ AI 客服隱藏中（未綁定 API）'}
+                </span>
+              </div>
+
+              {isTeamLeader ? (
+                <>
+                  {/* Current Bound Status */}
+                  {member.hasPrivateApiKey && (
+                    <div className="rounded-2xl bg-emerald-950/40 border border-emerald-400/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                      <div className="space-y-1">
+                        <div className="font-bold text-emerald-300">
+                          ✅ 已加密綁定私人金鑰：<code className="bg-black/40 px-2 py-0.5 rounded">{member.apiKeyMasked || 'AIza••••'}</code>
+                        </div>
+                        <div className="text-gray-300">
+                          本月組織累計 AI 對話：<strong>{member.aiUsageCount || 0}</strong> 句
+                          {member.aiMonthlyLimit && member.aiMonthlyLimit > 0
+                            ? `（上限設定：${member.aiMonthlyLimit} 句／月）`
+                            : '（未設上限，依您的 Google API 額度運行）'}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={apiLoading}
+                        onClick={() => handleSavePrivateApiKey(true)}
+                        className="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 font-bold text-xs cursor-pointer"
+                      >
+                        🗑️ 清除金鑰並隱藏 AI 客服
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Step-by-Step Guide for Leaders */}
+                  <div className="rounded-2xl bg-black/40 border border-cyan-400/30 p-4 space-y-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setShowGuide((v) => !v)}
+                      className="w-full flex items-center justify-between text-left text-xs sm:text-sm font-black text-cyan-300 cursor-pointer"
+                    >
+                      <span>📖 【新手 2 分鐘上手】如何申請並切換自己的 Google Gemini AI 客服 API？（3 步驟教學）</span>
+                      <span className="text-xs text-gray-400">{showGuide ? '▲ 收合教學' : '▼ 展開教學'}</span>
+                    </button>
+                    {showGuide && (
+                      <ol className="text-xs text-gray-200 space-y-2 list-decimal list-inside leading-relaxed pt-1 border-t border-white/10">
+                        <li>
+                          <strong>前往 Google AI Studio 免費申請金鑰：</strong>點擊開啟{' '}
+                          <a
+                            href="https://aistudio.google.com/app/apikey"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-cyan-300 underline font-bold hover:text-cyan-200"
+                          >
+                            https://aistudio.google.com/app/apikey ↗
+                          </a>
+                          ，並使用您自己的 Google / Gmail 帳號登入。
+                        </li>
+                        <li>
+                          <strong>建立並複製 API Key：</strong>點擊藍色按鈕「<strong>Create API key（建立 API 金鑰）</strong>」，選擇任一專案後，複製系統產生以 <code className="text-emerald-300">AIza...</code> 開頭的金鑰。
+                          <span className="block text-gray-400 mt-0.5 ml-4">
+                            💡 系統統一鎖定官方最省錢模型 <code className="text-amber-300">gemini-2.5-flash-lite</code>（關閉思考消耗），Google 官方即內附免費試用額度；若團隊流量大也可於 Google Cloud 綁卡按量計費（單句成本僅約 $0.00045 USD）。
+                          </span>
+                        </li>
+                        <li>
+                          <strong>貼上 ➔ 測試 ➔ 啟用（一鍵同步全團隊）：</strong>將金鑰貼入下方欄位 ➔ 點擊「<strong>🧪 測試連線</strong>」確認通過 ➔ 點擊「<strong>🔐 加密儲存並啟用 AI 客服</strong>」。您的預熱頁與旗下 5～50 位下線預熱頁將立即顯示並啟用專屬 AI 談單客服！若想暫停，隨時按「清除金鑰」即自動隱藏。
+                        </li>
+                      </ol>
+                    )}
+                  </div>
+
+                  {/* Leader Private API Key Input Form */}
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-bold text-indigo-200 mb-1.5">
+                        Google Gemini API Key（採銀行級 AES-256-GCM 加密儲存，絕不外洩明文）
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type={showKey ? 'text' : 'password'}
+                          value={apiKeyInput}
+                          onChange={(e) => setApiKeyInput(e.target.value)}
+                          placeholder={
+                            member.hasPrivateApiKey
+                              ? '已綁定金鑰（如需更換，請直接貼上新的 AIza... 金鑰）'
+                              : '貼上您的 Google Gemini API Key (AIza...)'
+                          }
+                          className="flex-1 px-4 py-3 rounded-xl bg-black/60 border border-indigo-400/40 text-white text-sm font-mono"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowKey((s) => !s)}
+                          className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200 cursor-pointer"
+                        >
+                          {showKey ? '隱藏' : '顯示'}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-gray-300 mb-1.5">
+                          組織月度安全防刷上限（句／月，填 0 = 不限制）
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={500000}
+                          value={aiMonthlyLimit}
+                          onChange={(e) => setAiMonthlyLimit(e.target.value)}
+                          placeholder="0"
+                          className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-gray-300 mb-1.5">
+                          團隊專屬 AI 談單補充話術（選填，教 AI 怎麼介紹您的項目）
+                        </label>
+                        <input
+                          type="text"
+                          value={aiCustomPitch}
+                          onChange={(e) => setAiCustomPitch(e.target.value)}
+                          placeholder="例：主打全球健康電商會員制，免囤貨、免重銷，加入即可享團隊 1 對 1 帶教..."
+                          className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    {apiStatusMsg && (
+                      <div
+                        className={`text-xs sm:text-sm font-bold ${
+                          apiStatusMsg.startsWith('✅') ? 'text-emerald-300' : 'text-amber-300'
+                        }`}
+                      >
+                        {apiStatusMsg}
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        disabled={apiLoading}
+                        onClick={handleTestPrivateApiKey}
+                        className="px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs sm:text-sm cursor-pointer"
+                      >
+                        {apiLoading ? '處理中...' : '🧪 測試連線'}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={apiLoading}
+                        onClick={() => handleSavePrivateApiKey(false)}
+                        className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer"
+                      >
+                        {apiLoading ? '加密儲存中...' : '🔐 加密儲存並啟用 AI 客服'}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="rounded-2xl bg-black/40 border border-white/10 p-4 text-xs text-gray-300 leading-relaxed">
+                  {member.inheritedLeaderApiKey ? (
+                    <span className="text-emerald-300 font-bold">
+                      ✅ 您的團隊長已完成私人 AI 客服 API 設定！您的專屬預熱頁（/go/{member.code}）已自動同步開啟 24H 團隊專屬 AI 談單客服，無需額外操作。
+                    </span>
+                  ) : (
+                    <span>
+                      ⚪ 目前您的團隊長尚未綁定私人 AI 客服 API，因此您的預熱頁會自動隱藏 AI 客服按鈕（訪客仍可正常瀏覽影片、點擊您的專屬推薦連結與聯繫窗口）。如需開啟 24H AI 談單，請聯繫您的團隊長於領袖工作台綁定 Google Gemini API 即可全組同步啟用！
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Leader Batch Voucher Manager */}
@@ -329,11 +613,12 @@ export default function AllianceStudioPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-300 mb-1.5">YouTube 解說影片嵌入網址 (選填)</label>
+                  <label className="block text-xs font-bold text-gray-300 mb-1.5">YouTube / Vimeo 解說影片網址 (選填，自動轉安全嵌入)</label>
                   <input
                     type="url"
                     value={member.videoUrl}
                     onChange={(e) => setMember({ ...member, videoUrl: e.target.value })}
+                    placeholder="https://www.youtube.com/watch?v=..."
                     className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-sm"
                   />
                 </div>
@@ -353,7 +638,7 @@ export default function AllianceStudioPage() {
                 disabled={loading}
                 className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-base cursor-pointer"
               >
-                {loading ? '同步儲存中...' : '💾 儲存並立即更新預熱頁'}
+                {loading ? '儲存中...' : '💾 儲存設定並即時更新預熱頁'}
               </button>
             </form>
           </div>

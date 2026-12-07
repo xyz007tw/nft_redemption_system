@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/lib/LanguageContext';
 
 function renderMessageContent(content: string) {
@@ -47,6 +48,16 @@ function renderMessageContent(content: string) {
 }
 
 export default function ChatWidget() {
+  const pathname = usePathname();
+  const goMatch = pathname?.match(/^\/go\/([a-z0-9_-]+)/i);
+  const tenantCode = goMatch ? goMatch[1].toLowerCase() : null;
+
+  const [tenantState, setTenantState] = useState<{
+    checked: boolean;
+    aiEnabled: boolean;
+    displayName: string;
+  }>({ checked: false, aiEnabled: false, displayName: '' });
+
   const [isOpen, setIsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopMenuOpen, setDesktopMenuOpen] = useState(false);
@@ -57,17 +68,52 @@ export default function ChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { lang } = useLanguage();
 
+  useEffect(() => {
+    if (!tenantCode) {
+      setTenantState({ checked: true, aiEnabled: false, displayName: '' });
+      return;
+    }
+    let cancelled = false;
+    setTenantState({ checked: false, aiEnabled: false, displayName: '' });
+    setMessages([]);
+    setIsOpen(false);
+    fetch(`/api/alliance?code=${encodeURIComponent(tenantCode)}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (cancelled) return;
+        if (d.success && d.profile) {
+          setTenantState({
+            checked: true,
+            aiEnabled: Boolean(d.profile.aiEnabled),
+            displayName: d.profile.displayName || '團隊專屬',
+          });
+        } else {
+          setTenantState({ checked: true, aiEnabled: false, displayName: '' });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setTenantState({ checked: true, aiEnabled: false, displayName: '' });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tenantCode]);
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const welcomeMessage = lang === 'zh-TW' ? '您好！我是微享 AI 專屬客服 🤖 歡迎諮詢 25% 分潤、$990 電子書自動販賣機，或點擊參觀全新成立的【AI 雲教室 / 微享商學院】(https://vip.5208.uk/courses/) 免費試讀第 1 講與【🧭 AI-ATM實戰百科】(https://vip.5208.uk/learning-zone/)！請問有什麼可以協助您？' :
+  const defaultWelcomeMessage = lang === 'zh-TW' ? '您好！我是微享 AI 專屬客服 🤖 歡迎諮詢 25% 分潤、$990 電子書自動販賣機，或點擊參觀全新成立的【AI 雲教室 / 微享商學院】(https://vip.5208.uk/courses/) 免費試讀第 1 講與【🧭 AI-ATM實戰百科】(https://vip.5208.uk/learning-zone/)！請問有什麼可以協助您？' :
                          lang === 'zh-CN' ? '您好！我是微享 AI 专属客服 🤖 欢迎咨询 25% 分润、$990 电子书自动贩卖机，或点击参观全新成立的【AI 云教室 / 微享商学院】(https://vip.5208.uk/courses/) 免费试读第 1 讲与【🧭 AI-ATM实战百科】(https://vip.5208.uk/learning-zone/)！请问有什么可以协助您？' :
                          lang === 'en-US' ? 'Hello! I am the WeiXiang AI Assistant 🤖 Ask me about our 25% Affiliate Program, E-Book SaaS, or visit our newly launched [AI Cloud Classroom](https://vip.5208.uk/courses/) (Lesson 1 Free Preview!) and [🧭 AI-ATM Master Hub](https://vip.5208.uk/learning-zone/). How can I help you today?' :
                          lang === 'ja-JP' ? 'こんにちは！WeiXiang AIアシスタントです 🤖 25%アフィリエイトや電子書籍SaaSのご相談、または新設の【AIクラウド教室】(https://vip.5208.uk/courses/)（第1講無料試読）＆【🧭 AI-ATM実践百科】(https://vip.5208.uk/learning-zone/)へぜひお越しください！' :
                          lang === 'ko-KR' ? '안녕하세요! WeiXiang AI 어시스턴트입니다 🤖 25% 제휴 프로그램, $990 지식 자판기 AI-ATM 또는 [AI 클라우드 클래스룸](https://vip.5208.uk/courses/) (제1강 무료 시독) 및 [🧭 AI-ATM 실전 백과](https://vip.5208.uk/learning-zone/)에 대해 무엇이든 물어보세요!' :
                          lang === 'id-ID' ? 'Halo! Saya Asisten AI WeiXiang 🤖 Tanyakan tentang Komisi Afiliasi 25%, Mesin Penjual E-Book $990, atau kunjungi [Kelas Cloud AI](https://vip.5208.uk/courses/) (Bab 1 Gratis!) dan [🧭 Ensiklopedia AI-ATM](https://vip.5208.uk/learning-zone/). Ada yang bisa saya bantu?' :
                          'Xin chào! Tôi là Trợ lý AI WeiXiang 🤖 Hãy hỏi tôi về Hoa hồng 25%, Máy bán E-Book $990 hoặc ghé thăm [Lớp Học Đám Mây AI](https://vip.5208.uk/courses/) và [🧭 Bách Khoa Thực Chiến AI-ATM](https://vip.5208.uk/learning-zone/)!';
+
+  const welcomeMessage = tenantCode
+    ? `👋 您好！我是【${tenantState.displayName}】專屬 24H AI 談單客服 🤖 有任何關於本團隊方案或加入流程的問題，都歡迎隨時提問！`
+    : defaultWelcomeMessage;
 
   useEffect(() => {
     scrollToBottom();
@@ -145,7 +191,12 @@ export default function ChatWidget() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userText, history: messages, language: lang })
+        body: JSON.stringify({
+          message: userText,
+          history: messages,
+          language: lang,
+          ...(tenantCode ? { tenantCode } : {}),
+        })
       });
 
       if (!response.ok) throw new Error('Network response was not ok');
@@ -159,6 +210,96 @@ export default function ChatWidget() {
       setIsLoading(false);
     }
   };
+
+  // 🔐 同盟預熱頁 (/go/[code]) 私人 API 隱私隔離守則：
+  // 1. 若團隊長尚未設定自己的私人 Gemini API Key -> 直接完全隱藏 AI 客服與所有微享官方懸浮鈕！
+  // 2. 若團隊長已設定私人 API Key -> 僅顯示該團隊專屬 AI 談單客服按鈕（絕不顯示微享官方導流按鈕防搶客）
+  if (tenantCode) {
+    if (!tenantState.checked || !tenantState.aiEnabled) {
+      return null;
+    }
+    return (
+      <>
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3">
+          {!isOpen && (
+            <div className="hidden sm:block relative animate-bounce">
+              <div className="bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 px-4 py-2 rounded-2xl shadow-lg font-black text-xs whitespace-nowrap">
+                💬 {tenantState.displayName} AI 客服
+              </div>
+            </div>
+          )}
+          <button
+            onClick={toggleChat}
+            className="w-14 h-14 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full flex items-center justify-center text-slate-950 shadow-[0_0_24px_rgba(16,185,129,0.5)] hover:scale-110 transition-transform shrink-0 cursor-pointer"
+            aria-label="Open Team AI Chat"
+          >
+            {isOpen ? <span className="text-2xl font-black">×</span> : <span className="text-2xl">💬</span>}
+          </button>
+        </div>
+
+        {isOpen && (
+          <div className="fixed bottom-20 right-3 left-3 sm:left-auto sm:bottom-24 sm:right-6 sm:w-96 h-[460px] sm:h-[500px] bg-[#0F172A] border border-emerald-400/30 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden backdrop-blur-xl">
+            <div className="bg-gradient-to-r from-emerald-600 to-cyan-600 p-3.5 flex items-center justify-between">
+              <h3 className="text-white font-bold flex items-center gap-2 text-sm truncate">
+                <span className="animate-pulse">🤖</span> {tenantState.displayName} AI 客服
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="text-white/80 hover:text-white text-sm font-black px-2 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {messages.map((msg, idx) => (
+                <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div
+                    className={`max-w-[82%] p-3 rounded-2xl ${
+                      msg.role === 'user'
+                        ? 'bg-emerald-500 text-slate-950 font-medium rounded-tr-none'
+                        : 'bg-white/10 text-gray-200 rounded-tl-none'
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-wrap leading-relaxed">{renderMessageContent(msg.content)}</p>
+                  </div>
+                </div>
+              ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-white/10 p-3 rounded-2xl rounded-tl-none flex gap-2">
+                    <div className="w-2 h-2 bg-emerald-400 rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-emerald-400 rounded-full animate-bounce delay-75"></div>
+                    <div className="w-2 h-2 bg-emerald-400 rounded-full animate-bounce delay-150"></div>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+            <div className="p-3 bg-white/5 border-t border-white/10">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
+                  placeholder="輸入您想了解的問題..."
+                  className="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
+                />
+                <button
+                  onClick={sendMessage}
+                  disabled={!input.trim() || isLoading}
+                  className="bg-emerald-500 hover:bg-emerald-400 disabled:bg-gray-600 text-slate-950 font-black px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+                >
+                  ➤
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
 
   return (
     <>

@@ -21,14 +21,14 @@ export default function AllianceLandingPage() {
         ? [
             '✓ 立刻產出 5 組「子系統開通序號」發給下線夥伴',
             '✓ 每位下線輸入推薦網址 10 秒建好專屬預熱頁 (/go/代碼)',
-            '✓ 預熱頁皆內建 24H AI 智慧客服＋即時曝光點擊戰報',
+            '✓ 支援團隊長切換「私人型 AI 客服 API」（附 3 步驟申請教學，未綁定時自動隱藏）',
             '⚠️ 本方案不含「萬商廣告系統」32 站群協播權限',
             '💡 各子系統皆可自行斗內 $15(1個月) / $120(1年) 啟用全網推流',
           ]
         : [
             '✓ Generates 5 activation voucher codes for your team members',
             '✓ Each member launches a custom bridge page (/go/code) in 10s',
-            '✓ Built-in 24/7 AI sales chatbot + live click analytics',
+            '✓ Supports Leader Private AI Chatbot API (BYOK with 3-step guide; hidden until bound)',
             '⚠️ Global Ad Studio 32-site rotation not included by default',
             '💡 Each sub-account can independently donate $15/mo or $120/yr for ads',
           ],
@@ -129,8 +129,8 @@ export default function AllianceLandingPage() {
         </h1>
         <p className="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
           {isChinese
-            ? '專為直銷領袖與聯盟團隊打造的批量複製引擎！購買後立即發放多組開通序號，下線 10 秒建立專屬預熱頁（/go/代碼）與 24H AI 談單客服；並可透過 $15/月 或 $120/年 接入「萬商廣告系統」——透過目前 32 座 WordPress 站群（持續擴編至 100 站 WordPress），每日全自動發佈 100～300 篇文案與可串接導購的視頻，讓您的廣告輪播直接呈現在每一篇 SEO／GEO 文案內容中！'
-            : 'Built for team leaders and affiliate networks. Issue vouchers so reps launch their own /go/code funnel + 24/7 AI chat in 10 seconds, and plug into Global Ad Studio ($15/mo or $120/yr): 32 WordPress sites scaling to 100 WP sites, publishing 100–300 daily SEO/GEO articles & shoppable video posts with your ads rotating directly inside every article!'}
+            ? '專為直銷領袖與聯盟團隊打造的批量複製引擎！購買後立即發放多組開通序號，下線 10 秒建立專屬預熱頁（/go/代碼），團隊長可於工作台依 3 步驟切換自己的「私人型 Google Gemini AI 客服 API」（未設定時自動隱藏，不抽成、零平台限制）；並可透過 $15/月 或 $120/年 接入「萬商廣告系統」——透過目前 32 座 WordPress 站群（持續擴編至 100 站 WordPress），每日全自動發佈 100～300 篇文案與可串接導購的視頻，讓您的廣告輪播直接呈現在每一篇 SEO／GEO 文案內容中！'
+            : 'Built for team leaders and affiliate networks. Issue vouchers so reps launch their own /go/code funnel in 10 seconds, and leaders can switch on their own Private Google Gemini AI Chatbot API in 3 easy steps (auto-hidden when unbound). Plus plug into Global Ad Studio ($15/mo or $120/yr): 32 WordPress sites scaling to 100 WP sites, publishing 100–300 daily SEO/GEO articles & shoppable video posts with your ads rotating directly inside every article!'}
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a

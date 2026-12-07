@@ -243,6 +243,54 @@ export async function POST(req: Request) {
           <p>（若未立即看到下載連結，亦可前往 https://nft1314.party/dashboard 領取 4 語系下載包。）</p>
           <p>微享 AI 團隊 敬上</p>
         `;
+      } else if (productType === 'ALLIANCE_SAAS' || [201, 202, 203].includes(purchasedPkgId)) {
+        try {
+          const { activateOrExtendAllianceMember } = await import('@/lib/allianceStore');
+          const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
+          const issued = await activateOrExtendAllianceMember({
+            email: cleanEmail,
+            pkgId: purchasedPkgId,
+            amountUsdt: pkgPrice,
+          });
+          const { member, issuedVouchers, leaderAdDays, subAdTrialDays } = issued;
+
+          if (leaderAdDays > 0) {
+            await activateOrExtendSponsorAdAccount({
+              email: cleanEmail,
+              paidAmountUsdt: pkgPrice,
+              walletAddress,
+              explicitDaysToAdd: leaderAdDays,
+              explicitPlanTier: pkgPrice >= 550 ? 'GOLD_888' : 'RESIDENT_120',
+              idempotencyKey: `ALLIANCE_WEB3_${redeemCourseTxnId}`,
+              adminNote: `Web3 AI 群伙同盟批量版 (${member.tier}, 開通 ${issuedVouchers.length} 組序號, 自用廣告 ${leaderAdDays}天)`,
+              sendWelcomeEmail: false,
+            });
+          }
+
+          const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party';
+          const voucherListHtml = issuedVouchers.map((v) => v.voucherCode).join('<br/>');
+          emailSubject = `🤝 【批量發卡開通成功】${issuedVouchers.length} 組團隊子系統序號已產生！`;
+          emailHtml = `
+            <div style="font-family: sans-serif; max-width: 640px; padding: 24px; border: 1px solid #e5e7eb; border-radius: 16px;">
+              <h2 style="color: #0f172a; margin-top: 0;">🎉 您的 AI 群伙同盟批量發卡系統已啟動！</h2>
+              <p>您的 USDT 付款（$${pkgPrice} USDT）已確認收訖，系統已為您產生 <strong>${issuedVouchers.length} 組「子系統開通序號」</strong>：</p>
+              <div style="background: #f8fafc; padding: 18px; border-radius: 12px; margin: 18px 0; border: 1px solid #cbd5e1;">
+                <p style="margin: 6px 0;"><strong>🔐 領袖工作台：</strong><a href="${siteUrl}/alliance/studio">${siteUrl}/alliance/studio</a></p>
+                <p style="margin: 6px 0;"><strong>📧 登入信箱：</strong>${member.email}</p>
+                <p style="margin: 6px 0;"><strong>🔑 專屬通行碼：</strong><code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">${member.passcode}</code></p>
+                <p style="margin: 6px 0;"><strong>🌐 領袖專屬預熱頁：</strong><a href="${siteUrl}/go/${member.code}">${siteUrl}/go/${member.code}</a></p>
+                <p style="margin: 6px 0;"><strong>📢 領袖萬商廣告權限：</strong>${leaderAdDays > 0 ? `✅ 已開通 ${leaderAdDays} 天（1 年）` : '未包含（可於後台隨時斗內 $15/月 或 $120/年 開通）'}</p>
+              </div>
+              <div style="background: #ecfeff; padding: 16px; border-radius: 12px; border: 1px solid #67e8f9; margin-bottom: 16px;">
+                <div style="font-weight: bold; color: #0e7490; margin-bottom: 8px;">🎟️ 本次發放的 ${issuedVouchers.length} 組子系統序號（下線可至 ${siteUrl}/alliance/claim 自助輸入開通${subAdTrialDays > 0 ? '，每套自動送 30 天萬商廣告體驗' : ''}）：</div>
+                <div style="font-family: monospace; font-size: 13px; color: #0f172a; line-height: 1.6;">${voucherListHtml}</div>
+              </div>
+              <p style="font-size: 12px; color: #475569;">💡 提示：AI 談單客服採「團隊長私人 API 切換制」，登入工作台依 3 步驟貼上您的 Google Gemini API Key，即可讓全組織 5～50 套子系統同步啟動 24H AI 談單！</p>
+            </div>
+          `;
+        } catch (allianceErr) {
+          console.error('[Redeem] Alliance SaaS activation error:', allianceErr);
+        }
       } else if (productType === 'SPONSOR') {
         try {
           const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');

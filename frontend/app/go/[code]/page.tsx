@@ -12,6 +12,7 @@ interface PublicProfile {
   subheadline: string;
   videoUrl: string;
   contactInfo: string;
+  aiEnabled?: boolean;
 }
 
 export default function AllianceBridgePage() {
@@ -103,7 +104,9 @@ export default function AllianceBridgePage() {
 
         <div className="mt-8 p-5 rounded-2xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-300">
           <div>💬 專屬輔導窗口：<strong>{profile.contactInfo}</strong></div>
-          <div className="text-gray-400 mt-1">右下角內建 24H AI 智慧客服，有任何問題皆可即時提問！</div>
+          {profile.aiEnabled && (
+            <div className="text-emerald-300/90 mt-1">🤖 右下角已啟用本團隊專屬 24H AI 談單客服，有任何問題皆可即時提問！</div>
+          )}
         </div>
 
         <div className="mt-8 text-xs text-gray-500">

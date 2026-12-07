@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
+import { GoogleGenAI } from '@google/genai';
 import {
   getAllianceMemberByCode,
   verifyAllianceLogin,
   updateAllianceProfile,
+  updateAlliancePrivateApiKey,
   getLeaderVouchers,
   redeemAllianceVoucher,
+  sanitizeMemberForClient,
 } from '@/lib/allianceStore';
 import {
   loadAdNetworkStore,
@@ -12,6 +15,28 @@ import {
   getRemainingDays,
   activateOrExtendSponsorAdAccount,
 } from '@/lib/adNetwork';
+
+// Simple in-memory IP rate limiter for login/claim/test_api_key
+const rateBucket = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(req: Request, keyPrefix: string, maxRequests: number, windowMs: number): boolean {
+  const ip =
+    req.headers.get('cf-connecting-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown';
+  const key = `${keyPrefix}:${ip}`;
+  const now = Date.now();
+  const entry = rateBucket.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateBucket.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (entry.count >= maxRequests) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
 
 async function getMemberAdStatus(email: string) {
   try {
@@ -38,11 +63,14 @@ export async function GET(req: Request) {
   if (!code) {
     return NextResponse.json({ success: false, error: 'Missing code' }, { status: 400 });
   }
-  const member = getAllianceMemberByCode(code);
+  const { member, store } = await getAllianceMemberByCode(code);
   if (!member || !member.active) {
     return NextResponse.json({ success: false, error: 'Not found' }, { status: 404 });
   }
-  // Never expose passcode or private email on public GET
+  const safe = sanitizeMemberForClient(member, store);
+  const aiEnabled = Boolean(safe.hasPrivateApiKey || safe.inheritedLeaderApiKey);
+
+  // Never expose passcode, private email, or API key on public GET
   return NextResponse.json({
     success: true,
     profile: {
@@ -57,6 +85,7 @@ export async function GET(req: Request) {
       contactInfo: member.contactInfo,
       views: member.views,
       clicks: member.clicks,
+      aiEnabled,
     },
   });
 }
@@ -67,7 +96,10 @@ export async function POST(req: Request) {
     const action = body.action || 'login';
 
     if (action === 'claim') {
-      const result = redeemAllianceVoucher({
+      if (!checkRateLimit(req, 'alliance_claim', 15, 60 * 60 * 1000)) {
+        return NextResponse.json({ success: false, error: '操作過於頻繁，請稍後再試' }, { status: 429 });
+      }
+      const result = await redeemAllianceVoucher({
         voucherCode: body.voucherCode,
         email: body.email,
         affiliateUrl: body.affiliateUrl,
@@ -79,7 +111,7 @@ export async function POST(req: Request) {
 
       // If this voucher carries a 30-day Ad Studio trial ($600 50-seat plan), start countdown on activation
       let adTrialActivated = false;
-      if (result.voucher.subAdTrialDays > 0) {
+      if (result.voucher.subAdTrialDays > 0 && result.voucher.voucherCode !== 'AL-DEMO-01') {
         try {
           const adRes = await activateOrExtendSponsorAdAccount({
             email: result.member.email,
@@ -120,8 +152,8 @@ export async function POST(req: Request) {
                 </div>
                 <p style="font-size: 13px; color: #334155;">${
                   result.voucher.subAdTrialDays > 0
-                    ? `🎁 本序號已同步為您免費啟動 <strong>${result.voucher.subAdTrialDays} 天萬商廣告系統體驗</strong>！期滿後可於後台隨時斗內 $15/月 或 $120/年 續用 32 站群推流。`
-                    : '📢 提示：本子系統尚未串接 32 站群萬商廣告系統；隨時可登入工作台斗內 $15（1 個月）或 $120（1 年）立即啟動全網協播！'
+                    ? `🎁 本序號已同步為您免費啟動 <strong>${result.voucher.subAdTrialDays} 天萬商廣告系統體驗</strong>！期滿後可於後台隨時斗內 $15/月 或 $120/年 續用 32 ➔ 100 站群 WordPress 推流。`
+                    : '📢 提示：本子系統尚未串接 32 ➔ 100 站群 WordPress 萬商廣告系統；隨時可登入工作台斗內 $15（1 個月）或 $120（1 年）立即啟動全網協播！'
                 }</p>
               </div>
             `,
@@ -148,19 +180,27 @@ export async function POST(req: Request) {
     }
 
     if (action === 'login') {
-      const member = verifyAllianceLogin(email, passcode);
+      if (!checkRateLimit(req, 'alliance_login', 20, 15 * 60 * 1000)) {
+        return NextResponse.json({ success: false, error: '登入嘗試過多，請 15 分鐘後再試' }, { status: 429 });
+      }
+      const { member, store } = await verifyAllianceLogin(email, passcode);
       if (!member) {
         return NextResponse.json({ success: false, error: '信箱或通行碼錯誤，請檢查開通信件' }, { status: 401 });
       }
       const [adStatus, vouchers] = await Promise.all([
         getMemberAdStatus(member.email),
-        Promise.resolve(getLeaderVouchers(member.code)),
+        getLeaderVouchers(member.code),
       ]);
-      return NextResponse.json({ success: true, member, adStatus, vouchers });
+      return NextResponse.json({
+        success: true,
+        member: sanitizeMemberForClient(member, store),
+        adStatus,
+        vouchers,
+      });
     }
 
     if (action === 'update') {
-      const updated = updateAllianceProfile({
+      const { member: updated } = await updateAllianceProfile({
         email,
         passcode,
         displayName: body.displayName,
@@ -169,15 +209,76 @@ export async function POST(req: Request) {
         subheadline: body.subheadline,
         videoUrl: body.videoUrl,
         contactInfo: body.contactInfo,
+        aiCustomPitch: body.aiCustomPitch,
       });
       if (!updated) {
         return NextResponse.json({ success: false, error: '驗證失敗，無法更新設定' }, { status: 401 });
       }
       const [adStatus, vouchers] = await Promise.all([
         getMemberAdStatus(updated.email),
-        Promise.resolve(getLeaderVouchers(updated.code)),
+        getLeaderVouchers(updated.code),
       ]);
       return NextResponse.json({ success: true, member: updated, adStatus, vouchers });
+    }
+
+    if (action === 'test_api_key') {
+      if (!checkRateLimit(req, 'alliance_test_key', 10, 10 * 60 * 1000)) {
+        return NextResponse.json({ success: false, error: '測試過於頻繁，請稍候再試' }, { status: 429 });
+      }
+      const { member } = await verifyAllianceLogin(email, passcode);
+      if (!member) {
+        return NextResponse.json({ success: false, error: '身分驗證失敗' }, { status: 401 });
+      }
+      const testKey = String(body.apiKey || '').trim();
+      if (!testKey.startsWith('AIza') || testKey.length < 25) {
+        return NextResponse.json({ success: false, error: '金鑰格式不正確（Google Gemini API Key 應以 AIza 開頭）' }, { status: 400 });
+      }
+      try {
+        const testAi = new GoogleGenAI({ apiKey: testKey });
+        const probe = await testAi.models.generateContent({
+          model: 'gemini-2.5-flash-lite',
+          contents: [{ role: 'user', parts: [{ text: 'OK' }] }],
+          config: {
+            maxOutputTokens: 16,
+            thinkingConfig: { thinkingBudget: 0 },
+          },
+        });
+        const replyText = (probe.text || '').trim();
+        return NextResponse.json({
+          success: true,
+          message: `✅ 連線測試成功！已確認您的私人 API 可正常驅動 gemini-2.5-flash-lite（回應：${replyText.slice(0, 20) || 'OK'}）。`,
+        });
+      } catch (probeErr: any) {
+        const errMsg = String(probeErr?.message || probeErr || 'Unknown error');
+        return NextResponse.json(
+          {
+            success: false,
+            error: `❌ API 金鑰連線失敗：${errMsg.slice(0, 140)}（請確認金鑰未過期且已啟用 Generative Language API）`,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (action === 'save_api_key') {
+      const res = await updateAlliancePrivateApiKey({
+        email,
+        passcode,
+        apiKey: body.apiKey,
+        clear: Boolean(body.clear),
+        aiMonthlyLimit: body.aiMonthlyLimit,
+        aiCustomPitch: body.aiCustomPitch,
+      });
+      if (!res.success || !res.member) {
+        return NextResponse.json({ success: false, error: res.error || '私人 API 設定失敗' }, { status: 400 });
+      }
+      return NextResponse.json({
+        success: true,
+        member: res.member,
+        message: body.clear
+          ? '✅ 已清除私人 API 金鑰，已切換回零消耗本地導購模式。'
+          : '✅ 私人 Gemini API 金鑰已加密儲存並立即啟用！您的預熱頁與旗下全組織子帳號現已由您的私人 API 提供 24H AI 談單客服。',
+      });
     }
 
     return NextResponse.json({ success: false, error: 'Unsupported action' }, { status: 400 });

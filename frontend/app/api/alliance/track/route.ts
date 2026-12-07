@@ -6,7 +6,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const code = String(body.code || '');
     const event = body.event === 'click' ? 'click' : 'view';
-    const stats = recordAllianceEvent(code, event);
+    const stats = await recordAllianceEvent(code, event);
     if (!stats) {
       return NextResponse.json({ success: false, error: 'Not found' }, { status: 404 });
     }
