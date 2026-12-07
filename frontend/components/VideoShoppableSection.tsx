@@ -986,8 +986,8 @@ export default function VideoShoppableSection() {
                   </h3>
                   <p className="text-sm text-slate-200 leading-relaxed">
                     {isZh
-                      ? '經營全球網購會員訂閱或聯盟事業，自己單打獨鬥太慢！立刻啟動 $150 批發組：領袖本人直接開通「萬商廣告系統 1 年（365 天）」在 32 站群 24H 自動吸客，同時產出 30 組子系統開通序號發給下線（平均每套只要 $5），每位下線 10 秒建立專屬預熱頁與 24H AI 談單客服，想接入 32 站推流只需自行斗內 $15/月 或 $120/年！'
-                      : 'Stop grinding solo on global subscription referrals! Unlock 30 activation vouchers for your downline ($5/seat average) plus 1 full year of Global Ad Studio (32 sites) for yourself. Each rep sets up their own /go/code funnel + 24/7 AI closer in 10 seconds and can optionally donate $15/mo or $120/yr for 32-site traffic.'}
+                      ? '經營全球網購會員訂閱或聯盟事業，自己單打獨鬥太慢！立刻啟動 $150 批發組：領袖本人直接開通「萬商廣告系統 1 年（365 天）」——透過現有 32 座 WordPress 站群（擴編至 100 站 WordPress）每日發佈 100～300 篇 SEO／GEO 文案與導購視頻，讓您的廣告直接在文章內全天候輪播吸客；同時產出 30 組子系統序號發給下線（平均每套 $5），每位下線 10 秒建立專屬預熱頁與 AI 客服，想接入萬商廣告只需自行斗內 $15/月 或 $120/年！'
+                      : 'Unlock 30 rep vouchers ($5/seat) plus 1-year Global Ad Studio for yourself: 32→100 WordPress sites publishing 100–300 daily SEO/GEO articles & shoppable videos with your ads rotating inside every post. Reps can donate $15/mo or $120/yr anytime to join the ad pool!'}
                   </p>
                   <div className="flex flex-wrap gap-2 text-xs font-bold text-amber-200">
                     <span className="px-3 py-1 rounded-lg bg-white/10">✓ 產出 30 套子系統開通序號</span>

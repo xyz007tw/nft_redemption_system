@@ -129,8 +129,8 @@ export default function AllianceLandingPage() {
         </h1>
         <p className="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
           {isChinese
-            ? '專為直銷領袖與聯盟團隊打造的批量複製引擎！購買後系統立即發放多組開通序號，下線免技術自己開通專屬預熱頁（/go/代碼）與 24H AI 談單客服；並支援隨時自由斗內 $15/月 或 $120/年 接入微享 32 站群「萬商廣告系統」！'
-            : 'Built for team leaders and affiliate networks. Issue activation vouchers so reps launch their own /go/code bridge page + 24/7 AI chat in seconds, with optional $15/mo or $120/yr Global Ad Studio upgrades across 32 WP sites.'}
+            ? '專為直銷領袖與聯盟團隊打造的批量複製引擎！購買後立即發放多組開通序號，下線 10 秒建立專屬預熱頁（/go/代碼）與 24H AI 談單客服；並可透過 $15/月 或 $120/年 接入「萬商廣告系統」——透過目前 32 座 WordPress 站群（持續擴編至 100 站 WordPress），每日全自動發佈 100～300 篇文案與可串接導購的視頻，讓您的廣告輪播直接呈現在每一篇 SEO／GEO 文案內容中！'
+            : 'Built for team leaders and affiliate networks. Issue vouchers so reps launch their own /go/code funnel + 24/7 AI chat in 10 seconds, and plug into Global Ad Studio ($15/mo or $120/yr): 32 WordPress sites scaling to 100 WP sites, publishing 100–300 daily SEO/GEO articles & shoppable video posts with your ads rotating directly inside every article!'}
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a

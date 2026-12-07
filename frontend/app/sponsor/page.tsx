@@ -33,12 +33,12 @@ export default function SponsorPage() {
     : '☕ Tip Us a Coffee, We Boost You Back! Sponsor Our AI-SKILLS & Use Them for Your Brand';
 
   const pitchDesc = isJa
-    ? '難しい専門知識は一切不要です！私たちのAI開発を応援していただくと、感謝の気持ちとして「全自動AI広報アシスタント（万商広告システム）」をすぐにご利用いただけます：'
+    ? '難しい専門知識は一切不要です！現在32のWordPressサイト（100サイトへ拡大中）へ毎日100〜300本の記事・買い物連携動画を自動投稿し、すべてのSEO/GEO記事内にあなたの広告を直接ローテーション表示します：'
     : isCN
-    ? '完全不用懂任何复杂技术！您随手支持我们开发更聪明的 AI 工具，我们就派这群「24 小时不休息的 AI 宣传小帮手」帮您的品牌、好物或名片在全世界曝光：'
+    ? '完全不用懂任何技术！我们拥有 32 座 WordPress 站群（正持续扩建至 100 座 WordPress 站群），每日全自动发布 100～300 篇文案与可串接为导购文案的视频，各商家的轮播广告将直接呈现在每一篇 SEO／GEO 文案内部：'
     : isChinese
-    ? '完全不用懂任何複雜技術！您隨手支持我們開發更聰明的 AI 工具，我們就派這群「24 小時不休息的 AI 宣傳小幫手」幫您的品牌、好物或名片在全世界曝光：'
-    : 'Zero tech skills needed! When you support our AI R&D, we thank you by putting our 24/7 AI Marketing Assistants to work promoting your brand, store, or business card worldwide:';
+    ? '完全不用懂任何技術！我們擁有 32 座 WordPress 站群（正持續擴建至 100 座 WordPress 站群），每日全自動發佈 100～300 篇文案與可串接為導購文案的視頻，各商家的輪播廣告將直接呈現在每一篇 SEO／GEO 文案內部：'
+    : 'Zero tech skills needed! Across our 32 WordPress sites expanding to 100 WP sites, we auto-publish 100–300 daily articles and shoppable video posts—rotating your ad cards directly inside every SEO/GEO article:';
 
   const point1 = isJa
     ? '⚡ 入門プラン（$15 スパーク30日 ／ $120 百サイト常駐365日）：専用IDとパスワードがすぐ届き、宣伝文とリンクを貼るだけで最大1〜2枠の広告カードを自動配信！'
@@ -277,8 +277,8 @@ export default function SponsorPage() {
           : isCN
           ? '您出点小力支持我们研发更强大的「AI-SKILLS」，我们就把这套超好用的 AI 宣传技能直接回馈给您！依「协播频率、每站轮播次数、广告件数」分为 5 大等级：从入门的 $15 星火体验（30天/1件）、$120 百站常驻（买8送4共365天/2件），到旗舰多件霸屏的 $888 黄金聚客（5件）、$2,700 皇家霸屏（12件）与 $6,000 万商至尊（730天/30件）！可用时间结束后各站自动停播，随时可于会员后台续加时间（纯赞助回馈，不保证业绩额喔）。'
           : isChinese
-          ? '您出點小力支持我們研發更強大的「AI-SKILLS」，我們就把這套超好用的 AI 宣傳技能直接回饋給您！依「協播頻率、每站輪播次數、廣告件數」分為 5 大等級：從入門的 $15 星火體驗（30天/1件）、$120 百站常駐（買8送4共365天/2件），到旗艦多件霸屏的 $888 黃金聚客（5件）、$2,700 皇家霸屏（12件）與 $6,000 萬商至尊（730天/30件）！可用時間結束後各站自動停播，隨時可於會員後台續加時間（純贊助回饋，不保證業績額喔）。'
-          : 'When you chip in to support our AI-SKILLS R&D, we gift those exact AI promotion skills right back to you! Choose from 5 tiers differentiated by broadcast frequency, daily rotations, and ad slots: Starter ($15 Spark / $120 Resident) up to VIP Multi-Slot ($888 Gold / $2,700 Royal / $6,000 Supreme). Rotation stops automatically when time expires and can be extended anytime!'}
+          ? '我們透過目前 32 座 WordPress 站群（擴編至 100 站 WordPress），每日自動發佈 100～300 篇文案與導購視頻，將您的輪播廣告直接嵌入所有 SEO／GEO 文案中曝光！依「協播頻率、每日輪播次數、廣告件數」分為 5 大等級：從 $15 星火體驗（30天/1件）、$120 百站常駐（365天/2件），到 $888 黃金（5件）、$2,700 皇家（12件）與 $6,000 至尊（730天/30件）！到期自動停播，隨時可續加（純贊助回饋，不保證業績額喔）。'
+          : 'Across 32 WordPress sites expanding to 100 WP sites, we auto-publish 100–300 daily SEO/GEO articles & shoppable video posts—rotating your ads directly inside article content! Choose from 5 tiers ($15 Spark / $120 Resident / $888 Gold / $2,700 Royal / $6,000 Supreme). Rotation pauses automatically upon expiration and can be extended anytime!'}
       </p>
 
       {/* 網小白一看秒懂的 3 步輕鬆上手卡片（完全零技術術語） */}

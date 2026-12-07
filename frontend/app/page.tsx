@@ -66,7 +66,7 @@ export default function Home() {
       href: '/sponsor',
       icon: '📢',
       title: isChinese ? '萬商自助廣告系統' : 'Global Ad Studio',
-      desc: isChinese ? '32 站群 24H 全球原生協播曝光' : '24/7 native ad rotation across 32+ sites',
+      desc: isChinese ? '32→100 站 WP 群・日發 100~300 篇 SEO/GEO 文案與導購影音內嵌輪播' : '32→100 WP sites · 100–300 daily SEO/GEO articles & shoppable video ads',
     },
     {
       href: '/alliance',
@@ -494,8 +494,8 @@ export default function Home() {
             </h2>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
               {isChinese
-                ? '隨手斗內支持總工程師 SEN 持續開發免費 AI-SKILLS，系統立即回饋超好用的「萬商自助廣告系統」，讓您的品牌、副業或推薦連結在全球多語系站群 24 小時自動曝光。'
-                : 'Sponsor our AI R&D and instantly receive automated global ad placements across our multilingual network — with 100% of your donation counting toward your partner tier.'}
+                ? '隨手斗內支持總工程師 SEN 開發免費 AI 工具，系統 0 秒回饋您「萬商自助廣告系統」：目前線上 32 座 WordPress 站群（擴編邁向 100 站 WordPress），每日自動發佈 100～300 篇 SEO／GEO 文案與導購視頻（影片同步串接成導購文案），讓您的輪播廣告直接呈現在每篇被搜尋與 AI 引用的文案之中！'
+                : 'Sponsor our free AI tools and unlock Global Ad Studio: 32 live WordPress sites expanding to 100 WP sites, auto-publishing 100–300 daily SEO/GEO articles & shoppable video posts with your native ad cards rotating directly inside every article!'}
             </p>
           </div>
 
@@ -518,19 +518,19 @@ export default function Home() {
               </h3>
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
                 {isChinese
-                  ? '付款完成 0 秒自動寄發專屬帳號密碼，立即自助上架多語系廣告卡，在全球站群協播曝光 30 天起！'
-                  : 'Zero-second automated account activation after checkout — publish multilingual ad cards across our global sites immediately.'}
+                  ? '付款完成 0 秒自動寄發專屬帳號密碼，立即自助上架多語系廣告卡，直接內嵌進 32→100 座 WordPress 每日 100～300 篇 SEO／GEO 文案與導購影片中輪播曝光！'
+                  : 'Zero-second automated activation — rotate multilingual ad cards inside 100–300 daily SEO/GEO articles & shoppable videos across 32→100 WP sites!'}
               </p>
             </div>
             <div className="rounded-2xl bg-black/35 border border-white/10 p-6">
               <div className="text-2xl mb-3">👑</div>
               <h3 className="text-lg font-black text-amber-200 mb-2">
-                {isChinese ? '3x～50x 霸屏曝光權重' : '3x–50x Priority Exposure'}
+                {isChinese ? '3x～50x SEO/GEO 霸屏曝光' : '3x–50x SEO/GEO Priority'}
               </h3>
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
                 {isChinese
-                  ? '從百站常駐型到萬商至尊型皆可自由選擇，支援信用卡（PayUni）、PayPal 與 USDT，一次斗內立刻啟動。'
-                  : 'Flexible tiers from Resident to Supreme placement. Supports Card (PayUni), PayPal, and USDT with instant activation.'}
+                  ? '從星火體驗到萬商至尊型皆可自由選擇，支援 PayPal 全球刷卡與 USDT，廣告原生融入搜尋與 AI 生成推薦長文內，一次斗內立刻啟動。'
+                  : 'Flexible tiers from Spark to Supreme placement inside SEO/GEO articles. Supports PayPal and USDT with instant activation.'}
               </p>
             </div>
           </div>

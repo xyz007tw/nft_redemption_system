@@ -220,8 +220,8 @@ export default function CustomArchitectureSection() {
             </h3>
             <p className="text-sm text-slate-200 leading-relaxed">
               {isZhTW || isZhCN
-                ? '想要馬上擁有自己的自動化複製獲客系統，不必從零委託寫程式！立即啟動 $600 旗艦批發組：領袖本人獨享「萬商廣告系統黃金版 1 年」，同時自動發出 50 組開通序號給團隊夥伴——每位夥伴皆免費體驗 1 個月（30 天）32 站群協播推流，期滿再自由斗內 $15/月 或 $120/年 續用！'
-                : 'Launch your full team duplication engine immediately without waiting for custom development: get 1-year Gold Global Ad Studio for yourself plus 50 activation vouchers for your reps—each including a 30-day 32-site ad trial.'}
+                ? '想要馬上擁有自己的自動化複製獲客系統，不必從零委託寫程式！立即啟動 $600 旗艦批發組：領袖本人獨享「萬商廣告系統黃金版 1 年」，同時自動發出 50 組開通序號給團隊夥伴——每位夥伴皆免費體驗 1 個月（30 天）萬商廣告系統（於 32→100 站 WordPress 每日 100～300 篇 SEO/GEO 文案與導購視頻內呈現輪播廣告），期滿再自由斗內 $15/月 或 $120/年 續用！'
+                : 'Launch your full team duplication engine immediately: get 1-year Gold Global Ad Studio for yourself plus 50 rep vouchers—each with a 30-day ad trial inside 100–300 daily SEO/GEO articles & shoppable videos across 32→100 WordPress sites.'}
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-bold text-emerald-200">
               <span className="px-3 py-1 rounded-lg bg-white/10">✓ 可開 50 套子系統 (/go/代碼)</span>
