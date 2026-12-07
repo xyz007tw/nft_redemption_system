@@ -276,7 +276,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
         <!-- 承諾標籤 -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 12px; color: #94a3b8;">
             <span style="color: #cbd5e1;">✔ <span data-bm="trust_1">即刻下載 3 份實戰落地手冊 ＋ 一鍵轉發電郵</span></span>
-            <span style="color: #cbd5e1;">✔ <span data-bm="trust_2">贈微享 NFT 2 枚 (享 360 天系統賦能)</span></span>
+            <span style="color: #cbd5e1;">✔ <span data-bm="trust_2">贈「萬商廣告系統」1 年 (365 天全球曝光)</span></span>
             <span style="color: #cbd5e1;">✔ <span data-bm="trust_3">納入 25% 聯盟推廣分潤 (10%級差+10%對等+5%全球分紅)</span></span>
         </div>
     </div>
@@ -310,19 +310,19 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
         </div>
         
         <p class="high-contrast-desc" style="font-size: 13px; line-height: 1.75; margin-bottom: 16px;" data-bm="sympathy_p1">
-            學習 AI 非一日可及，本 AI頂配教材 能使你快速進化，讓 AI 真正助你「省煩、省力、省時」來賺錢不封頂！更重要的是，在此「學習＋實作＋試營」的過程中，我們直接為你注入最強資產底氣 —— 本專案特別加贈「微享 NFT」2 枚，每枚直接賦能 180 天 AI 自來客系統使用優勢（雙枚累計達 360 天），讓系統自動幫你拓客！推廣本教材更全面納入微享「25% 聯盟推廣分潤制度（10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅）」，一起打造我們的全球 AI-ATM。
+            學習 AI 非一日可及，本 AI頂配教材 能使你快速進化，讓 AI 真正助你「省煩、省力、省時」來賺錢不封頂！更重要的是，在此「學習＋實作＋試營」的過程中，我們直接為你注入最強資產底氣 —— 本專案特別加贈「萬商自助廣告系統」1 年（365 天）使用權，付款後 0 秒自動開通並寄送帳號密碼，讓系統自動幫你拓客！推廣本教材更全面納入微享「25% 聯盟推廣分潤制度（10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅）」，一起打造我們的全球 AI-ATM。
         </p>
 
         <!-- 專屬 NFT 眾籌說明按鈕區塊 -->
         <div style="background: rgba(15, 23, 42, 0.9); border: 1px dashed #38bdf8; border-radius: 10px; padding: 16px; margin-bottom: 18px; text-align: center;">
             <div style="font-size: 13px; color: #facc15; font-weight: 700; margin-bottom: 10px;" data-bm="nft_badge_notice">
-                💎 限時重磅升級：資產代幣化賦能！贈微享 NFT 2 枚（享 360 天 AI 自來客管線）
+                🚀 限時重磅升級：贈「萬商自助廣告系統」1 年（365 天全球百站協播曝光）
             </div>
             <a href="https://aitutor.vip/waia" target="_blank" rel="noopener noreferrer" class="nft-crowdfund-btn" data-bm="nft_btn_text">
-                🔥 查看 AI 自來客系統・NFT 代幣化眾籌細節 →
+                🔥 查看萬商自助廣告系統・32 站群協播細節 →
             </a>
             <div style="font-size: 11px; color: #94a3b8; margin-top: 8px;" data-bm="nft_btn_sub">
-                ※ 點擊開新視窗了解代幣化眾籌機制、智能合約分配與 180 天系統賦能權益
+                ※ 付款成功後 0 秒自動解鎖全套課程，並同步電郵寄發「萬商廣告系統 1 年」專屬開通信
             </div>
         </div>
 
@@ -339,7 +339,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
                 <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;" data-bm="fuel_label">學員推廣裂變分潤提撥</div>
                 <div style="font-size: 22px; font-weight: 900; color: #facc15;">25% 聯盟分潤</div>
                 <div class="high-contrast-text" style="font-size: 12px; margin-top: 4px;" data-bm="fuel_desc">
-                    推廣教材與眾籌皆享最高 25% 聯盟分潤（10% 級差 + 10% 對等 + 5% 全球領袖分紅），成為你源源不絕的創業燃料！
+                    推廣教材與系統皆享最高 25% 聯盟分潤（10% 級差 + 10% 對等 + 5% 全球領袖分紅），成為你源源不絕的創業燃料！
                 </div>
             </div>
         </div>
@@ -375,7 +375,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
                 <div style="color: #facc15; font-size: 22px; font-weight: 900; margin-bottom: 6px;">03</div>
                 <div style="font-weight: 800; font-size: 15px; color: #f8fafc; margin-bottom: 6px;" data-bm="pipe_s3_t">複利端：區塊鏈護城河</div>
                 <div class="high-contrast-text" style="font-size: 12px; line-height: 1.6;" data-bm="pipe_s3_d">
-                    結合微享 NFT 代幣化生態與低風險穩定幣理財協議，抗通膨並啟動長期複利飛輪。
+                    結合萬商自助廣告系統 1 年全球曝光與 25% 聯盟分潤飛輪，讓系統 24H 幫您自動獲客。
                 </div>
             </div>
         </div>
@@ -418,12 +418,12 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
                 <div class="high-contrast-text" style="font-size: 12px;" data-bm="a1">可以。教材包含專為新手設計的避坑清單，核心管線皆模組化，照手冊設定即可跑通。</div>
             </div>
             <div class="glow-card" style="padding: 14px 18px;">
-                <div style="font-weight: 800; font-size: 13px; color: #38bdf8; margin-bottom: 4px;" data-bm="q_nft">贈送的 2 枚「微享 NFT」如何使用與生效？</div>
-                <div class="high-contrast-text" style="font-size: 12px;" data-bm="a_nft">購買後即可依專屬指引領取 2 枚微享 NFT。每枚賦能 180 天 AI 自來客系統優勢，雙枚累計可享 360 天免維護自動導流優勢，並享代幣化生態權益。</div>
+                <div style="font-weight: 800; font-size: 13px; color: #38bdf8; margin-bottom: 4px;" data-bm="q_nft">贈送的「萬商廣告系統 1 年使用權」如何開通與使用？</div>
+                <div class="high-contrast-text" style="font-size: 12px;" data-bm="a_nft">購買  旗艦合輯後，系統 0 秒自動為您開通 365 天「萬商自助廣告系統」帳號並寄送登入密碼至您的信箱，立即即可自助上架多語系廣告全球曝光！</div>
             </div>
             <div class="glow-card" style="padding: 14px 18px;">
                 <div style="font-weight: 800; font-size: 13px; color: #38bdf8; margin-bottom: 4px;" data-bm="q2">25% 聯盟推廣分潤權如何啟用？</div>
-                <div class="high-contrast-text" style="font-size: 12px;" data-bm="a2">完成教材或眾籌購買後，即可透過「會員中心 (Dashboard)」取得您的專屬推廣連結（支援信箱免密碼登入或錢包登入），享有 10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅（合計 25% 推廣分潤）！</div>
+                <div class="high-contrast-text" style="font-size: 12px;" data-bm="a2">完成教材或系統購買後，即可透過「會員中心 (Dashboard)」取得您的專屬推廣連結（支援信箱免密碼登入或錢包登入），享有 10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅（合計 25% 推廣分潤）！</div>
             </div>
             <div class="glow-card" style="padding: 14px 18px;">
                 <div style="font-weight: 800; font-size: 13px; color: #38bdf8; margin-bottom: 4px;" data-bm="q3">購買後如何下載教材與尋求技術諮詢？</div>
@@ -455,13 +455,13 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
                     <!-- 作品 1 -->
                     <a href="https://aitutor.vip/waia" target="_blank" rel="noopener noreferrer" class="bm-slide-card">
                         <div class="bm-slide-img-box">
-                            <span class="bm-slide-tag" data-bm="port_t1_tag">Web3 代幣化眾籌</span>
-                            <img src="https://api.microlink.io/?url=https%3A%2F%2Faitutor.vip%2Fwaia&screenshot=true&meta=false&embed=screenshot.url" alt="微享NFT技術代幣化眾籌" loading="lazy" />
+                            <span class="bm-slide-tag" data-bm="port_t1_tag">萬商自助廣告系統</span>
+                            <img src="https://api.microlink.io/?url=https%3A%2F%2Faitutor.vip%2Fwaia&screenshot=true&meta=false&embed=screenshot.url" alt="微享萬商自助廣告系統" loading="lazy" />
                         </div>
                         <div class="bm-slide-info">
                             <div>
-                                <div class="bm-slide-title" data-bm="port_t1_title">微享NFT技術代幣化眾籌</div>
-                                <div class="bm-slide-desc" data-bm="port_t1_desc">鏈上自動分潤架構、智能合約與 180 天 AI 自來客管線賦能節點。</div>
+                                <div class="bm-slide-title" data-bm="port_t1_title">微享萬商自助廣告系統</div>
+                                <div class="bm-slide-desc" data-bm="port_t1_desc">32 站群多語系原生廣告輪播、0 秒自動開通與 365 天全球協播曝光。</div>
                             </div>
                             <div class="bm-slide-link-hint" data-bm="port_link_hint">點擊檢驗線上站點 ↗</div>
                         </div>
@@ -564,19 +564,19 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             hero_desc: "告別手動苦力！結合「AI 影分身流 ＋ 全自動收款發貨 ＋ 區塊鏈抗通膨協議」，讓靈感轉化為 24 小時為你打工的被動收益飛輪。",
             hero_direct_hint: "請於下方「STEP 1 結帳面板」選擇【信用卡/ATM 刷卡】或【Web3 USDT】即刻解鎖完整教材",
             trust_1: "即刻下載 3 份實戰落地手冊 ＋ 一鍵轉發電郵",
-            trust_2: "贈微享 NFT 2 枚 (享 360 天系統賦能)",
+            trust_2: "贈「萬商廣告系統」1 年 (365 天全球曝光)",
             trust_3: "納入 25% 聯盟推廣分潤 (10%級差+10%對等+5%全球分紅)",
             video_title: "60 秒看懂：AI 雙引擎如何全自動運作",
             video_tip: "※ 上方影片隨語系切換自動播放中/英雙語版",
             sympathy_title: "總工程師的同知相惜：與你打造全球 AI-ATM",
-            sympathy_p1: "學習 AI 非一日可及，本 AI頂配教材 能使你快速進化，讓 AI 真正助你「省煩、省力、省時」來賺錢不封頂！更重要的是，在此「學習＋實作＋試營」的過程中，我們直接為你注入最強資產底氣 —— 本專案特別加贈「微享 NFT」2 枚，每枚直接賦能 180 天 AI 自來客系統使用優勢（雙枚累計達 360 天），讓系統自動幫你拓客！推廣本教材更全面納入微享「25% 聯盟推廣分潤制度（10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅）」，一起打造我們的全球 AI-ATM。",
-            nft_badge_notice: "💎 限時重磅升級：資產代幣化賦能！贈微享 NFT 2 枚（享 360 天 AI 自來客管線）",
-            nft_btn_text: "🔥 查看 AI 自來客系統・NFT 代幣化眾籌細節 →",
-            nft_btn_sub: "※ 點擊開新視窗了解代幣化眾籌機制、智能合約分配與 180 天系統賦能權益",
+            sympathy_p1: "學習 AI 非一日可及，本 AI頂配教材 能使你快速進化，讓 AI 真正助你「省煩、省力、省時」來賺錢不封頂！更重要的是，在此「學習＋實作＋試營」的過程中，我們直接為你注入最強資產底氣 —— 本專案特別加贈「萬商自助廣告系統」1 年（365 天）使用權，付款後 0 秒自動開通並寄送帳號密碼，讓系統自動幫你拓客！推廣本教材更全面納入微享「25% 聯盟推廣分潤制度（10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅）」，一起打造我們的全球 AI-ATM。",
+            nft_badge_notice: "🚀 限時重磅升級：贈「萬商自助廣告系統」1 年（365 天全球百站協播曝光）",
+            nft_btn_text: "🔥 查看萬商自助廣告系統・32 站群協播細節 →",
+            nft_btn_sub: "※ 付款成功後 0 秒自動解鎖全套課程，並同步電郵寄發「萬商廣告系統 1 年」專屬開通信",
             cost_label: "本系統底層運營與算力支撐",
             cost_desc: "涵蓋高效雲端伺服器、AI 矩陣產線、自動化多語系 SEO 工具庫與雙軌金流秒級發貨架構。",
             fuel_label: "學員推廣裂變分潤提撥",
-            fuel_desc: "推廣教材與眾籌皆享最高 25% 聯盟分潤（10% 級差 + 10% 對等 + 5% 全球領袖分紅），成為你源源不絕的創業燃料！",
+            fuel_desc: "推廣教材與系統皆享最高 25% 聯盟分潤（10% 級差 + 10% 對等 + 5% 全球領袖分紅），成為你源源不絕的創業燃料！",
             pipe_title: "一鍵看懂：全自動雙引擎運作架構",
             pipe_subtitle: "無需複雜程式碼，3 步驟完成被動獲利閉環",
             pipe_s1_t: "流量端：AI 影分身流",
@@ -584,7 +584,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             pipe_s2_t: "轉化端：USDT 與信用卡秒級發貨",
             pipe_s2_d: "全面支援信用卡/ATM 刷卡與 Web3 USDT 雙軌收款！客戶下單秒級自動寄送教材信件，並支援首頁一鍵轉發電郵。",
             pipe_s3_t: "複利端：區塊鏈護城河",
-            pipe_s3_d: "結合微享 NFT 代幣化生態與低風險穩定幣理財協議，抗通膨並啟動長期複利飛輪。",
+            pipe_s3_d: "結合萬商自助廣告系統 1 年全球曝光與 25% 聯盟分潤飛輪，讓系統 24H 幫您自動獲客。",
             deliver_title: "實戰交付物：所見即所得",
             deliver_subtitle: "付款後立即解鎖專屬雲端教材資料夾下載 & 支援電郵轉發，無虛假包裝",
             d1_t: "PayPal Taiwan 設置教學",
@@ -596,18 +596,18 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             faq_title: "常見問題解答 (FAQ)",
             q1: "我沒有深厚程式背景，也能跑得動這套系統嗎？",
             a1: "可以。教材包含專為新手設計的避坑清單，核心管線皆模組化，照手冊設定即可跑通。",
-            q_nft: "贈送的 2 枚「微享 NFT」如何使用與生效？",
-            a_nft: "購買後即可依專屬指引領取 2 枚微享 NFT。每枚賦能 180 天 AI 自來客系統優勢，雙枚累計可享 360 天免維護自動導流優勢，並享代幣化生態權益。",
+            q_nft: "贈送的「萬商廣告系統 1 年使用權」如何開通與使用？",
+            a_nft: "購買  旗艦合輯後，系統 0 秒自動為您開通 365 天「萬商自助廣告系統」帳號並寄送登入密碼至您的信箱，立即即可自助上架多語系廣告全球曝光！",
             q2: "25% 聯盟推廣分潤權如何啟用？",
-            a2: "完成教材或眾籌購買後，即可透過「會員中心 (Dashboard)」取得您的專屬推廣連結（支援信箱免密碼登入或錢包登入），享有 10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅（合計 25% 推廣分潤）！",
+            a2: "完成教材或系統購買後，即可透過「會員中心 (Dashboard)」取得您的專屬推廣連結（支援信箱免密碼登入或錢包登入），享有 10% 無限代級差 ＋ 10% 對等匹配 ＋ 5% 全球領袖分紅（合計 25% 推廣分潤）！",
             q3: "購買後如何下載教材與尋求技術諮詢？",
             a3: "支援「信用卡/ATM 刷卡」與「Web3 USDT」雙軌付款！付款成功後系統會自動寄送教材雲端連結至您的信箱，您亦可直接在本區下方「STEP 2」輸入購買信箱一鍵解鎖下載或轉發電郵；同時提供總工程師輔導支援信箱（xyz007tw@gmail.com）協助解答。",
             portfolio_title: "總工程師實戰成果：5 大商務自動化作品集",
             portfolio_sub: "線上真實營運站點檢驗・點擊任一卡片即可直達線上環境實測",
             port_link_hint: "點擊檢驗線上站點 ↗",
-            port_t1_tag: "Web3 代幣化眾籌",
-            port_t1_title: "微享NFT技術代幣化眾籌",
-            port_t1_desc: "鏈上自動分潤架構、智能合約與 180 天 AI 自來客管線賦能節點。",
+            port_t1_tag: "萬商自助廣告系統",
+            port_t1_title: "微享萬商自助廣告系統",
+            port_t1_desc: "32 站群多語系原生廣告輪播、0 秒自動開通與 365 天全球協播曝光。",
             port_t2_tag: "自來客流量管線",
             port_t2_title: "AI自來客系統・廣告業配",
             port_t2_desc: "高轉換著陸頁面與自動化篩選過濾器，自動捕捉精準潛在商務商機。",
@@ -632,15 +632,15 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             hero_desc: "Say goodbye to manual grind. Turn your inspiration into a 24/7 automated revenue engine powered by AI Video Pipeline, Instant Checkout, and Web3 Compounding.",
             hero_direct_hint: "Scroll down to 'STEP 1 Checkout Panel' below to pay via Credit Card or Web3 USDT",
             trust_1: "Instant Access to 3 Practical Manuals + 1-Click Email Forwarding",
-            trust_2: "Bonus: 2 Micro-Share NFTs (360-Day System Access)",
+            trust_2: "Bonus: 1-Year Global Ad Studio Access (365 Days)",
             trust_3: "Eligible for 25% Viral Affiliate Commission (10% Diff + 10% Match + 5% Pool)",
             video_title: "60-Second Demo: How the AI Dual-Engine Works",
             video_tip: "※ Video dynamically switches between English and Chinese versions",
             sympathy_title: "Chief Engineer's Manifesto: Building the Global AI-ATM Together",
             sympathy_p1: "Mastering AI is a journey. This AI Master Material accelerates your progress to save hassle, effort, and time while unlocking uncapped revenue! To back you with tangible value, this release includes 2 complimentary 'Micro-Share NFTs'. Each NFT provides 180 days of automated AI Inbound System privileges (360 days total), plus full eligibility for our 25% Affiliate Commission Plan (10% Differential + 10% Matching + 5% Global Pool) to fuel your scalable AI-ATM.",
-            nft_badge_notice: "💎 Exclusive Web3 Tokenized Upgrade: 2 Micro-Share NFTs Included (360-Day AI Inbound Pipeline)",
-            nft_btn_text: "🔥 Explore AI Inbound System NFT Crowdfunding →",
-            nft_btn_sub: "※ Click to inspect smart contract allocations, crowdfunding tokenomics, and 180-day utility rights",
+            nft_badge_notice: "🚀 Exclusive Bonus: 1-Year Global Ad Studio Included (365-Day Multilingual Exposure)",
+            nft_btn_text: "🔥 Explore Global Ad Studio & 32-Site Network →",
+            nft_btn_sub: "※ Instant automated unlock of all 10 courses + 1-year Global Ad Studio credentials sent via email",
             cost_label: "Underlying Operating & Compute Power",
             cost_desc: "Covers cloud servers, AI video matrix pipelines, multilingual SEO automation, and dual-rail instant checkout.",
             fuel_label: "Affiliate Viral Commission Allocation",
@@ -652,7 +652,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             pipe_s2_t: "Conversion: Credit Card & USDT Instant Delivery",
             pipe_s2_d: "Supports both Credit Card/ATM and Web3 USDT checkout! Instant email delivery upon payment plus 1-click email forwarding.",
             pipe_s3_t: "Compounding: Blockchain Moat",
-            pipe_s3_d: "Integrated with Micro-Share NFT tokenized assets and low-risk stablecoin yields, compounding safely.",
+            pipe_s3_d: "Combined with 1-year Global Ad Studio placement and 25% affiliate commissions for 24/7 compounding growth.",
             deliver_title: "What You'll Get: Tangible Deliverables",
             deliver_subtitle: "Instant cloud folder unlock & email forwarding after checkout. No vanity metrics.",
             d1_t: "PayPal Taiwan Business Setup Guide",
@@ -664,7 +664,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             faq_title: "Frequently Asked Questions",
             q1: "Do I need a strong coding background to deploy this?",
             a1: "No. The system includes step-by-step troubleshooting guides and ready-made commercial deployment templates.",
-            q_nft: "How do the 2 complimentary Micro-Share NFTs work?",
+            q_nft: "How does the complimentary 1-Year Global Ad Studio access work?",
             a_nft: "Upon purchase, you will receive instructions to claim 2 Micro-Share NFTs. Each unlocks 180 days of AI Inbound System advantages (360 days combined) plus tokenized community rights.",
             q2: "How does the 25% Affiliate Commission Plan work?",
             a2: "Once you purchase, log in to the Member Dashboard (via email or wallet) to grab your referral link and earn up to 25% commissions (10% Differential + 10% Matching + 5% Global Pool).",
@@ -674,8 +674,8 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             portfolio_sub: "Live production environments. Click any card to inspect the real deployment.",
             port_link_hint: "Inspect Live Deployment ↗",
             port_t1_tag: "Web3 Crowdfunding",
-            port_t1_title: "Micro-Share NFT Crowdfunding",
-            port_t1_desc: "On-chain automated revenue share, smart contracts & 180-day AI inbound utility nodes.",
+            port_t1_title: "Global Ad Studio Network",
+            port_t1_desc: "Automated multilingual ad broadcasting across 32+ sites with 365-day access.",
             port_t2_tag: "Inbound Funnel",
             port_t2_title: "AI Inbound System & Sponsorships",
             port_t2_desc: "High-conversion landing pages and smart filters, qualifying leads 24/7 on autopilot.",
@@ -689,7 +689,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             port_t5_title: "YT Video Array + WP SEO Engines",
             port_t5_desc: "Multi-language YouTube channel array coupled with WordPress SEO cluster.",
             cta_bottom_t: "Leverage Systems to Scale Your Value",
-            cta_bottom_d: "Supports Credit Card/ATM & Web3 USDT Checkout (Includes 2 Micro-Share NFTs + Dual-Engine Blueprint + 25% Affiliate Rights)",
+            cta_bottom_d: "Supports Credit Card/ATM & Web3 USDT Checkout (Includes 1-Year Global Ad Studio + Dual-Engine Blueprint + 25% Affiliate Rights)",
             footer_direct_hint: "Proceed to STEP 1 below to checkout via USDT or Credit Card"
         }
     };
@@ -704,7 +704,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             hero_desc: "告别手动苦力！结合「AI 影分身流 ＋ 全自动收款发货 ＋ 区块链抗通胀协议」，让灵感转化为 24 小时为你打工的被动收益飞轮。",
             hero_direct_hint: "请于下方「STEP 1 结账面板」选择【信用卡/ATM 刷卡】或【Web3 USDT】即刻解锁完整教材",
             trust_1: "即刻下载 3 份实战落地手册 ＋ 一键转发电邮",
-            trust_2: "赠微享 NFT 2 枚 (享 360 天系统赋能)",
+            trust_2: "赠「万商广告系统」1 年 (365 天全球曝光)",
             trust_3: "纳入 25% 联盟推广分润 (10%级差+10%对等+5%全球分红)",
             video_title: "60 秒看懂：AI 双引擎如何全自动运作"
         },
@@ -717,7 +717,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             hero_desc: "手作業から解放！「AI動画分身ストリーム ＋ 全自動決済・納品 ＋ Web3複利プロトコル」で24時間自動収益システムを構築。",
             hero_direct_hint: "下の「STEP 1 決済パネル」から【クレジットカード】または【Web3 USDT】で今すぐ教材を解放",
             trust_1: "3冊の実践マニュアル即時ダウンロード ＋ ワンクリックメール転送",
-            trust_2: "微享NFT 2枚贈呈 (360日システム利用権)",
+            trust_2: "万商広告システム 1 年分贈呈 (365日利用権)",
             trust_3: "25% アフィリエイト報酬対象 (10%差額+10%マッチング+5%世界分配)",
             video_title: "60秒でわかる：AIデュアルエンジンの全自動稼働"
         },
@@ -729,7 +729,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             hero_desc: "수작업은 이제 그만! 「AI 영상 분신 스트림 + 전자동 결제·발송 + 블록체인 복리 프로토콜」로 24시간 자동 수익 파이프라인을 구축하세요.",
             hero_direct_hint: "아래 「STEP 1 결제 패널」에서 【신용카드】 또는 【Web3 USDT】를 선택해 즉시 교재를 잠금 해제하세요",
             trust_1: "실전 매뉴얼 3종 즉시 다운로드 + 원클릭 이메일 전달",
-            trust_2: "WeiXiang NFT 2개 증정 (360일 시스템 권한)",
+            trust_2: "글로벌 광고 시스템 1년 이용권 증정 (365일)",
             trust_3: "25% 제휴 마케팅 커미션 포함 (10% 차등+10% 매칭+5% 글로벌 풀)",
             video_title: "60초 핵심 요약: AI 듀얼 엔진 전자동 작동 원리"
         },
@@ -741,7 +741,7 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             hero_desc: "Tạm biệt làm việc thủ công! Kết hợp 'Luồng Video AI Phân thân + Thanh toán & Giao hàng Tự động + Giao thức Web3', biến ý tưởng thành cỗ máy thu nhập thụ động 24/7.",
             hero_direct_hint: "Chọn 【Thẻ Tín dụng/ATM】 hoặc 【Web3 USDT】 tại Bảng Thanh toán STEP 1 bên dưới để mở khóa ngay",
             trust_1: "Tải ngay 3 Sổ tay Thực chiến + Chuyển tiếp Email 1-Click",
-            trust_2: "Tặng 2 NFT WeiXiang (360 ngày sử dụng hệ thống)",
+            trust_2: "Tặng 1 năm Hệ thống Quảng cáo Toàn cầu (365 ngày)",
             trust_3: "Hưởng 25% Hoa hồng Liên kết (10% Chênh lệch + 10% Đối ứng + 5% Toàn cầu)",
             video_title: "60 Giây Hiểu Ngay: Cách Hệ thống AI Kép Tự động Vận hành"
         }
