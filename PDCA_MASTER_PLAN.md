@@ -58,9 +58,10 @@
 * **Do（雙金流發卡 ＋ 私人型 AI 客服 ＋ 防搶客隔離）**：
   * **持久化與雙軌開通**：`lib/allianceStore.ts` 持久化於 Supabase（ID `990996`），並同步接通 **PayPal IPN** 與 **Web3 USDT (`/api/redeem`)** 自動發卡。
   * **防搶客隔離**：`/go/[code]` 預熱頁會自動隱藏所有微享官方右下角懸浮按鈕，只保留團隊自己設定的連結、YouTube/Vimeo 白名單影片與聯絡窗口。
-  * **🔐 私人型 AI 客服 API 切換制（零平台 API 成本）**：
-    * 若團隊長**未設定**自己的 Gemini API Key，`/go/[code]` **自動完全隱藏 AI 客服按鈕**（不對全體免費開放）。
-    * 團隊長於 `/alliance/studio` 依內建 **3 步驟教學**綁定自己的 Google Gemini API Key ➔ 測試連線 ➔ **AES-256-GCM 加密儲存** ➔ 自己與旗下 5～50 套子系統立即同步開啟專屬 `gemini-2.5-flash-lite` 24H AI 談單客服（支援自設組織月度安全防刷上限與專屬談單話術）。
+  * **🔐 私人型 AI 客服 API ＋ 體系知識庫匯入工坊（零平台 API 成本）**：
+    * 若團隊長**未設定**自己的 Gemini API Key，`/go/[code]` **自動完全隱藏 AI 客服按鈕**（不對全體免費開放），且工作台「知識庫匯入工坊」處於鎖定狀態。
+    * 工作台內建明示：**可使用一般免費 Google／Gmail 帳號至 Google AI Studio 免費申請 Gemini API Key（免綁信用卡即可直接設定與測試）**。
+    * 團隊長於 `/alliance/studio` 綁定自己的 Google Gemini API Key ➔ **AES-256-GCM 加密儲存** ➔ 立即解鎖「**📚 團隊專屬知識庫匯入工坊**」（`15,000` 字多行編輯、4 段黃金範本、`.txt/.md/.csv` 上傳匯入、`✨ AI 一鍵精煉濃縮`、`🧪 即時試問測試窗`，全部純走團隊長私人 API），並同步開啟全組織 5～50 套預熱頁的專屬 `gemini-2.5-flash-lite` 24H AI 談單客服！
 * **Check（安全性與防濫用稽核）**：
   * 實作 `login / claim / test_api_key` IP 頻率限制、YouTube/Vimeo `sanitizeVideoUrl` 白名單過濾、`AL-DEMO-01` 沙盒不耗盡保護、以及絕不回傳明文 API Key 至前端之安全規範。
 * **Act（裂變成長閉環）**：

@@ -602,7 +602,9 @@ export async function updateAllianceProfile(params: {
     member.videoUrl = sanitizeVideoUrl(params.videoUrl);
   }
   if (params.contactInfo !== undefined) member.contactInfo = String(params.contactInfo).slice(0, 140);
-  if (params.aiCustomPitch !== undefined) member.aiCustomPitch = String(params.aiCustomPitch).slice(0, 1200);
+  if (params.aiCustomPitch !== undefined && member.encryptedGeminiKey) {
+    member.aiCustomPitch = String(params.aiCustomPitch).slice(0, 15000);
+  }
 
   store.members[member.code] = member;
   await saveAllianceStore(store);
@@ -653,13 +655,72 @@ export async function updateAlliancePrivateApiKey(params: {
     const num = Math.max(0, Math.min(500000, Math.floor(Number(params.aiMonthlyLimit) || 0)));
     member.aiMonthlyLimit = num;
   }
-  if (params.aiCustomPitch !== undefined) {
-    member.aiCustomPitch = String(params.aiCustomPitch).slice(0, 1200);
+  if (params.aiCustomPitch !== undefined && member.encryptedGeminiKey) {
+    member.aiCustomPitch = String(params.aiCustomPitch).slice(0, 15000);
   }
 
   store.members[member.code] = member;
   await saveAllianceStore(store);
   return { success: true, member: sanitizeMemberForClient(member, store) };
+}
+
+export async function updateAllianceKnowledgeBase(params: {
+  email: string;
+  passcode: string;
+  knowledgeBase: string;
+}): Promise<{
+  success: boolean;
+  error?: string;
+  member?: SafeAllianceMember;
+}> {
+  const { member, store } = await verifyAllianceLogin(params.email, params.passcode);
+  if (!member) {
+    return { success: false, error: '驗證失敗，無法儲存知識庫' };
+  }
+  const isTeamLeader = (member.seatQuota || 0) > 0 || !member.parentLeaderCode;
+  if (!isTeamLeader) {
+    return { success: false, error: '知識庫設定僅限團隊長帳號編輯，旗下子帳號將自動同步繼承！' };
+  }
+  if (!member.encryptedGeminiKey) {
+    return {
+      success: false,
+      error: '請先於上方設定您自己的免費 Google Gemini API Key 並啟用後，再解鎖編輯體系知識庫！',
+    };
+  }
+  member.aiCustomPitch = String(params.knowledgeBase || '').slice(0, 15000);
+  store.members[member.code] = member;
+  await saveAllianceStore(store);
+  return { success: true, member: sanitizeMemberForClient(member, store) };
+}
+
+export async function getLeaderDecryptedKeyForStudio(params: {
+  email: string;
+  passcode: string;
+}): Promise<{
+  success: boolean;
+  error?: string;
+  member?: AllianceMember;
+  privateApiKey?: string;
+}> {
+  const { member } = await verifyAllianceLogin(params.email, params.passcode);
+  if (!member) {
+    return { success: false, error: '身分驗證失敗' };
+  }
+  const isTeamLeader = (member.seatQuota || 0) > 0 || !member.parentLeaderCode;
+  if (!isTeamLeader) {
+    return { success: false, error: '此功能僅限團隊長帳號操作' };
+  }
+  if (!member.encryptedGeminiKey) {
+    return {
+      success: false,
+      error: '您尚未綁定私人 Google Gemini API Key，請先貼上自己的免費或付費金鑰並儲存後再操作！',
+    };
+  }
+  const privateApiKey = decryptPrivateApiKey(member.encryptedGeminiKey);
+  if (!privateApiKey) {
+    return { success: false, error: '私人 API 金鑰解密異常，請重新貼上金鑰並儲存' };
+  }
+  return { success: true, member, privateApiKey };
 }
 
 export async function resolveTenantPrivateAiContext(code: string): Promise<{

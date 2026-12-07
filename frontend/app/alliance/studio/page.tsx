@@ -55,7 +55,7 @@ export default function AllianceStudioPage() {
   const [copyMsg, setCopyMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Private AI API Vault state (Team Leader BYOK)
+  // Private AI API Vault & Knowledge Base Workshop state (Team Leader BYOK)
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [showKey, setShowKey] = useState(false);
   const [aiMonthlyLimit, setAiMonthlyLimit] = useState<string>('0');
@@ -63,6 +63,13 @@ export default function AllianceStudioPage() {
   const [apiStatusMsg, setApiStatusMsg] = useState('');
   const [apiLoading, setApiLoading] = useState(false);
   const [showGuide, setShowGuide] = useState(true);
+
+  // Knowledge Base Workshop state (unlocked ONLY after leader binds private API key)
+  const [kbStatusMsg, setKbStatusMsg] = useState('');
+  const [kbLoading, setKbLoading] = useState(false);
+  const [testQuestion, setTestQuestion] = useState('');
+  const [testReply, setTestReply] = useState('');
+  const [testLoading, setTestLoading] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -207,6 +214,159 @@ export default function AllianceStudioPage() {
     navigator.clipboard.writeText(text);
     setCopyMsg(`✅ 已複製 ${unclaimed.length} 組未領用序號！`);
     setTimeout(() => setCopyMsg(''), 3000);
+  };
+
+  const handleInsertKbTemplate = () => {
+    const template = `【一、團隊／品牌與核心賣點】
+- 我們提供的項目／產品：＿＿＿
+- 適合對象與核心解決痛點：＿＿＿
+- 與市場上其他平台最大的 3 個差異化優勢：＿＿＿
+
+【二、方案價格與加入／購買流程】
+- 入門方案：＿＿＿ USD（包含內容：＿＿＿）
+- 進階／批發方案：＿＿＿ USD（包含內容：＿＿＿）
+- 付款與開通方式：＿＿＿（填寫下單流程，系統將自動導流至每位夥伴的專屬推薦網址）
+
+【三、常見問題 Q&A】
+Q1：沒有技術背景或剛入門可以嗎？
+A1：＿＿＿
+
+Q2：加入後有哪些團隊輔導或系統工具支援？
+A2：＿＿＿
+
+【四、AI 回答合規紅線（嚴禁觸犯）】
+- 嚴禁向訪客保證「絕對穩賺、固定收益、躺賺零風險」。
+- 若訪客詢問未列出的金額或客製需求，請親切引導直接聯繫輔導窗口或點擊下方專屬推薦網址。`;
+    setAiCustomPitch((prev) => (prev.trim() ? `${prev.trim()}\n\n${template}` : template));
+    setKbStatusMsg('📋 已帶入 4 段式黃金知識庫範本！請依實際資料修改「＿＿＿」部分，完成後記得點擊儲存。');
+  };
+
+  const handleFileUploadKb = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 200 * 1024) {
+      setKbStatusMsg('⚠️ 檔案過大（請上傳 200KB 以內的 .txt / .md / .csv 純文字檔）');
+      return;
+    }
+    try {
+      const text = await file.text();
+      const cleaned = text.trim();
+      if (!cleaned) {
+        setKbStatusMsg('⚠️ 檔案內容為空');
+        return;
+      }
+      if (cleaned.length > 15000) {
+        setAiCustomPitch(cleaned.slice(0, 30000));
+        setKbStatusMsg(
+          `📂 已讀入檔案（${cleaned.length} 字，超過 15,000 字上限）！請直接點擊右側「✨ AI 一鍵精煉濃縮（用您的 API）」自動壓縮為黃金精華版，或手動刪減後儲存。`
+        );
+      } else {
+        setAiCustomPitch(cleaned);
+        setKbStatusMsg(`📂 已成功匯入檔案（共 ${cleaned.length} 字），請檢查內容後點擊「💾 儲存知識庫」立即同步全團隊！`);
+      }
+    } catch {
+      setKbStatusMsg('❌ 檔案讀取失敗，請確認為 UTF-8 編碼之 .txt / .md / .csv 檔案');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const handleSaveKnowledgeBase = async () => {
+    if (!member) return;
+    if (aiCustomPitch.length > 15000) {
+      setKbStatusMsg(`⚠️ 目前字數（${aiCustomPitch.length}）超過 15,000 字上限，請先按「✨ AI 一鍵精煉濃縮」或適度精簡後再儲存！`);
+      return;
+    }
+    setKbLoading(true);
+    setKbStatusMsg('');
+    try {
+      const res = await fetch('/api/alliance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'save_kb',
+          email: member.email,
+          passcode: member.passcode,
+          knowledgeBase: aiCustomPitch,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.member) {
+        setMember(data.member);
+        setKbStatusMsg(data.message || '✅ 團隊知識庫已儲存！');
+      } else {
+        setKbStatusMsg(`❌ ${data.error || '儲存失敗'}`);
+      }
+    } catch {
+      setKbStatusMsg('❌ 網路連線異常，請稍後再試');
+    } finally {
+      setKbLoading(false);
+    }
+  };
+
+  const handleRefineKnowledgeBase = async () => {
+    if (!member) return;
+    if (aiCustomPitch.trim().length < 20) {
+      setKbStatusMsg('⚠️ 請先在編輯框貼入或上傳至少 20 字的原始團隊資料，再使用 AI 一鍵整理！');
+      return;
+    }
+    setKbLoading(true);
+    setKbStatusMsg('✨ 正在透過「您自己的私人 API（gemini-2.5-flash-lite）」為您濃縮整理知識庫...');
+    try {
+      const res = await fetch('/api/alliance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'refine_kb',
+          email: member.email,
+          passcode: member.passcode,
+          rawText: aiCustomPitch,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.refinedText) {
+        setAiCustomPitch(data.refinedText);
+        setKbStatusMsg(data.message || '✨ AI 整理完成，請確認無誤後點擊儲存！');
+      } else {
+        setKbStatusMsg(data.error || '❌ AI 整理失敗');
+      }
+    } catch {
+      setKbStatusMsg('❌ 整理連線異常，請稍後再試');
+    } finally {
+      setKbLoading(false);
+    }
+  };
+
+  const handleTestKbChat = async (presetQ?: string) => {
+    if (!member) return;
+    const q = (presetQ ?? testQuestion).trim();
+    if (!q) return;
+    if (presetQ) setTestQuestion(presetQ);
+    setTestLoading(true);
+    setTestReply('');
+    try {
+      const res = await fetch('/api/alliance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'test_kb_chat',
+          email: member.email,
+          passcode: member.passcode,
+          question: q,
+          knowledgeBase: aiCustomPitch,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.reply) {
+        setTestReply(data.reply);
+      } else {
+        setTestReply(data.error || '❌ 測試失敗');
+      }
+    } catch {
+      setTestReply('❌ 連線異常，請稍後再試');
+    } finally {
+      setTestLoading(false);
+    }
   };
 
   const bridgeUrl = member ? `https://nft1314.party/go/${member.code}` : '';
@@ -368,20 +528,20 @@ export default function AllianceStudioPage() {
                     </div>
                   )}
 
-                  {/* Step-by-Step Guide for Leaders */}
+                  {/* Step-by-Step Guide for Leaders (Explicit Free Google Account API instruction) */}
                   <div className="rounded-2xl bg-black/40 border border-cyan-400/30 p-4 space-y-2.5">
                     <button
                       type="button"
                       onClick={() => setShowGuide((v) => !v)}
                       className="w-full flex items-center justify-between text-left text-xs sm:text-sm font-black text-cyan-300 cursor-pointer"
                     >
-                      <span>📖 【新手 2 分鐘上手】如何申請並切換自己的 Google Gemini AI 客服 API？（3 步驟教學）</span>
+                      <span>📖 【新手 2 分鐘免費上手】如何用免費 Google 帳號申請並切換自己的 AI 客服 API？（3 步驟教學）</span>
                       <span className="text-xs text-gray-400">{showGuide ? '▲ 收合教學' : '▼ 展開教學'}</span>
                     </button>
                     {showGuide && (
                       <ol className="text-xs text-gray-200 space-y-2 list-decimal list-inside leading-relaxed pt-1 border-t border-white/10">
                         <li>
-                          <strong>前往 Google AI Studio 免費申請金鑰：</strong>點擊開啟{' '}
+                          <strong>使用「免費 Google／Gmail 帳號」即可申請（免綁信用卡即可測試）：</strong>點擊開啟{' '}
                           <a
                             href="https://aistudio.google.com/app/apikey"
                             target="_blank"
@@ -390,16 +550,16 @@ export default function AllianceStudioPage() {
                           >
                             https://aistudio.google.com/app/apikey ↗
                           </a>
-                          ，並使用您自己的 Google / Gmail 帳號登入。
+                          ，用您平時免費的 Gmail 帳號登入即可。
                         </li>
                         <li>
-                          <strong>建立並複製 API Key：</strong>點擊藍色按鈕「<strong>Create API key（建立 API 金鑰）</strong>」，選擇任一專案後，複製系統產生以 <code className="text-emerald-300">AIza...</code> 開頭的金鑰。
-                          <span className="block text-gray-400 mt-0.5 ml-4">
-                            💡 系統統一鎖定官方最省錢模型 <code className="text-amber-300">gemini-2.5-flash-lite</code>（關閉思考消耗），Google 官方即內附免費試用額度；若團隊流量大也可於 Google Cloud 綁卡按量計費（單句成本僅約 $0.00045 USD）。
+                          <strong>建立並複製免費 API Key：</strong>點擊藍色按鈕「<strong>Create API key（建立 API 金鑰）</strong>」，複製系統產生以 <code className="text-emerald-300">AIza...</code> 開頭的金鑰。
+                          <span className="block text-emerald-300/90 mt-0.5 ml-4">
+                            💡 <strong>完全免費測試說明</strong>：系統已統一為您鎖定官方最省錢模型 <code className="text-amber-300">gemini-2.5-flash-lite</code>（關閉思考消耗），一般免費 Google 帳號自帶每日免費額度即可直接設定與測試對話；日後團隊流量暴增再視需要於 Google 後台升級計費即可（單句也僅約 $0.0005 USD）！
                           </span>
                         </li>
                         <li>
-                          <strong>貼上 ➔ 測試 ➔ 啟用（一鍵同步全團隊）：</strong>將金鑰貼入下方欄位 ➔ 點擊「<strong>🧪 測試連線</strong>」確認通過 ➔ 點擊「<strong>🔐 加密儲存並啟用 AI 客服</strong>」。您的預熱頁與旗下 5～50 位下線預熱頁將立即顯示並啟用專屬 AI 談單客服！若想暫停，隨時按「清除金鑰」即自動隱藏。
+                          <strong>貼上 ➔ 測試 ➔ 啟用 ➔ 解鎖團隊知識庫：</strong>將金鑰貼入下方 ➔ 按「<strong>🧪 測試連線</strong>」通過 ➔ 按「<strong>🔐 加密儲存並啟用</strong>」，立即解鎖下方【<strong>團隊專屬知識庫匯入工坊</strong>】並讓旗下 5～50 套預熱頁同步啟用 AI 客服！
                         </li>
                       </ol>
                     )}
@@ -409,7 +569,7 @@ export default function AllianceStudioPage() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-indigo-200 mb-1.5">
-                        Google Gemini API Key（採銀行級 AES-256-GCM 加密儲存，絕不外洩明文）
+                        Google Gemini API Key（支援免費 Google 帳號金鑰 · 採銀行級 AES-256-GCM 加密儲存）
                       </label>
                       <div className="flex gap-2">
                         <input
@@ -419,7 +579,7 @@ export default function AllianceStudioPage() {
                           placeholder={
                             member.hasPrivateApiKey
                               ? '已綁定金鑰（如需更換，請直接貼上新的 AIza... 金鑰）'
-                              : '貼上您的 Google Gemini API Key (AIza...)'
+                              : '貼上您免費或付費 Google Gemini API Key (AIza...)'
                           }
                           className="flex-1 px-4 py-3 rounded-xl bg-black/60 border border-indigo-400/40 text-white text-sm font-mono"
                         />
@@ -433,33 +593,19 @@ export default function AllianceStudioPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-gray-300 mb-1.5">
-                          組織月度安全防刷上限（句／月，填 0 = 不限制）
-                        </label>
-                        <input
-                          type="number"
-                          min={0}
-                          max={500000}
-                          value={aiMonthlyLimit}
-                          onChange={(e) => setAiMonthlyLimit(e.target.value)}
-                          placeholder="0"
-                          className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-gray-300 mb-1.5">
-                          團隊專屬 AI 談單補充話術（選填，教 AI 怎麼介紹您的項目）
-                        </label>
-                        <input
-                          type="text"
-                          value={aiCustomPitch}
-                          onChange={(e) => setAiCustomPitch(e.target.value)}
-                          placeholder="例：主打全球健康電商會員制，免囤貨、免重銷，加入即可享團隊 1 對 1 帶教..."
-                          className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm"
-                        />
-                      </div>
+                    <div>
+                      <label className="block text-xs font-bold text-gray-300 mb-1.5">
+                        組織月度安全防刷上限（句／月，填 0 = 不限制，依您自己的 Google API 額度運行）
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={500000}
+                        value={aiMonthlyLimit}
+                        onChange={(e) => setAiMonthlyLimit(e.target.value)}
+                        placeholder="0"
+                        className="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm"
+                      />
                     </div>
 
                     {apiStatusMsg && (
@@ -490,6 +636,152 @@ export default function AllianceStudioPage() {
                         {apiLoading ? '加密儲存中...' : '🔐 加密儲存並啟用 AI 客服'}
                       </button>
                     </div>
+                  </div>
+
+                  {/* 📚 Leader-Only Team Knowledge Base Workshop (Strictly Gated Behind Private API Binding) */}
+                  <div className="pt-5 border-t border-indigo-400/30 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
+                          <span>📚</span>
+                          <span>團隊專屬 AI 知識庫匯入工坊（導入後全組織 5～50 套自動同步，各自保留下線推薦連結）</span>
+                        </h3>
+                        <p className="text-xs text-gray-400 mt-0.5">
+                          所有編輯、AI 一鍵濃縮精煉與試問測試皆只走「您自己的私人 API Key」，微享平台不代墊亦不竊取團隊商業機密。
+                        </p>
+                      </div>
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap self-start ${
+                          member.hasPrivateApiKey
+                            ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                            : 'bg-slate-800 text-gray-400 border border-white/10'
+                        }`}
+                      >
+                        {member.hasPrivateApiKey ? `🔓 已解鎖 (${aiCustomPitch.length} / 15,000 字)` : '🔒 需先綁定 API 才解鎖'}
+                      </span>
+                    </div>
+
+                    {!member.hasPrivateApiKey ? (
+                      <div className="rounded-2xl bg-black/50 border border-dashed border-amber-400/40 p-5 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                        🔒 <strong>體系知識庫目前鎖定中</strong>：為確保「零平台 API 成本」且避免填完資料後前台無 AI 可讀，請先於上方使用您自己的<strong>免費 Google 帳號 Gemini API Key</strong> 完成「🔐 加密儲存並啟用 AI 客服」，本區將立刻解鎖：
+                        <ul className="list-disc list-inside text-xs text-gray-300 mt-2 space-y-1">
+                          <li><strong>15,000 字多行知識庫編輯器</strong> ＋ 一鍵 4 段式黃金談單範本</li>
+                          <li>支援 <strong>.txt / .md / .csv 檔案一鍵匯入</strong>（Word / Notion / LINE 筆記直接貼或傳）</li>
+                          <li><strong>✨ AI 一鍵精煉濃縮</strong>（用您自己的 API 把 3 萬字簡章整理成高轉換談單知識庫）</li>
+                          <li><strong>🧪 工作台即時試問測試窗</strong>（儲存前即可先模擬訪客提問驗收 AI 回答）</li>
+                        </ul>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleInsertKbTemplate}
+                            className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-cyan-200 cursor-pointer"
+                          >
+                            📋 一鍵帶入 4 段式黃金範本
+                          </button>
+                          <label className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-emerald-200 cursor-pointer">
+                            📂 上傳 .txt / .md / .csv 匯入
+                            <input
+                              type="file"
+                              accept=".txt,.md,.csv,text/plain,text/markdown"
+                              onChange={handleFileUploadKb}
+                              className="hidden"
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            disabled={kbLoading}
+                            onClick={handleRefineKnowledgeBase}
+                            className="px-3.5 py-2 rounded-xl bg-purple-500/25 hover:bg-purple-500/35 border border-purple-400/50 text-xs font-black text-purple-200 cursor-pointer"
+                          >
+                            {kbLoading ? '處理中...' : '✨ AI 一鍵精煉濃縮（用您的 API）'}
+                          </button>
+                        </div>
+
+                        <div>
+                          <textarea
+                            rows={10}
+                            value={aiCustomPitch}
+                            onChange={(e) => setAiCustomPitch(e.target.value)}
+                            placeholder="請貼入您團隊的產品說明、制度價格、入會流程與常見問答 Q&A（支援高達 15,000 字；可先貼入長文再按上方「✨ AI 一鍵精煉濃縮」）..."
+                            className="w-full px-4 py-3 rounded-2xl bg-black/60 border border-indigo-400/35 text-white text-xs sm:text-sm leading-relaxed font-sans"
+                          />
+                          <div className="flex items-center justify-between text-[11px] text-gray-400 mt-1">
+                            <span>💡 提示：下線訪客在 /go/下線代碼 提問時，AI 會讀這份知識庫，並在結尾自動帶入「該位下線自己的推薦網址」。</span>
+                            <span className={aiCustomPitch.length > 15000 ? 'text-rose-400 font-bold' : ''}>
+                              {aiCustomPitch.length} / 15,000 字
+                            </span>
+                          </div>
+                        </div>
+
+                        {kbStatusMsg && (
+                          <div
+                            className={`text-xs sm:text-sm font-bold ${
+                              kbStatusMsg.startsWith('✅') || kbStatusMsg.startsWith('✨') || kbStatusMsg.startsWith('📂') || kbStatusMsg.startsWith('📋')
+                                ? 'text-emerald-300'
+                                : 'text-amber-300'
+                            }`}
+                          >
+                            {kbStatusMsg}
+                          </div>
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={kbLoading}
+                          onClick={handleSaveKnowledgeBase}
+                          className="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-xs sm:text-sm cursor-pointer"
+                        >
+                          {kbLoading ? '同步儲存中...' : '💾 儲存體系知識庫（立即同步全組織）'}
+                        </button>
+
+                        {/* 🧪 Live Test Sandbox */}
+                        <div className="rounded-2xl bg-black/45 border border-emerald-400/30 p-4 space-y-3">
+                          <div className="text-xs font-black text-emerald-300">
+                            🧪 即時試問測試窗（直接用您自己的免費／付費 API 實測 AI 回答效果）
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {['加入這個項目需要多少錢？', '有什麼產品優勢或保障？', '請問如何報名聯絡你們？'].map((q) => (
+                              <button
+                                key={q}
+                                type="button"
+                                disabled={testLoading}
+                                onClick={() => handleTestKbChat(q)}
+                                className="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-[11px] text-emerald-200 cursor-pointer"
+                              >
+                                {q}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              value={testQuestion}
+                              onChange={(e) => setTestQuestion(e.target.value)}
+                              onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleTestKbChat())}
+                              placeholder="輸入模擬訪客的問題，按測試即時看 AI 回覆..."
+                              className="flex-1 px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-white text-xs"
+                            />
+                            <button
+                              type="button"
+                              disabled={testLoading || !testQuestion.trim()}
+                              onClick={() => handleTestKbChat()}
+                              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-gray-700 text-slate-950 font-black text-xs cursor-pointer"
+                            >
+                              {testLoading ? '思考中...' : '送出試問'}
+                            </button>
+                          </div>
+                          {testReply && (
+                            <div className="p-3 rounded-xl bg-slate-900/90 border border-white/10 text-xs text-gray-200 whitespace-pre-wrap leading-relaxed">
+                              <div className="text-[11px] font-bold text-cyan-300 mb-1">🤖 gemini-2.5-flash-lite 實測回覆：</div>
+                              {testReply}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </>
               ) : (

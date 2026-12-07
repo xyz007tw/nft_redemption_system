@@ -5,6 +5,9 @@ import {
   verifyAllianceLogin,
   updateAllianceProfile,
   updateAlliancePrivateApiKey,
+  updateAllianceKnowledgeBase,
+  getLeaderDecryptedKeyForStudio,
+  incrementTenantAiUsage,
   getLeaderVouchers,
   redeemAllianceVoucher,
   sanitizeMemberForClient,
@@ -276,9 +279,126 @@ export async function POST(req: Request) {
         success: true,
         member: res.member,
         message: body.clear
-          ? '✅ 已清除私人 API 金鑰，已切換回零消耗本地導購模式。'
-          : '✅ 私人 Gemini API 金鑰已加密儲存並立即啟用！您的預熱頁與旗下全組織子帳號現已由您的私人 API 提供 24H AI 談單客服。',
+          ? '✅ 已清除私人 API 金鑰，已自動隱藏預熱頁 AI 客服與知識庫編輯權限。'
+          : '✅ 私人 Gemini API 金鑰已加密儲存並立即啟用！您的預熱頁、知識庫匯入工坊與旗下全組織子帳號已同步開通！',
       });
+    }
+
+    if (action === 'save_kb') {
+      const res = await updateAllianceKnowledgeBase({
+        email,
+        passcode,
+        knowledgeBase: String(body.knowledgeBase || ''),
+      });
+      if (!res.success || !res.member) {
+        return NextResponse.json({ success: false, error: res.error || '知識庫儲存失敗' }, { status: 400 });
+      }
+      return NextResponse.json({
+        success: true,
+        member: res.member,
+        message: `✅ 團隊專屬知識庫已儲存並同步至您與旗下全體子帳號（目前共 ${res.member.aiCustomPitch?.length || 0} 字）！`,
+      });
+    }
+
+    if (action === 'refine_kb') {
+      if (!checkRateLimit(req, 'alliance_refine_kb', 15, 60 * 60 * 1000)) {
+        return NextResponse.json({ success: false, error: '整理請求過於頻繁，請稍候再試' }, { status: 429 });
+      }
+      const keyCtx = await getLeaderDecryptedKeyForStudio({ email, passcode });
+      if (!keyCtx.success || !keyCtx.privateApiKey || !keyCtx.member) {
+        return NextResponse.json({ success: false, error: keyCtx.error || '請先綁定私人 API Key' }, { status: 403 });
+      }
+      const rawText = String(body.rawText || '').trim().slice(0, 30000);
+      if (rawText.length < 20) {
+        return NextResponse.json({ success: false, error: '請先貼入或上傳至少 20 字的原始團隊資料，再執行 AI 整理濃縮' }, { status: 400 });
+      }
+      try {
+        const leaderAi = new GoogleGenAI({ apiKey: keyCtx.privateApiKey });
+        const refinePrompt = `你是專業的企業 AI 客服知識庫工程師。請將以下「團隊原始資料」整理並精煉成一份結構清晰、可直接給 24H AI 談單客服使用的黃金知識庫（總字數控制在 3,000～6,000 字以內，保留所有正確價格、產品重點與規則，去除重複廢話）：
+
+【必須整理為以下 4 個區塊】
+【一、團隊／品牌與產品核心賣點】
+【二、方案價格與加入／合作流程】
+【三、常見問題 Q&A（條列精準回答）】
+【四、AI 回答合規紅線（嚴禁捏造或保證回報）】
+
+【團隊原始資料如下】：
+${rawText}`;
+        const result = await leaderAi.models.generateContent({
+          model: 'gemini-2.5-flash-lite',
+          contents: [{ role: 'user', parts: [{ text: refinePrompt }] }],
+          config: {
+            temperature: 0.4,
+            maxOutputTokens: 2200,
+            thinkingConfig: { thinkingBudget: 0 },
+          },
+        });
+        await incrementTenantAiUsage(keyCtx.member.code);
+        const refined = (result.text || '').trim().slice(0, 15000);
+        if (!refined) {
+          return NextResponse.json({ success: false, error: 'AI 整理未回傳內容，請稍後再試' }, { status: 500 });
+        }
+        return NextResponse.json({
+          success: true,
+          refinedText: refined,
+          message: `✨ 已使用您的私人 API（gemini-2.5-flash-lite）完成結構化濃縮（${refined.length} 字）！請檢視內容無誤後點擊「儲存知識庫」。`,
+        });
+      } catch (err: any) {
+        return NextResponse.json(
+          { success: false, error: `❌ 您的私人 API 執行失敗：${String(err?.message || err).slice(0, 140)}` },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (action === 'test_kb_chat') {
+      if (!checkRateLimit(req, 'alliance_test_kb', 30, 60 * 60 * 1000)) {
+        return NextResponse.json({ success: false, error: '試問測試過於頻繁，請稍候再試' }, { status: 429 });
+      }
+      const keyCtx = await getLeaderDecryptedKeyForStudio({ email, passcode });
+      if (!keyCtx.success || !keyCtx.privateApiKey || !keyCtx.member) {
+        return NextResponse.json({ success: false, error: keyCtx.error || '請先綁定私人 API Key' }, { status: 403 });
+      }
+      const question = String(body.question || '').trim().slice(0, 500);
+      if (!question) {
+        return NextResponse.json({ success: false, error: '請輸入想模擬測試的問題' }, { status: 400 });
+      }
+      const draftKb = String(body.knowledgeBase ?? keyCtx.member.aiCustomPitch ?? '').trim().slice(0, 15000);
+      try {
+        const leaderAi = new GoogleGenAI({ apiKey: keyCtx.privateApiKey });
+        const sysPrompt = `你是「${keyCtx.member.displayName}」專屬的 24H AI 談單與輔導客服助理。
+請嚴格根據以下【團隊基本資訊】與【團隊專屬知識庫】來親切、精簡回答訪客（250 字內），並自然附上專屬推薦網址或聯絡方式：
+
+- 團隊名稱：${keyCtx.member.displayName}
+- 主打標語：${keyCtx.member.headline}
+- 核心說明：${keyCtx.member.subheadline}
+- 專屬推薦網址：${keyCtx.member.affiliateUrl}
+- 專屬輔導聯絡：${keyCtx.member.contactInfo}
+
+${draftKb ? `【團隊專屬知識庫】：\n${draftKb}` : '（目前尚未填寫自訂知識庫，請依團隊基本資訊回覆並引導聯繫輔導窗口）'}`;
+
+        const probe = await leaderAi.models.generateContent({
+          model: 'gemini-2.5-flash-lite',
+          contents: [{ role: 'user', parts: [{ text: question }] }],
+          config: {
+            temperature: 0.7,
+            maxOutputTokens: 600,
+            thinkingConfig: { thinkingBudget: 0 },
+            systemInstruction: sysPrompt,
+          },
+        });
+        await incrementTenantAiUsage(keyCtx.member.code);
+        return NextResponse.json({
+          success: true,
+          reply: (probe.text || '').trim(),
+          activeModel: 'gemini-2.5-flash-lite',
+        });
+      } catch (err: any) {
+        return NextResponse.json(
+          { success: false, error: `❌ 您的私人 API 測試失敗：${String(err?.message || err).slice(0, 140)}` },
+          { status: 400 }
+        );
+      }
     }
 
     return NextResponse.json({ success: false, error: 'Unsupported action' }, { status: 400 });

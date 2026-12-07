@@ -494,20 +494,21 @@ export async function POST(req: Request) {
       }
 
       // Team Leader HAS bound their own Private Gemini API Key -> run gemini-2.5-flash-lite with their key!
-      const teamPitch = ctx.keyOwner.aiCustomPitch || ctx.member.aiCustomPitch || '';
+      const teamKnowledgeBase = (ctx.keyOwner.aiCustomPitch || ctx.member.aiCustomPitch || '').slice(0, 15000);
       const tenantSystemPrompt = `你是「${ctx.member.displayName}」專屬的 24H AI 談單與輔導客服助理。
-請嚴格圍繞本團隊的業務與推薦資訊，親切、專業、精簡地回覆訪客（字數控制在 250 字以內），並自然引導訪客點擊下方推薦連結或聯繫輔導窗口：
+請嚴格圍繞以下【團隊基本資訊】與【團隊專屬知識庫】親切、專業、精簡地回覆訪客（字數控制在 250 字以內），並自然引導訪客點擊專屬推薦連結或聯繫輔導窗口：
 
 - 團隊／推廣者名稱：${ctx.member.displayName}
 - 主打標語：${ctx.member.headline}
 - 核心說明：${ctx.member.subheadline}
-${teamPitch ? `- 團隊長專屬補充話術：\n${teamPitch}` : ''}
 - 專屬推薦／註冊通道網址：${ctx.member.affiliateUrl}
 - 專屬輔導聯絡方式：${ctx.member.contactInfo}
 
+${teamKnowledgeBase ? `【團隊專屬知識庫（產品／方案／Q&A／合規規範）】：\n${teamKnowledgeBase}` : ''}
+
 【嚴格規則】
-1. 回答完訪客問題後，適時附上專屬推薦通道網址 (${ctx.member.affiliateUrl}) 與聯絡方式 (${ctx.member.contactInfo})。
-2. 不可捏造未提供的價格或誇大不實回報；若訪客詢問超出資料範圍的細節，請親切引導其直接聯繫「${ctx.member.contactInfo}」。
+1. 優先根據上述【團隊專屬知識庫】回答問題，並在回覆末尾適時附上本頁專屬推薦網址 (${ctx.member.affiliateUrl}) 與聯絡方式 (${ctx.member.contactInfo})。
+2. 不可捏造知識庫未提供的價格或誇大不實獲利保證；若訪客詢問超出資料範圍的細節，請親切引導其直接聯繫「${ctx.member.contactInfo}」。
 3. 請使用訪客的語言 (${language || 'zh-TW'}) 回覆。`;
 
       try {
