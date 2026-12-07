@@ -137,11 +137,11 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 110,
-      name_zh: '教材 10｜Web3 NFT 數位憑證與智能合約商務賦能大師手冊',
-      name_en: 'Course 10 | Web3 NFT Certificate & Smart Contract Business Empowerment Manual',
+      name_zh: '教材 10｜區塊鏈數位版權與自動化合約支付實戰',
+      name_en: 'Course 10 | Digital Copyright & Automated Smart-Contract Checkout',
       amount: 1,
       price: 19,
-      discount_text: isChinese ? '💎 虛實整合・錢包免簽・體驗價 $19' : '💎 Web3 NFT Smart Contract Moat · Starter $19',
+      discount_text: isChinese ? '💎 鏈上版權驗證・自動化支付・體驗價 $19' : '💎 On-Chain IP & Auto-Checkout · Starter $19',
       product_type: 'DIRECT_COURSE',
       course_link: 'https://vip.5208.uk/wp-content/uploads/ebooks/material_110_web3_nft.pdf',
       promo_html_zh: '',
@@ -310,15 +310,15 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
       border: 'hover:border-sky-400/60'
     },
     {
-      badge: isChinese ? '教材 10 · 數位資產' : 'Master 10 · Web3 Smart Contract',
+      badge: isChinese ? '教材 10 · 數位授權' : 'Master 10 · Digital Licensing',
       icon: '💎',
-      title: isChinese ? 'Web3 NFT 數位憑證與智能合約商務賦能' : 'Web3 NFT Certificate & Smart Contract Moat',
+      title: isChinese ? '區塊鏈數位版權與自動化合約支付實戰' : 'Digital Copyright & Automated Smart-Contract Checkout',
       desc: isChinese
-        ? '鏈上不可篡改的數位會員證！結合 ERC-721/1155 智能合約，實現錢包免簽名身分認證、秒級收益提領與虛實權益兌換。'
-        : 'Immutable on-chain membership passes. Deploy smart contracts for signature-free auth, instant payouts, and asset redemption.',
+        ? '不可篡改的數位軟體授權系統！結合智能合約實現跨國 USDT 即時結帳、自動化授權開課與數位內容防偽驗證。'
+        : 'Tamper-proof digital software licensing. Integrate smart contracts for global USDT checkout, automated access, and IP protection.',
       points: isChinese
-        ? ['✓ ERC-721 智能合約商務客製', '✓ Web3 錢包免註冊一鍵授權開課', '✓ 鏈上永久版權與防偽憑證']
-        : ['✓ ERC-721 custom smart contracts', '✓ Web3 wallet 1-click authentication', '✓ Permanent on-chain IP & proof of ownership'],
+        ? ['✓ 企業級智能合約支付開發', '✓ 加密錢包免註冊一鍵授權開課', '✓ 鏈上永久版權與防偽授權碼']
+        : ['✓ Enterprise smart-contract checkout', '✓ 1-click wallet course authorization', '✓ Permanent on-chain IP & license verification'],
       color: 'from-violet-500 to-purple-600',
       border: 'hover:border-violet-400/60'
     }

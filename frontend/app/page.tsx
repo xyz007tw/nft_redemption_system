@@ -485,7 +485,7 @@ export default function Home() {
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-rose-500/20 rounded-full blur-[100px] pointer-events-none" />
           <div className="relative z-10 text-center max-w-3xl mx-auto mb-10">
             <span className="inline-block px-4 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-black tracking-wide mb-4">
-              {isChinese ? '💖 斗內一下・回您一把｜取代傳統眾籌的即時回饋計畫' : '💖 DONATE & GET INSTANT GLOBAL EXPOSURE'}
+              {isChinese ? '💖 斗內一下・回您一把｜支持 AI 研發即時回饋計畫' : '💖 DONATE & GET INSTANT GLOBAL EXPOSURE'}
             </span>
             <h2 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">
               {isChinese
@@ -494,8 +494,8 @@ export default function Home() {
             </h2>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
               {isChinese
-                ? '不必再等漫長眾籌期！只要隨手斗內支持總工程師 SEN 持續開發免費 AI-SKILLS，系統立即回饋超好用的「萬商自助廣告系統」，讓您的品牌、副業或推薦連結在全球多語系站群 24 小時自動曝光。'
-                : 'Skip waiting for crowdfunding. Sponsor our AI R&D and instantly receive automated global ad placements across our multilingual network — with 100% of your donation counting toward your affiliate tier.'}
+                ? '隨手斗內支持總工程師 SEN 持續開發免費 AI-SKILLS，系統立即回饋超好用的「萬商自助廣告系統」，讓您的品牌、副業或推薦連結在全球多語系站群 24 小時自動曝光。'
+                : 'Sponsor our AI R&D and instantly receive automated global ad placements across our multilingual network — with 100% of your donation counting toward your partner tier.'}
             </p>
           </div>
 
@@ -586,9 +586,9 @@ export default function Home() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? 'Web3 與技術窗口' : 'Web3 & Support'}</h4>
+            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '系統授權與技術窗口' : 'License & Support'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li><Link href="/redeem" className="hover:text-emerald-300">{isChinese ? 'Web3 / NFT 權證與兌換 (/redeem)' : 'Web3 / NFT Redeem Hub'}</Link></li>
+              <li><Link href="/redeem" className="hover:text-emerald-300">{isChinese ? '數位授權序號啟用中心 (/redeem)' : 'Digital License Activation Hub'}</Link></li>
               <li><span className="text-gray-500">CTO SEN · xyz007tw@gmail.com</span></li>
               <li><span className="text-gray-500">LINE / WeChat: xyz007tw</span></li>
             </ul>

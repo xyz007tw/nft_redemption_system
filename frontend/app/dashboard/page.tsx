@@ -766,7 +766,7 @@ export default function Dashboard() {
                 <strong className="text-pink-300">🔥 非推廣者的訪客（自然流量）下訂單分潤方式</strong>：當非透過推廣連結的自然流量訪客下訂單時，系統仍固定提撥 <strong className="text-white">25% 推廣服務費</strong>，並<strong className="text-yellow-300">由系統自動去綁定推廣最高的 10% 級差獎金、10% 對等獎金及永久 5% 均分全球分紅</strong>！
               </li>
               <li>
-                <strong className="text-emerald-400">📈 自消費併入「級差分潤資格認定累積業績」＆ 客製化服務結案認列規則</strong>：所有微享 NFT 的數位產品、斗內贊助、眾籌、電子書加盟（$990/$450）、AI頂配教材與客製化服務等<strong className="text-white">「自消費」業績，皆可併入計算您的「級差分潤累積業績」來認定晉升等級（3% / 6% / 10%）</strong>；但自消費僅作為「升級資格認定」，不會對自己的消費發放 25% 推廣佣金（只有真正推廣他人成交才依認定等級計算佣金）。<br/>
+                <strong className="text-emerald-400">📈 自消費併入「合作夥伴級差資格認定累積業績」＆ 客製化服務結案認列規則</strong>：所有微享 AI 數位商品、斗內贊助、電子書出版系統（$990/$450）、AI 實戰教材與客製化服務等<strong className="text-white">「自消費」業績，皆可併入計算您的「合作夥伴級差累積業績」來認定晉升等級（3% / 6% / 10%）</strong>；但自消費僅作為「升級資格認定」，不會對自己的消費發放 25% 推廣佣金（只有真正推廣他人成交才依認定等級計算佣金）。<br/>
                 <span className="text-gray-400 text-xs">👉 實例：若您斗內 $3 ＋ 成為電子書加盟商 $990 ＝ 自消費累積 $993（落在 &gt;$600~$6,000 區間），即直接認定享有 <strong className="text-cyan-300">3% 推廣級差資格</strong>！另「客製化服務」於諮詢需求、簽定協議與議價、成品完成並收到尾款後，由管理員後台指定客戶正式計入推廣業績。</span>
               </li>
             </ul>
@@ -802,15 +802,15 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* 萬商眾籌 NFT 合作規則 */}
+        {/* 品牌獨立建置與企業級系統合作規範 */}
         <div id="crowdfund-rules" className="bg-gray-800 p-6 md:p-10 rounded-2xl border border-pink-900/50 shadow-[0_0_30px_rgba(236,72,153,0.15)]">
-          <h2 className="text-xl md:text-3xl font-bold mb-6 text-pink-500">萬商眾籌 NFT 合作規則與全球戰略</h2>
+          <h2 className="text-xl md:text-3xl font-bold mb-6 text-pink-500">品牌獨立建置與企業級系統合作規範</h2>
           <div className="text-gray-300 space-y-4 text-base md:text-lg leading-relaxed bg-gray-900/50 p-6 rounded-xl border border-gray-700">
             <p>
-              凡眾籌方案 <span className="text-white font-bold">$1788 / $5400 / $12000</span> 的金額下，可無需再繳建置眾籌系統費用。
+              凡購買企業級整合方案 <span className="text-white font-bold">$1788 / $5400 / $12000</span> 的額度下，可免收基礎系統建置費。
             </p>
             <p>
-              但相關串接服務費依起初的眾籌金額當基礎，超過系統設計費需另行計算，且<strong className="text-pink-400">每月眾籌的系統服務費依銷售額 10% 來計費</strong>。
+              相關客製化串接服務費依專案規模計算，超出標準架構部分另行報價；<strong className="text-pink-400">月度系統維運與雲端服務費依平台實際銷售額 10% 計費</strong>。
             </p>
           </div>
           <div className="mt-8 flex justify-center">
