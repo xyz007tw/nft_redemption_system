@@ -986,14 +986,14 @@ export default function VideoShoppableSection() {
                   </h3>
                   <p className="text-sm text-slate-200 leading-relaxed">
                     {isZh
-                      ? '經營全球網購會員訂閱或聯盟事業，自己單打獨鬥太慢！立刻啟動 $150 批發組：領袖本人直接開通「萬商廣告系統 1 年（365 天）」——透過現有 32 座 WordPress 站群（擴編至 100 站 WordPress）每日發佈 100～300 篇 SEO／GEO 文案與導購視頻，讓您的廣告直接在文章內全天候輪播吸客；同時產出 30 組子系統序號發給下線（平均每套 $5），每位下線 10 秒建立專屬預熱頁與 AI 客服，想接入萬商廣告只需自行斗內 $15/月 或 $120/年！'
-                      : 'Unlock 30 rep vouchers ($5/seat) plus 1-year Global Ad Studio for yourself: 32→100 WordPress sites publishing 100–300 daily SEO/GEO articles & shoppable videos with your ads rotating inside every post. Reps can donate $15/mo or $120/yr anytime to join the ad pool!'}
+                      ? '經營全球網購會員訂閱或聯盟事業，自己單打獨鬥太慢！立刻啟動 $150 批發組：產出 30 組序號讓每位下線 10 秒建好防搶客預熱頁；領袖只需用「免費 Google 帳號」貼上 Gemini API Key，即解鎖 15,000 字團隊知識庫工坊（.txt/.md 上傳＋AI 一鍵濃縮＋即時試問），讓 30 位夥伴共用組織知識庫卻各自綁定自己的推薦網址不搶單！另直接贈送領袖「萬商廣告系統 1 年（365 天）」——於 32➔100 座 WordPress 每日 100～300 篇 SEO／GEO 文案與導購視頻內全天候輪播吸客！'
+                      : 'Unlock 30 rep vouchers ($5/seat) plus 1-year Global Ad Studio (32→100 WP sites publishing 100–300 daily SEO/GEO posts & shoppable videos). Bind a free Google account Gemini API key once to unlock the 15,000-char Knowledge Base Studio (.txt upload, AI auto-condense & live test) synced across all 30 reps while preserving each rep’s own affiliate link!'}
                   </p>
                   <div className="flex flex-wrap gap-2 text-xs font-bold text-amber-200">
-                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 產出 30 套子系統開通序號</span>
+                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 30 套預熱頁（防搶客不漏單）</span>
+                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 免費 Google API ＋ 15k 知識庫匯入</span>
                     <span className="px-3 py-1 rounded-lg bg-white/10">✓ 領袖自用 1 年萬商廣告 (365天)</span>
                     <span className="px-3 py-1 rounded-lg bg-white/10">✓ 子系統自由斗內 $15/月・$120/年</span>
-                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 適用任何訂閱與聯盟推薦網址</span>
                   </div>
                 </div>
                 <div className="lg:col-span-5 bg-black/45 border border-white/15 rounded-2xl p-5 space-y-3">

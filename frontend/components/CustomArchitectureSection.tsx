@@ -220,13 +220,13 @@ export default function CustomArchitectureSection() {
             </h3>
             <p className="text-sm text-slate-200 leading-relaxed">
               {isZhTW || isZhCN
-                ? '想要馬上擁有自己的自動化複製獲客系統，不必從零委託寫程式！立即啟動 $600 旗艦批發組：領袖本人獨享「萬商廣告系統黃金版 1 年」，同時自動發出 50 組開通序號給團隊夥伴——每位夥伴皆免費體驗 1 個月（30 天）萬商廣告系統（於 32→100 站 WordPress 每日 100～300 篇 SEO/GEO 文案與導購視頻內呈現輪播廣告），期滿再自由斗內 $15/月 或 $120/年 續用！'
-                : 'Launch your full team duplication engine immediately: get 1-year Gold Global Ad Studio for yourself plus 50 rep vouchers—each with a 30-day ad trial inside 100–300 daily SEO/GEO articles & shoppable videos across 32→100 WordPress sites.'}
+                ? '想要馬上擁有自己的自動化複製獲客系統，不必從零委託寫程式！立即啟動 $600 旗艦批發組：領袖用「免費 Google 帳號」申請 API Key 貼上，即可解鎖 15,000 字「團隊知識庫匯入工坊（.txt/.md 上傳＋AI 一鍵濃縮＋即時試問）」並同步開啟全團 50 套私人 AI 談單客服（未設定自動隱藏不搶客）；同時領袖獨享「萬商廣告系統黃金版 1 年」，50 套子系統啟用即免費體驗 1 個月（30 天）萬商廣告系統（32→100 站 WordPress 每日 100～300 篇 SEO/GEO 文案與導購視頻內輪播曝光）！'
+                : 'Launch your full team duplication engine today: plug in a free Google account Gemini API key to unlock a 15,000-char Knowledge Base Studio (.txt/.md import, AI auto-condense & live test) powering all 50 reps cleanly. Includes 1-year Gold Global Ad Studio for yourself plus 50 rep vouchers—each with a 30-day ad trial inside 100–300 daily SEO/GEO posts & shoppable videos across 32→100 WP sites!'}
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-bold text-emerald-200">
-              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 可開 50 套子系統 (/go/代碼)</span>
-              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 領袖自用 1 年萬商廣告 (8x 權重)</span>
-              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 50 子套皆送 30 天廣告體驗</span>
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 50 套子系統 (/go/代碼 防搶客)</span>
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 免費 Google API ＋ 15k 知識庫同步</span>
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 領袖 1 年黃金廣告＋50 子套送 30 天</span>
               <span className="px-3 py-1 rounded-lg bg-white/10">✓ 自消費 $600 直升 3% 級差資格</span>
             </div>
           </div>

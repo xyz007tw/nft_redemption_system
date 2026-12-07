@@ -72,7 +72,7 @@ export default function Home() {
       href: '/alliance',
       icon: '🤝',
       title: isChinese ? 'AI 群伙同盟系統' : 'Team AI-Duplication Hub',
-      desc: isChinese ? '1 參數啟動聯盟獲客＋專屬預熱頁' : '1-link affiliate funnel & 24/7 AI closing',
+      desc: isChinese ? '批量開 5～50 套・免費 Google API 切換＋15,000 字團隊知識庫工坊' : '5–50 rep funnels · Free Google API switcher + 15k Team Knowledge Base',
     },
   ];
 
