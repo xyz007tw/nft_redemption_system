@@ -57,6 +57,13 @@ export interface EBookProject {
   promo_until?: string;          // 優惠截止 ISO 時間 (如 '2027-01-01T00:00:00+08:00')
   promo_label_zh?: string;       // 優惠標籤 (如 '2027前早鳥優惠')
   promo_label_en?: string;       // Promo label (e.g., 'Pre-2027 Early Bird')
+  promo_windows?: Array<{        // 多檔期自動排程優惠（例如 2027 農曆春節限時回饋）
+    start: string;               // 開始 ISO 時間 (如 '2027-02-01T00:00:00+08:00')
+    end: string;                 // 結束 ISO 時間 (如 '2027-02-15T23:59:59+08:00')
+    price_usdt: number;          // 該檔期優惠價
+    label_zh: string;            // 檔期中文標籤
+    label_en: string;            // 檔期英文標籤
+  }>;
   price_monthly_sub_usdt: number;
   free_preview_chapters?: number;// 免費試閱章節數 (預設 1，新書可設為 2)
   chapters: EBookChapter[];
@@ -323,28 +330,73 @@ export function getEBookLocalizedContent(
 }
 
 /**
- * 計算電子書當前有效售價（含 2027 年前等限時早鳥優惠自動切換邏輯）
+ * 計算電子書當前有效售價（支援 2027 年前早鳥自動恢復原價，以及未來多檔期如農曆春節自動排程）
  */
 export function getEffectiveBookPrice(
-  book: Pick<EBookProject, 'price_single_usdt' | 'price_original_usdt' | 'promo_until'>
-): { currentPrice: number; originalPrice: number | null; isPromoActive: boolean } {
+  book: Pick<
+    EBookProject,
+    'price_single_usdt' | 'price_original_usdt' | 'promo_until' | 'promo_label_zh' | 'promo_label_en' | 'promo_windows'
+  >,
+  nowMs: number = Date.now()
+): {
+  currentPrice: number;
+  originalPrice: number | null;
+  isPromoActive: boolean;
+  promoLabelZh: string | null;
+  promoLabelEn: string | null;
+} {
   const basePrice = Number(book.price_single_usdt || 0);
   const origPrice = Number(book.price_original_usdt || 0);
-  if (book.promo_until) {
-    const deadlineMs = Date.parse(book.promo_until);
-    if (Number.isFinite(deadlineMs)) {
-      if (Date.now() < deadlineMs && origPrice > basePrice) {
-        return { currentPrice: basePrice, originalPrice: origPrice, isPromoActive: true };
-      }
-      if (Date.now() >= deadlineMs && origPrice > basePrice) {
-        return { currentPrice: origPrice, originalPrice: null, isPromoActive: false };
+
+  // 1. 優先檢查多檔期排程（例如 2027 農曆春節、雙11、黑五等）
+  if (Array.isArray(book.promo_windows) && book.promo_windows.length > 0) {
+    for (const win of book.promo_windows) {
+      const startMs = Date.parse(win.start);
+      const endMs = Date.parse(win.end);
+      if (Number.isFinite(startMs) && Number.isFinite(endMs) && nowMs >= startMs && nowMs < endMs) {
+        const refOrig = origPrice > win.price_usdt ? origPrice : basePrice > win.price_usdt ? basePrice : null;
+        return {
+          currentPrice: win.price_usdt,
+          originalPrice: refOrig,
+          isPromoActive: true,
+          promoLabelZh: win.label_zh,
+          promoLabelEn: win.label_en,
+        };
       }
     }
   }
+
+  // 2. 檢查單次截止優惠（如 2027/01/01 00:00+08:00 前早鳥優惠）
+  if (book.promo_until) {
+    const deadlineMs = Date.parse(book.promo_until);
+    if (Number.isFinite(deadlineMs)) {
+      if (nowMs < deadlineMs && origPrice > basePrice) {
+        return {
+          currentPrice: basePrice,
+          originalPrice: origPrice,
+          isPromoActive: true,
+          promoLabelZh: book.promo_label_zh || null,
+          promoLabelEn: book.promo_label_en || null,
+        };
+      }
+      if (nowMs >= deadlineMs && origPrice > basePrice) {
+        return {
+          currentPrice: origPrice,
+          originalPrice: null,
+          isPromoActive: false,
+          promoLabelZh: null,
+          promoLabelEn: null,
+        };
+      }
+    }
+  }
+
   return {
     currentPrice: basePrice,
     originalPrice: origPrice > basePrice ? origPrice : null,
     isPromoActive: origPrice > basePrice,
+    promoLabelZh: origPrice > basePrice ? book.promo_label_zh || null : null,
+    promoLabelEn: origPrice > basePrice ? book.promo_label_en || null : null,
   };
 }
 
