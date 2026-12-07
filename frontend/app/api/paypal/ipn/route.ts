@@ -261,21 +261,26 @@ export async function POST(req: Request) {
         try {
           const { activateOrExtendAllianceMember } = await import('@/lib/allianceStore');
           const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
-          const member = activateOrExtendAllianceMember({
+          const issued = activateOrExtendAllianceMember({
             email,
             pkgId: Number(packageId),
             amountUsdt: priceUsdt,
           });
-          await activateOrExtendSponsorAdAccount({
-            email,
-            paidAmountUsdt: priceUsdt,
-            walletAddress,
-            explicitDaysToAdd: 365,
-            explicitPlanTier: priceUsdt >= 600 ? 'GOLD_888' : 'RESIDENT_120',
-            idempotencyKey: `ALLIANCE_SAAS_${txnId}`,
-            adminNote: `AI 群伙同盟 SaaS (${member.tier}, ${member.weight}x 權重, 365天)`,
-            sendWelcomeEmail: false,
-          });
+          const { member, issuedVouchers, leaderAdDays, subAdTrialDays } = issued;
+
+          if (leaderAdDays > 0) {
+            await activateOrExtendSponsorAdAccount({
+              email,
+              paidAmountUsdt: priceUsdt,
+              walletAddress,
+              explicitDaysToAdd: leaderAdDays,
+              explicitPlanTier: priceUsdt >= 550 ? 'GOLD_888' : 'RESIDENT_120',
+              idempotencyKey: `ALLIANCE_SAAS_${txnId}`,
+              adminNote: `AI 群伙同盟批量版 (${member.tier}, 開通 ${issuedVouchers.length} 組序號, 自用廣告 ${leaderAdDays}天)`,
+              sendWelcomeEmail: false,
+            });
+          }
+
           if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
             const nodemailer = await import('nodemailer');
             const transporter = nodemailer.default.createTransport({
@@ -283,21 +288,27 @@ export async function POST(req: Request) {
               auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
             });
             const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party';
+            const voucherListHtml = issuedVouchers.map((v) => v.voucherCode).join('<br/>');
             await transporter.sendMail({
               from: `"WeiXiang AI 群伙同盟" <${process.env.EMAIL_USER}>`,
               to: email,
-              subject: `🤝 【開通成功】您的 AI 群伙同盟 SaaS（${member.weight}x 權重）已啟動！`,
+              subject: `🤝 【批量發卡開通成功】${issuedVouchers.length} 組團隊子系統序號已產生！`,
               html: `
                 <div style="font-family: sans-serif; max-width: 640px; padding: 24px; border: 1px solid #e5e7eb; border-radius: 16px;">
-                  <h2 style="color: #0f172a; margin-top: 0;">🎉 歡迎加入 WeiXiang AI 群伙同盟 SaaS！</h2>
-                  <p>您的付款（$${priceUsdt} USD）已確認，系統已 0 秒為您開通 <strong>${member.tier}（32 站群 ${member.weight}x 曝光權重・365 天）</strong>：</p>
+                  <h2 style="color: #0f172a; margin-top: 0;">🎉 您的 AI 群伙同盟批量發卡系統已啟動！</h2>
+                  <p>您的付款（$${priceUsdt} USD）已確認收訖，系統已為您產生 <strong>${issuedVouchers.length} 組「子系統開通序號」</strong>：</p>
                   <div style="background: #f8fafc; padding: 18px; border-radius: 12px; margin: 18px 0; border: 1px solid #cbd5e1;">
-                    <p style="margin: 6px 0;"><strong>🔐 會員工作台：</strong><a href="${siteUrl}/alliance/studio">${siteUrl}/alliance/studio</a></p>
+                    <p style="margin: 6px 0;"><strong>🔐 領袖工作台：</strong><a href="${siteUrl}/alliance/studio">${siteUrl}/alliance/studio</a></p>
                     <p style="margin: 6px 0;"><strong>📧 登入信箱：</strong>${member.email}</p>
                     <p style="margin: 6px 0;"><strong>🔑 專屬通行碼：</strong><code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">${member.passcode}</code></p>
-                    <p style="margin: 6px 0;"><strong>🌐 專屬預熱頁：</strong><a href="${siteUrl}/go/${member.code}">${siteUrl}/go/${member.code}</a></p>
+                    <p style="margin: 6px 0;"><strong>🌐 領袖專屬預熱頁：</strong><a href="${siteUrl}/go/${member.code}">${siteUrl}/go/${member.code}</a></p>
+                    <p style="margin: 6px 0;"><strong>📢 領袖萬商廣告權限：</strong>${leaderAdDays > 0 ? `✅ 已開通 ${leaderAdDays} 天（1 年）` : '未包含（可於後台隨時斗內 $15/月 或 $120/年 開通）'}</p>
                   </div>
-                  <p style="font-size: 13px; color: #475569;">登入後只需填入您的「專屬聯盟推薦網址」，即可立即啟動 32 站群原生推薦卡協播與 24H AI 幫您談單！</p>
+                  <div style="background: #ecfeff; padding: 16px; border-radius: 12px; border: 1px solid #67e8f9; margin-bottom: 16px;">
+                    <div style="font-weight: bold; color: #0e7490; margin-bottom: 8px;">🎟️ 本次發放的 ${issuedVouchers.length} 組子系統序號（下線可至 ${siteUrl}/alliance/claim 自助輸入開通${subAdTrialDays > 0 ? '，每套自動送 30 天萬商廣告體驗' : ''}）：</div>
+                    <div style="font-family: monospace; font-size: 13px; color: #0f172a; line-height: 1.6;">${voucherListHtml}</div>
+                  </div>
+                  <p style="font-size: 12px; color: #475569;">您亦可隨時登入工作台一鍵複製全部未領用序號貼至 LINE / 微信群發放！</p>
                 </div>
               `,
             });

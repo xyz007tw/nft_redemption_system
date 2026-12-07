@@ -2,7 +2,18 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 
-export type AllianceTier = 'ALLIANCE_139' | 'ALLIANCE_180' | 'ALLIANCE_660';
+export type AllianceTier = 'ALLIANCE_29' | 'ALLIANCE_150' | 'ALLIANCE_600';
+
+export interface AllianceVoucher {
+  voucherCode: string;
+  leaderCode: string;
+  leaderEmail: string;
+  subAdTrialDays: number; // 0 for $29/$150, 30 for $600 (50-seat plan)
+  createdAt: string;
+  claimedByEmail?: string;
+  claimedMemberCode?: string;
+  claimedAt?: string;
+}
 
 export interface AllianceMember {
   code: string;
@@ -11,6 +22,9 @@ export interface AllianceMember {
   tier: AllianceTier;
   weight: number;
   maxUrls: number;
+  seatQuota: number;
+  parentLeaderCode?: string;
+  claimedVoucherCode?: string;
   displayName: string;
   affiliateUrl: string;
   headline: string;
@@ -26,6 +40,7 @@ export interface AllianceMember {
 
 interface AllianceStoreData {
   members: Record<string, AllianceMember>;
+  vouchers: Record<string, AllianceVoucher>;
 }
 
 const DATA_FILE = path.join(process.cwd(), 'data', 'alliance_members.json');
@@ -36,13 +51,14 @@ const DEFAULT_STORE: AllianceStoreData = {
       code: 'demo',
       email: 'demo@nft1314.party',
       passcode: 'WXDEMO2026',
-      tier: 'ALLIANCE_660',
-      weight: 12,
+      tier: 'ALLIANCE_600',
+      weight: 8,
       maxUrls: 5,
+      seatQuota: 50,
       displayName: 'WeiXiang AI 示範領袖團隊',
       affiliateUrl: 'https://nft1314.party/#pricing',
-      headline: '🚀 24H AI 自動獲客 × 全球聯盟分潤系統｜免陌生開發、自動篩選精準夥伴',
-      subheadline: '只需 1 個推薦網址，立即接入 32 站自媒體流量池＋24H AI 智慧客服幫你全天候談單！',
+      headline: '🚀 24H AI 自動獲客 × 全球聯盟複製系統｜免陌生開發、自動篩選精準夥伴',
+      subheadline: '領袖批發發卡制：1 個推薦網址立即啟動專屬預熱頁＋24H AI 智慧客服幫你全天候談單！',
       videoUrl: 'https://www.youtube.com/embed/flO2mSCrSI8',
       contactInfo: 'LINE / WeChat: xyz007tw',
       views: 128,
@@ -50,6 +66,22 @@ const DEFAULT_STORE: AllianceStoreData = {
       createdAt: '2026-12-01T00:00:00.000Z',
       expiresAt: '2028-12-31T23:59:59.000Z',
       active: true,
+    },
+  },
+  vouchers: {
+    'AL-DEMO-01': {
+      voucherCode: 'AL-DEMO-01',
+      leaderCode: 'demo',
+      leaderEmail: 'demo@nft1314.party',
+      subAdTrialDays: 30,
+      createdAt: '2026-12-01T00:00:00.000Z',
+    },
+    'AL-DEMO-02': {
+      voucherCode: 'AL-DEMO-02',
+      leaderCode: 'demo',
+      leaderEmail: 'demo@nft1314.party',
+      subAdTrialDays: 30,
+      createdAt: '2026-12-01T00:00:00.000Z',
     },
   },
 };
@@ -61,12 +93,16 @@ function ensureStore(): AllianceStoreData {
   try {
     if (fs.existsSync(DATA_FILE)) {
       const raw = fs.readFileSync(DATA_FILE, 'utf-8');
-      const parsed = JSON.parse(raw) as AllianceStoreData;
+      const parsed = JSON.parse(raw) as Partial<AllianceStoreData>;
       if (parsed && parsed.members) {
-        if (!parsed.members.demo) {
-          parsed.members.demo = DEFAULT_STORE.members.demo;
+        const normalized: AllianceStoreData = {
+          members: parsed.members,
+          vouchers: parsed.vouchers || {},
+        };
+        if (!normalized.members.demo) {
+          normalized.members.demo = DEFAULT_STORE.members.demo;
         }
-        memoryCache = parsed;
+        memoryCache = normalized;
         return memoryCache;
       }
     }
@@ -90,14 +126,49 @@ function saveStore(store: AllianceStoreData): void {
   }
 }
 
-export function resolveAllianceTier(pkgId: number, amountUsdt: number): { tier: AllianceTier; weight: number; maxUrls: number; days: number } {
-  if (pkgId === 203 || amountUsdt >= 600) {
-    return { tier: 'ALLIANCE_660', weight: 12, maxUrls: 5, days: 365 };
+export function resolveAllianceTier(
+  pkgId: number,
+  amountUsdt: number
+): {
+  tier: AllianceTier;
+  weight: number;
+  maxUrls: number;
+  seatQuota: number;
+  leaderAdDays: number;
+  subAdTrialDays: number;
+  days: number;
+} {
+  if (pkgId === 203 || amountUsdt >= 550) {
+    return {
+      tier: 'ALLIANCE_600',
+      weight: 8,
+      maxUrls: 5,
+      seatQuota: 50,
+      leaderAdDays: 365,
+      subAdTrialDays: 30,
+      days: 365,
+    };
   }
-  if (pkgId === 202 || amountUsdt >= 175) {
-    return { tier: 'ALLIANCE_180', weight: 3, maxUrls: 2, days: 365 };
+  if (pkgId === 202 || amountUsdt >= 120) {
+    return {
+      tier: 'ALLIANCE_150',
+      weight: 3,
+      maxUrls: 3,
+      seatQuota: 30,
+      leaderAdDays: 365,
+      subAdTrialDays: 0,
+      days: 365,
+    };
   }
-  return { tier: 'ALLIANCE_139', weight: 1, maxUrls: 1, days: 365 };
+  return {
+    tier: 'ALLIANCE_29',
+    weight: 1,
+    maxUrls: 1,
+    seatQuota: 5,
+    leaderAdDays: 0,
+    subAdTrialDays: 0,
+    days: 365,
+  };
 }
 
 export function getAllianceMemberByCode(code: string): AllianceMember | null {
@@ -114,6 +185,11 @@ export function findAllianceMemberByEmail(email: string): AllianceMember | null 
   return Object.values(store.members).find((m) => m.email.toLowerCase() === cleanEmail) || null;
 }
 
+export function getLeaderVouchers(leaderCode: string): AllianceVoucher[] {
+  const store = ensureStore();
+  return Object.values(store.vouchers || {}).filter((v) => v.leaderCode === leaderCode);
+}
+
 export function verifyAllianceLogin(email: string, passcode: string): AllianceMember | null {
   const member = findAllianceMemberByEmail(email);
   if (!member) return null;
@@ -123,31 +199,36 @@ export function verifyAllianceLogin(email: string, passcode: string): AllianceMe
   return member;
 }
 
-export function activateOrExtendAllianceMember(params: {
+function createMemberRecord(params: {
+  store: AllianceStoreData;
   email: string;
-  pkgId: number;
-  amountUsdt: number;
+  tier: AllianceTier;
+  weight: number;
+  maxUrls: number;
+  seatQuota: number;
+  days: number;
   affiliateUrl?: string;
+  displayName?: string;
+  parentLeaderCode?: string;
+  claimedVoucherCode?: string;
 }): AllianceMember {
-  const store = ensureStore();
-  const cleanEmail = params.email.trim().toLowerCase();
-  const tierInfo = resolveAllianceTier(params.pkgId, params.amountUsdt);
-  const existing = Object.values(store.members).find((m) => m.email.toLowerCase() === cleanEmail);
-
   const now = new Date();
+  const cleanEmail = params.email.trim().toLowerCase();
+  const existing = Object.values(params.store.members).find((m) => m.email.toLowerCase() === cleanEmail);
   const baseDate = existing && new Date(existing.expiresAt) > now ? new Date(existing.expiresAt) : now;
-  const newExp = new Date(baseDate.getTime() + tierInfo.days * 86400 * 1000).toISOString();
+  const newExp = new Date(baseDate.getTime() + params.days * 86400 * 1000).toISOString();
 
   if (existing) {
-    existing.tier = tierInfo.weight >= existing.weight ? tierInfo.tier : existing.tier;
-    existing.weight = Math.max(existing.weight, tierInfo.weight);
-    existing.maxUrls = Math.max(existing.maxUrls, tierInfo.maxUrls);
+    existing.tier = params.weight >= existing.weight ? params.tier : existing.tier;
+    existing.weight = Math.max(existing.weight, params.weight);
+    existing.maxUrls = Math.max(existing.maxUrls, params.maxUrls);
+    existing.seatQuota = (existing.seatQuota || 0) + params.seatQuota;
     existing.expiresAt = newExp;
     existing.active = true;
-    if (params.affiliateUrl) {
-      existing.affiliateUrl = params.affiliateUrl;
-    }
-    saveStore(store);
+    if (params.affiliateUrl) existing.affiliateUrl = params.affiliateUrl;
+    if (params.displayName) existing.displayName = params.displayName;
+    if (params.parentLeaderCode && !existing.parentLeaderCode) existing.parentLeaderCode = params.parentLeaderCode;
+    if (params.claimedVoucherCode) existing.claimedVoucherCode = params.claimedVoucherCode;
     return existing;
   }
 
@@ -160,13 +241,16 @@ export function activateOrExtendAllianceMember(params: {
     code,
     email: cleanEmail,
     passcode,
-    tier: tierInfo.tier,
-    weight: tierInfo.weight,
-    maxUrls: tierInfo.maxUrls,
-    displayName: emailPrefix.toUpperCase(),
+    tier: params.tier,
+    weight: params.weight,
+    maxUrls: params.maxUrls,
+    seatQuota: params.seatQuota,
+    parentLeaderCode: params.parentLeaderCode,
+    claimedVoucherCode: params.claimedVoucherCode,
+    displayName: params.displayName || emailPrefix.toUpperCase(),
     affiliateUrl: params.affiliateUrl || 'https://nft1314.party/#pricing',
     headline: '🚀 24H AI 自動獲客 × 全球聯盟分潤系統｜立即免費了解',
-    subheadline: '透過 AI 自動化預熱與 32 站群協播，讓全球精準夥伴主動找上門！',
+    subheadline: '只需 1 個推薦網址，透過 AI 預熱頁＋24H 智慧客服幫你全天候複製開發！',
     videoUrl: 'https://www.youtube.com/embed/flO2mSCrSI8',
     contactInfo: cleanEmail,
     views: 0,
@@ -176,9 +260,111 @@ export function activateOrExtendAllianceMember(params: {
     active: true,
   };
 
-  store.members[code] = member;
-  saveStore(store);
+  params.store.members[code] = member;
   return member;
+}
+
+export function activateOrExtendAllianceMember(params: {
+  email: string;
+  pkgId: number;
+  amountUsdt: number;
+  affiliateUrl?: string;
+}): {
+  member: AllianceMember;
+  issuedVouchers: AllianceVoucher[];
+  leaderAdDays: number;
+  subAdTrialDays: number;
+} {
+  const store = ensureStore();
+  const tierInfo = resolveAllianceTier(params.pkgId, params.amountUsdt);
+  const member = createMemberRecord({
+    store,
+    email: params.email,
+    tier: tierInfo.tier,
+    weight: tierInfo.weight,
+    maxUrls: tierInfo.maxUrls,
+    seatQuota: tierInfo.seatQuota,
+    days: tierInfo.days,
+    affiliateUrl: params.affiliateUrl,
+  });
+
+  const batchTag = crypto.randomBytes(2).toString('hex').toUpperCase();
+  const nowIso = new Date().toISOString();
+  const issuedVouchers: AllianceVoucher[] = [];
+  for (let i = 1; i <= tierInfo.seatQuota; i++) {
+    const voucherCode = `AL-${batchTag}-${String(i).padStart(2, '0')}`;
+    const v: AllianceVoucher = {
+      voucherCode,
+      leaderCode: member.code,
+      leaderEmail: member.email,
+      subAdTrialDays: tierInfo.subAdTrialDays,
+      createdAt: nowIso,
+    };
+    store.vouchers[voucherCode] = v;
+    issuedVouchers.push(v);
+  }
+
+  saveStore(store);
+  return {
+    member,
+    issuedVouchers,
+    leaderAdDays: tierInfo.leaderAdDays,
+    subAdTrialDays: tierInfo.subAdTrialDays,
+  };
+}
+
+export function redeemAllianceVoucher(params: {
+  voucherCode: string;
+  email: string;
+  affiliateUrl: string;
+  displayName?: string;
+}): {
+  success: boolean;
+  error?: string;
+  member?: AllianceMember;
+  voucher?: AllianceVoucher;
+} {
+  const store = ensureStore();
+  const cleanVoucher = String(params.voucherCode || '').trim().toUpperCase();
+  const cleanEmail = String(params.email || '').trim().toLowerCase();
+  const cleanUrl = String(params.affiliateUrl || '').trim();
+
+  if (!cleanVoucher || !cleanEmail.includes('@')) {
+    return { success: false, error: '請輸入有效的開通序號與電子信箱' };
+  }
+  if (!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
+    return { success: false, error: '請輸入以 https:// 或 http:// 開頭的有效推薦網址' };
+  }
+
+  const voucher = store.vouchers[cleanVoucher];
+  if (!voucher) {
+    return { success: false, error: '找不到此子系統開通序號，請確認是否輸入正確' };
+  }
+  if (voucher.claimedByEmail) {
+    return { success: false, error: '此開通序號已被領用過，請向團隊領袖索取其他未使用的序號' };
+  }
+
+  const member = createMemberRecord({
+    store,
+    email: cleanEmail,
+    tier: 'ALLIANCE_29',
+    weight: 1,
+    maxUrls: 1,
+    seatQuota: 0,
+    days: 365,
+    affiliateUrl: cleanUrl,
+    displayName: params.displayName,
+    parentLeaderCode: voucher.leaderCode,
+    claimedVoucherCode: voucher.voucherCode,
+  });
+
+  voucher.claimedByEmail = cleanEmail;
+  voucher.claimedMemberCode = member.code;
+  voucher.claimedAt = new Date().toISOString();
+  store.vouchers[cleanVoucher] = voucher;
+
+  saveStore(store);
+  return { success: true, member, voucher };
 }
 
 export function updateAllianceProfile(params: {
