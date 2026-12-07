@@ -55,8 +55,28 @@ export default function Home() {
     ? 'https://www.youtube.com/embed/flO2mSCrSI8'
     : 'https://www.youtube.com/embed/4BfEWd2F014';
 
+  const saasSystems = [
+    {
+      href: '/ebook-store',
+      icon: '📚',
+      title: isChinese ? 'AI-ATM 電子書系統' : 'AI-ATM E-Book System',
+      desc: isChinese ? '雙語精裝出版與 3 秒自動交付店鋪' : 'Bilingual publishing & instant delivery store',
+    },
+    {
+      href: '/sponsor',
+      icon: '📢',
+      title: isChinese ? '萬商自助廣告系統' : 'Global Ad Studio',
+      desc: isChinese ? '32 站群 24H 全球原生協播曝光' : '24/7 native ad rotation across 32+ sites',
+    },
+    {
+      href: '/alliance',
+      icon: '🤝',
+      title: isChinese ? 'AI 群伙同盟系統' : 'Team AI-Duplication Hub',
+      desc: isChinese ? '1 參數啟動聯盟獲客＋專屬預熱頁' : '1-link affiliate funnel & 24/7 AI closing',
+    },
+  ];
+
   const navItems = [
-    { href: '#hero', label: isChinese ? '系統介紹' : 'System', external: false },
     { href: '#featured-ebooks', label: isChinese ? '作品範例' : 'Sample Books', external: false },
     { href: '#pricing', label: isChinese ? '方案價格' : 'Pricing', external: false },
     { href: 'https://vip.5208.uk', label: isChinese ? '免費雲教室' : 'Free Classroom', external: true },
@@ -73,8 +93,34 @@ export default function Home() {
             </span>
           </Link>
 
-          {/* Desktop 4-item navigation */}
+          {/* Desktop 4-item navigation with 3-in-1 AI Revenue Suite dropdown */}
           <div className="hidden md:flex items-center gap-6">
+            <div className="relative group">
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-sm font-black text-emerald-300 hover:text-emerald-200 transition-colors py-1 cursor-pointer"
+              >
+                <span>🚀 {isChinese ? 'AI 變現引擎' : 'AI Revenue Suite'}</span>
+                <span className="text-[10px] opacity-80 group-hover:rotate-180 transition-transform">▾</span>
+              </button>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-80 z-50">
+                <div className="rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-emerald-400/30 shadow-[0_16px_48px_rgba(0,0,0,0.75)] p-2.5 space-y-1">
+                  {saasSystems.map((sys) => (
+                    <Link
+                      key={sys.href}
+                      href={sys.href}
+                      className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/10 transition-colors"
+                    >
+                      <span className="text-xl leading-none mt-0.5">{sys.icon}</span>
+                      <div>
+                        <div className="text-sm font-black text-white">{sys.title}</div>
+                        <div className="text-xs text-gray-400 mt-0.5">{sys.desc}</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
             {navItems.map((item) =>
               item.external ? (
                 <a
@@ -119,6 +165,20 @@ export default function Home() {
 
         {mobileNavOpen && (
           <div className="md:hidden w-full bg-[#0a0a0f]/95 backdrop-blur-2xl border-b border-white/10 px-4 py-3 flex flex-col gap-2">
+            <div className="text-[11px] font-black uppercase tracking-wider text-emerald-400 px-2 pt-1">
+              🚀 {isChinese ? '三大 AI 變現引擎' : 'AI Revenue Suite'}
+            </div>
+            {saasSystems.map((sys) => (
+              <Link
+                key={sys.href}
+                href={sys.href}
+                onClick={() => setMobileNavOpen(false)}
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-sm font-bold text-emerald-100"
+              >
+                <span>{sys.icon}</span>
+                <span>{sys.title}</span>
+              </Link>
+            ))}
             {navItems.map((item) => (
               <a
                 key={item.href}
