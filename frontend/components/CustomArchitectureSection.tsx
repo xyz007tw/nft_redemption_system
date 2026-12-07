@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useLanguage, Lang } from '@/lib/LanguageContext';
+import PayPalButton from './PayPalButton';
+import BuyNFTButton from './BuyNFTButton';
 
 export default function CustomArchitectureSection() {
   const { lang } = useLanguage();
@@ -131,21 +134,21 @@ export default function CustomArchitectureSection() {
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-4">
-            {isZhTW ? '讓你有本錢可以在全球語系推廣自品牌賺錢 (AI-ATM)' :
-             isZhCN ? '让你有本钱可以在全球语系推广自品牌赚钱 (AI-ATM)' :
+            {isZhTW ? '把專業複製成「24H 全球自動收單」商業引擎 (AI-ATM)' :
+             isZhCN ? '把专业复制成「24H 全球自动收单」商业引擎 (AI-ATM)' :
              isJa ? '世界言語市場で自社ブランドを収益化する実力を手に入れる (AI-ATM)' :
              isKo ? '전 세계 다국어 시장에서 자체 브랜드를 글로벌 머니타이징할 수 있는 실전 인프라 (AI-ATM)' :
              isVi ? 'Trao Bạn Bản Lĩnh Quảng Bá Thương Hiệu Toàn Cầu Đa Ngôn Ngữ (AI-ATM)' :
-             'Empowering Your Brand to Monetize Globally Across Multi-Language Markets (AI-ATM)'}
+             'Turn Your Expertise into a 24/7 Global Automated Revenue Engine (AI-ATM)'}
           </h2>
 
           <p className="text-base sm:text-lg text-slate-200 font-medium max-w-4xl leading-relaxed mb-6">
-            {isZhTW ? '輔導師：20年架構程式為自動化賺錢系統 (例 AI-ATM) 的專業資歷。幫您省時、省力、更省麻煩，可以在下班後、睡覺時，讓 AI Agent (AI員工) 24小時不休息還在全力助您賺大錢！' :
-             isZhCN ? '辅导师：20年架构程式为自动化赚钱系统 (例 AI-ATM) 的专业资历。帮您省时、省力、更省麻烦，可以在下班后、睡觉时，让 AI Agent (AI员工) 24小时不休息还在全力助您赚大钱！' :
+            {isZhTW ? '由具備 20 年商業系統架構經驗的首席工程師 SEN 親手打造——結合「AI 自動化開發 × 多語系預熱頁 × 全球百站廣告協播」，幫您省時省力，讓 AI 系統在下班與睡眠時持續為您跟進開發與成交！' :
+             isZhCN ? '由具备 20 年商业系统架构经验的首席工程师 SEN 亲手打造——结合「AI 自动化开发 × 多语系预热页 × 全球百站广告协播」，帮您省时省力，让 AI 系统在下班与睡眠时持续为您跟进开发与成交！' :
              isJa ? '指導者：20年間、自動収益化システム（AI-ATM）を設計・開発してきたプロフェッショナル。時間・労力・面倒を極限まで省き、退勤後や就寝中でもAIエージェント（AI社員）が24時間休まず全力で利益を生み出し続けます！' :
              isKo ? '멘토: 20년간 자동 수익화 프로그램(AI-ATM)을 설계·개발해 온 독보적 경력. 시간과 노력, 번거로움을 획기적으로 줄여 퇴근 후나 수면 중에도 AI 에이전트(AI 직원)가 24시간 쉬지 않고 당신의 비즈니스를 확장합니다!' :
              isVi ? 'Cố vấn: 20 năm chuyên môn kiến trúc hệ thống kiếm tiền tự động (AI-ATM). Giúp bạn tiết kiệm thời gian, công sức và rắc rối, để AI Agent (nhân viên AI) làm việc không ngừng nghỉ 24/7 tạo doanh thu ngay cả khi bạn đang ngủ!' :
-             'Mentor: 20-year veteran specializing in coding automated revenue systems (AI-ATM). Save time, eliminate stress, and let autonomous AI Agents (your 24/7 AI workforce) tirelessly generate revenue while you rest!'}
+             'Engineered by 20-year Chief Architect SEN — combining AI automation, multilingual funnel cloning, and global ad broadcasting so your system qualifies and converts leads 24/7.'}
           </p>
 
           <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-sky-400/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -197,6 +200,54 @@ export default function CustomArchitectureSection() {
                  'Chat with AI'}
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 1B. 🚀 免等待開發！現成即用 $600 旗艦版「AI 群伙同盟批量系統 (開50套+全送1個月廣告)」 */}
+      <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-8 border-2 border-emerald-400 shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-black">
+              {isZhTW || isZhCN
+                ? '👑 旗艦即用方案｜免等數週客製開發，今日直接整團上線'
+                : '👑 Turnkey Flagship | Skip Custom Wait Time, Launch 50 Reps Today'}
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black leading-tight">
+              {isZhTW || isZhCN
+                ? '$600 AI 群伙同盟批量系統｜一次開 50 套＋領袖 1 年廣告＋50 套各送 1 月廣告體驗'
+                : '$600 Team AI-Duplication Flagship | 50 Sub-Accounts + 1-Yr Leader Ads + 50×1-Mo Trials'}
+            </h3>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              {isZhTW || isZhCN
+                ? '想要馬上擁有自己的自動化複製獲客系統，不必從零委託寫程式！立即啟動 $600 旗艦批發組：領袖本人獨享「萬商廣告系統黃金版 1 年」，同時自動發出 50 組開通序號給團隊夥伴——每位夥伴皆免費體驗 1 個月（30 天）32 站群協播推流，期滿再自由斗內 $15/月 或 $120/年 續用！'
+                : 'Launch your full team duplication engine immediately without waiting for custom development: get 1-year Gold Global Ad Studio for yourself plus 50 activation vouchers for your reps—each including a 30-day 32-site ad trial.'}
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs font-bold text-emerald-200">
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 可開 50 套子系統 (/go/代碼)</span>
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 領袖自用 1 年萬商廣告 (8x 權重)</span>
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 50 子套皆送 30 天廣告體驗</span>
+              <span className="px-3 py-1 rounded-lg bg-white/10">✓ 自消費 $600 直升 3% 級差資格</span>
+            </div>
+          </div>
+          <div className="lg:col-span-5 bg-black/40 border border-white/15 rounded-2xl p-5 space-y-3">
+            <div className="flex items-baseline justify-between">
+              <span className="text-xs font-bold text-emerald-300">Pkg 203｜旗艦 50 套同盟系統</span>
+              <span className="text-3xl font-black text-white">$600 <span className="text-xs font-normal text-gray-400">USD</span></span>
+            </div>
+            <PayPalButton
+              packageId={203}
+              priceInUSDT={600}
+              productType="ALLIANCE_SAAS"
+              productName="AI 群伙同盟批量版 - 50 套旗艦組 ($600)"
+            />
+            <BuyNFTButton packageId={203} priceInUSDT={600} />
+            <Link
+              href="/alliance"
+              className="block text-center text-xs font-bold text-cyan-300 hover:underline pt-1"
+            >
+              查看 $29 / $150 / $600 全部批量同盟方案 →
+            </Link>
           </div>
         </div>
       </div>

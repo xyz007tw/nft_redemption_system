@@ -6,6 +6,9 @@ import { LIVEGOOD_PROMO_HTML } from '@/lib/livegoodPromoHtml';
 import { AI_FREE365_PROMO_HTML } from '@/lib/aiFree365PromoHtml';
 import CustomArchitectureSection from './CustomArchitectureSection';
 import HuadryBeautySection from './HuadryBeautySection';
+import PayPalButton from './PayPalButton';
+import BuyNFTButton from './BuyNFTButton';
+import Link from 'next/link';
 
 export default function VideoShoppableSection() {
   const { lang, setLang } = useLanguage();
@@ -310,17 +313,17 @@ export default function VideoShoppableSection() {
                     </span>
                   </div>
                   <div className="font-black text-white text-sm leading-snug break-words whitespace-normal">
-                    {lang === 'zh-TW' ? 'AI 點子變現商隊｜LiveGood 訂閱與 AI 自動協播' :
-                     lang === 'zh-CN' ? 'AI 点子变现商队｜LiveGood 订阅与 AI 自动协播' :
-                     lang === 'ja-JP' ? 'AI アイデア収益化｜LiveGood 購読＆AI 自動協播' :
-                     lang === 'ko-KR' ? 'AI 아이디어 수익화｜LiveGood 구독 & AI 자동 홍보' :
-                     lang === 'vi-VN' ? 'Đội Kiếm Tiền AI｜Đăng ký LiveGood & AI Tự động' :
-                     'AI Monetization Squad | LiveGood & AI Co-Broadcasting'}
+                    {lang === 'zh-TW' ? 'AI 訂閱制全球商隊｜自動協播與 30 套同盟系統' :
+                     lang === 'zh-CN' ? 'AI 订阅制全球商队｜自动协播与 30 套同盟系统' :
+                     lang === 'ja-JP' ? 'AI 購読型グローバル展開｜自動協播＆30枠同盟システム' :
+                     lang === 'ko-KR' ? 'AI 구독형 글로벌 수익화｜자동 홍보 & 30계정 동맹' :
+                     lang === 'vi-VN' ? 'Hệ Thống Đăng Ký Toàn Cầu｜AI Tự Động & 30 Tài Khoản' :
+                     'Global Subscription Funnel | AI Co-Broadcasting & 30-Seat Alliance'}
                   </div>
                 </div>
                 <div className="w-full pt-2 border-t border-white/10 flex items-center justify-between gap-2">
                   <div className="text-xs sm:text-sm font-black text-amber-400">
-                    $139.95 / $180
+                    $150 批發 / $139.95
                   </div>
                   <div className="text-[11px] text-slate-300 font-bold">
                     {activeServiceTab === 'livegood' ? (isZh ? '👁️ 當前顯示' : '👁️ Viewing') : (isZh ? '點擊切換 →' : 'View →')}
@@ -964,9 +967,57 @@ export default function VideoShoppableSection() {
           </>
         )}
 
-        {/* 服務 02：AI 點子變現商隊 - LiveGood 會員訂閱與 AI 自動化協播 (保留原 HTML 架構・含 $139.95 自行處理 / $180 專人協辦 & 6 國語系 10 步驟註冊指南) */}
+        {/* 服務 02：全球網購訂閱制商隊 + $150 AI 群伙同盟系統 (保留 ?tab=livegood 相容性) */}
         {activeServiceTab === 'livegood' && (
-          <div id="livegood" className="p-4 md:p-8 bg-slate-100 scroll-mt-24">
+          <div id="livegood" className="p-4 md:p-8 bg-slate-100 scroll-mt-24 space-y-6">
+            {/* 🚀 優化宣傳文案 + $150 AI 群伙同盟批量版 (開 30 套 + 自用 1 年萬商廣告) 直接開通卡 */}
+            <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 text-white p-6 sm:p-8 border-2 border-amber-400 shadow-2xl">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-7 space-y-3">
+                  <span className="inline-block px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black">
+                    {isZh
+                      ? '🤝 專屬團長加速｜只需 1 個推薦網址，整團 30 人自動獲客'
+                      : '🤝 Team Leader Accelerator | 30 Sub-Accounts + 1-Yr Leader Ads'}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black leading-tight">
+                    {isZh
+                      ? '$150 AI 群伙同盟批量系統｜開 30 套子系統 ＋ 自己免費享 1 年萬商廣告'
+                      : '$150 Team Wholesale Pack | 30 Sub-Accounts + 1-Year Global Ad Studio'}
+                  </h3>
+                  <p className="text-sm text-slate-200 leading-relaxed">
+                    {isZh
+                      ? '經營全球網購會員訂閱或聯盟事業，自己單打獨鬥太慢！立刻啟動 $150 批發組：領袖本人直接開通「萬商廣告系統 1 年（365 天）」在 32 站群 24H 自動吸客，同時產出 30 組子系統開通序號發給下線（平均每套只要 $5），每位下線 10 秒建立專屬預熱頁與 24H AI 談單客服，想接入 32 站推流只需自行斗內 $15/月 或 $120/年！'
+                      : 'Stop grinding solo on global subscription referrals! Unlock 30 activation vouchers for your downline ($5/seat average) plus 1 full year of Global Ad Studio (32 sites) for yourself. Each rep sets up their own /go/code funnel + 24/7 AI closer in 10 seconds and can optionally donate $15/mo or $120/yr for 32-site traffic.'}
+                  </p>
+                  <div className="flex flex-wrap gap-2 text-xs font-bold text-amber-200">
+                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 產出 30 套子系統開通序號</span>
+                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 領袖自用 1 年萬商廣告 (365天)</span>
+                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 子系統自由斗內 $15/月・$120/年</span>
+                    <span className="px-3 py-1 rounded-lg bg-white/10">✓ 適用任何訂閱與聯盟推薦網址</span>
+                  </div>
+                </div>
+                <div className="lg:col-span-5 bg-black/45 border border-white/15 rounded-2xl p-5 space-y-3">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-xs font-bold text-amber-300">Pkg 202｜30 套批發同盟系統</span>
+                    <span className="text-3xl font-black text-white">$150 <span className="text-xs font-normal text-gray-400">USD</span></span>
+                  </div>
+                  <PayPalButton
+                    packageId={202}
+                    priceInUSDT={150}
+                    productType="ALLIANCE_SAAS"
+                    productName="AI 群伙同盟批量版 - 30 套批發組 + 自用1年萬商廣告 ($150)"
+                  />
+                  <BuyNFTButton packageId={202} priceInUSDT={150} />
+                  <Link
+                    href="/alliance"
+                    className="block text-center text-xs font-bold text-cyan-300 hover:underline pt-1"
+                  >
+                    比較 $29 (5套) / $150 (30套) / $600 (50套全送廣告) →
+                  </Link>
+                </div>
+              </div>
+            </div>
+
             {/* 02 專屬廣告指向網址工具列 (直達複製) */}
             <div className="max-w-4xl mx-auto mb-6 p-4 bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 rounded-2xl border border-amber-400/80 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-white">
               <div className="flex items-center gap-3">
