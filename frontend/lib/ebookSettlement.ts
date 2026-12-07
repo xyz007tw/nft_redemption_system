@@ -4,8 +4,9 @@ import { loadEBookCloudStore, signEBookAccess } from '@/lib/ebookAuth';
 import { DEFAULT_EBOOK_STORE } from '@/lib/ebookDefaultStore';
 import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
 import { AGY_VIDEO_EBOOK } from '@/lib/ebookCatalog/agyVideoBook';
+import { AGY_MATRIX_EBOOK } from '@/lib/ebookCatalog/agyMatrixBook';
 
-export const VIP_198_BUNDLED_BOOK_IDS = [AGY_VIDEO_EBOOK.id, AGY_BUFFER_EBOOK.id];
+export const VIP_198_BUNDLED_BOOK_IDS = [AGY_MATRIX_EBOOK.id, AGY_VIDEO_EBOOK.id, AGY_BUFFER_EBOOK.id];
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',

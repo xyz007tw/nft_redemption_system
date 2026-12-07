@@ -625,9 +625,17 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                   <div className="mt-3 p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-200 leading-relaxed space-y-1.5">
                     <span className="font-black text-amber-300 block">
                       {isChinese
-                        ? '🎁 $198 合輯已合併收錄兩本最新暢銷書（免費全文解鎖）：'
-                        : '🎁 Both Zero-Code Flagship E-Books Included Free in $198 Bundle:'}
+                        ? '🎁 $198 合輯已合併收錄 Zero-Code 三部曲全套（免費全文解鎖＋贈送萬商廣告系統一年）：'
+                        : '🎁 Full Zero-Code Trilogy Unlocked Free + 1-Year Ad Network Included in $198 Bundle:'}
                     </span>
+                    <a
+                      href="/ebook-store?book=ebook-agy-matrix-001"
+                      className="block text-amber-200 hover:text-amber-100 underline font-bold"
+                    >
+                      {isChinese
+                        ? '👑 《不寫程式！一人營運全球 AI 雙軸矩陣》（原價 $69 / 早鳥 $49）免費試閱 ➔'
+                        : '👑 Zero-Code AI Matrix Commander (Ch 1-2 Free Preview) ➔'}
+                    </a>
                     <a
                       href="/ebook-store?book=ebook-agy-video-001"
                       className="block text-pink-300 hover:text-pink-200 underline font-bold"
