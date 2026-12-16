@@ -202,10 +202,10 @@ export default function Home() {
         )}
       </nav>
 
-      {/* 1. 首屏（Hero Section）：One Page, One Offer, One CTA */}
+      {/* 1. 首屏（Hero Section）：主力聚焦 AI 頂配教材（一次買斷・拒絕月費疲勞・2026-2027 實戰變現） */}
       <section
         id="hero"
-        className="w-full max-w-6xl px-4 sm:px-6 pt-28 sm:pt-36 pb-16 sm:pb-24 flex flex-col items-center text-center relative"
+        className="w-full max-w-6xl px-4 sm:px-6 pt-28 sm:pt-36 pb-16 sm:pb-20 flex flex-col items-center text-center relative"
       >
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[760px] md:h-[760px] bg-emerald-500/15 rounded-full blur-[120px] pointer-events-none -z-10" />
 
@@ -213,26 +213,27 @@ export default function Home() {
           <span>✦</span>
           <span>
             {isChinese
-              ? 'AI 出版與自動變現系統 · 20年首席架構師親研'
-              : 'AI Publishing & Automated Sales System · Built by a 20-Year Chief Architect'}
+              ? '20 年首席架構師親授 · 2026–2027 AI-ATM 實戰頂配教材 × 三大變現 SaaS'
+              : '20-Year Chief Architect · 2026–2027 AI-ATM Master Courses × 3 Revenue SaaS Engines'}
           </span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight leading-[1.15] max-w-4xl">
           {isChinese ? (
             <>
-              用 AI 在 24 小時內，打造你的
+              一杯咖啡價 <span className="text-emerald-400">$6 起</span>，把整套
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400">
-                全球雙語電子書與自動收單店鋪
-              </span>
+                AI 頂配實戰教材與 24H 自動變現系統
+              </span>{' '}
+              搬回家
             </>
           ) : (
             <>
-              Launch Your Global Bilingual E-Book &amp;
+              Start From <span className="text-emerald-400">$6</span> — Own the Complete
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400">
-                Automated Sales Store in 24 Hours
+                AI Master Courses &amp; 24/7 Monetization Stack
               </span>
             </>
           )}
@@ -240,35 +241,48 @@ export default function Home() {
 
         <p className="text-base sm:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed">
           {isChinese
-            ? '無需寫程式、無需專業寫作背景——從多語系精裝排版、雙語互動閱讀器到全球 PayPal／USDT 收款與 3 秒自動發貨，一站完成。'
-            : 'No coding or writing background required — from bilingual publishing and interactive readers to global PayPal/USDT checkout and instant automated delivery.'}
+            ? '拒絕月費訂閱疲勞！全站 10 門實戰課＋4 語系精裝 PDF＋完整源碼「一次買斷、終身擁有」；買全套直接加贈 1～3 年「萬商廣告系統」開跑曝光，付款 3 秒自動開通雲教室！'
+            : 'No monthly subscription fatigue! Unlock 10 practical AI courses + 4-language PDFs + source code with one-time lifetime access — plus 1–3 years of Global Ad Studio included in bundles, auto-unlocked in 3 seconds!'}
         </p>
 
-        {/* Single Primary CTA */}
+        {/* Primary CTA focused on AI Master Courses */}
         <div className="flex flex-col items-center gap-4">
           <a
-            href="#featured-ebooks"
+            href="#pricing"
             className="px-9 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-lg shadow-[0_0_35px_rgba(16,185,129,0.45)] transition-all transform hover:scale-105"
           >
-            {isChinese ? '📖 免費試閱精裝樣書（第 1 章） →' : '📖 Preview Sample E-Books Free (Ch. 1) →'}
+            {isChinese ? '🎓 立即選購 AI 頂配教材（$6–$19 / $198 / $600） →' : '🎓 Explore AI Master Courses ($6–$19 / $198 / $600) →'}
           </a>
-          <a
-            href="#pricing"
-            className="text-sm font-semibold text-gray-400 hover:text-emerald-300 transition-colors underline underline-offset-4"
-          >
-            {isChinese
-              ? '或直接查看「一杯咖啡價起・一次買斷終身使用」超值方案 →'
-              : 'Or explore high-value one-time lifetime plans →'}
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+            <a
+              href="https://vip.5208.uk/courses/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan-300 hover:text-cyan-200 transition-colors underline underline-offset-4"
+            >
+              {isChinese
+                ? '🏫 先去雲教室免費試讀 10 門課第 1 講 ↗'
+                : '🏫 Preview Lesson 1 Free in Cloud Classroom ↗'}
+            </a>
+            <span className="text-gray-600">|</span>
+            <a
+              href="#featured-ebooks"
+              className="text-gray-400 hover:text-emerald-300 transition-colors underline underline-offset-4"
+            >
+              {isChinese
+                ? '📚 逛全球名家雙語電子書專售區 →'
+                : '📚 Browse Global Curated E-Books →'}
+            </a>
+          </div>
         </div>
 
         {/* Quick social proof bar */}
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl text-center">
           {[
-            { num: '24H', label: isChinese ? '全自動收單發貨' : 'Automated Delivery' },
-            { num: '4 語系', label: isChinese ? '繁/簡/英/日 PDF' : '4-Language PDFs' },
-            { num: '$6 起', label: isChinese ? '無痛體驗入門課' : 'Starter From $6' },
-            { num: '100%', label: isChinese ? '即時解鎖雲教室' : 'Instant Classroom Access' },
+            { num: '$6 起', label: isChinese ? '無痛破冰單門買斷' : 'Starter From $6' },
+            { num: '10 門課', label: isChinese ? '49 講＋4 語系 PDF' : '49 Lessons + 4-Lang PDFs' },
+            { num: '3 秒', label: isChinese ? '付款自動開通雲教室' : 'Instant Classroom Unlock' },
+            { num: '3 大 SaaS', label: isChinese ? '出版・廣告・同盟引擎' : '3 Ready SaaS Engines' },
           ].map((stat) => (
             <div key={stat.label} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="text-xl sm:text-2xl font-black text-emerald-400">{stat.num}</div>
@@ -278,22 +292,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. 眼見為憑區（Portfolio & Tripwire）：真實雙語電子書試閱展示 */}
-      <FeaturedEBookShowcaseSection />
-
-      {/* 3. 核心三欄式 SaaS 定價區（Starter $6-$19 / Pro $198 Most Popular / Agency） */}
+      {/* 2. 主力變現區（附圖 1 優先）：AI 頂配教材三欄定價（$6-$19 / $198 Most Popular / $600 終身通） */}
       <section id="pricing" className="w-full max-w-7xl px-4 sm:px-6 py-20 border-t border-white/10 scroll-mt-24">
         <div className="text-center mb-14">
           <span className="inline-block px-4 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold mb-4">
-            {isChinese ? '透明定價 · 一次買斷終身使用' : 'TRANSPARENT PRICING · LIFETIME ACCESS'}
+            {isChinese ? '透明定價 · 一次買斷終身使用 · 拒絕月費綁約' : 'TRANSPARENT PRICING · ONE-TIME LIFETIME ACCESS'}
           </span>
           <h2 className="text-3xl sm:text-5xl font-black mb-4">
-            {isChinese ? '選擇適合你的 AI 自動變現方案' : 'Choose Your AI Publishing & Sales Plan'}
+            {isChinese ? '選擇適合你的 AI 頂配教材與自動變現方案' : 'Choose Your AI Master Course & Monetization Plan'}
           </h2>
           <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
             {isChinese
-              ? '從 $6 入門單課無痛體驗開始，或直接解鎖 $198 全套旗艦合輯（含熱銷旗艦課＋前面 10 門實戰課終身觀看）。'
-              : 'Start risk-free with a $6–$19 single course, or unlock the $198 Pro Lifetime Bundle including all 10 master courses + flagship book.'}
+              ? '從 $6 入門單課無痛體驗開始，或直接解鎖 $198 全套旗艦合輯（含熱銷旗艦課＋前面 10 門實戰課終身觀看＋送 1 年萬商廣告）。'
+              : 'Start risk-free with a $6–$19 single course, or unlock the $198 Pro Lifetime Bundle including all 10 master courses + 1-year Global Ad Studio.'}
           </p>
         </div>
 
@@ -419,6 +430,9 @@ export default function Home() {
 
       {/* 完整 10 門課 ($6-$19) 與 $198 全套旗艦合輯選課互動區 */}
       <TutorCourseSection courses={coursePackages} />
+
+      {/* 3. 眼見為憑區（附圖 2）：全球名家電子書專售區 ＋「第一套 SaaS：AI-ATM」引導 */}
+      <FeaturedEBookShowcaseSection />
 
       {/* 4. 信任背書區（創辦人故事 + 實戰影音 + 國際金流與安心保障） */}
       <section className="w-full max-w-6xl px-4 sm:px-6 py-20 border-t border-white/10">
@@ -552,45 +566,191 @@ export default function Home() {
       {/* 官方 SEO 實戰專欄 */}
       <OfficialBlogShowcaseSection />
 
-      {/* 5. 頁尾收納區（Footer）：將全球廣告贊助、Web3/NFT、25% 聯盟後台優雅收納 */}
+      {/* 5. 尾頁引導收口區（附圖 3）：三大 AI SaaS 商業引擎完整分類介紹與直達連結 */}
+      <section
+        id="saas-hub-footer"
+        className="w-full max-w-7xl px-4 sm:px-6 py-20 border-t border-white/10 scroll-mt-24"
+      >
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-black tracking-wide mb-4">
+            {isChinese
+              ? '🚀 三大 AI SaaS 商業引擎總覽 · 2026–2027 全自動快速變現矩陣'
+              : '🚀 3 AI SAAS REVENUE ENGINES · 2026–2027 AUTOMATED MONETIZATION SUITE'}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black mb-3 leading-tight">
+            {isChinese
+              ? '學完教材想直接開跑？依需求選擇你的 AI 自動變現系統'
+              : 'Ready to Deploy? Choose Your Automated AI Revenue Engine'}
+          </h2>
+          <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
+            {isChinese
+              ? '全系列皆採正規商業 SaaS 授權、支援 PayPal 與 USDT 即時開通、拒絕月費陷阱，並完整串聯全站 25% 聯盟分潤飛輪！'
+              : 'All 3 SaaS engines support instant PayPal & USDT activation with zero forced monthly traps and 25% partner commission eligibility.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* SaaS 01: AI-ATM 知識自動販賣機 */}
+          <div className="rounded-3xl bg-gradient-to-b from-pink-950/40 via-slate-900/90 to-slate-950 border border-pink-400/35 p-7 flex flex-col justify-between hover:border-pink-400/70 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-black px-3 py-1 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/40">
+                  {isChinese ? '第一套 SaaS · 出版變現' : 'SaaS #1 · Publishing'}
+                </span>
+                <span className="text-2xl">🏪</span>
+              </div>
+              <h3 className="text-xl font-black text-white mb-2">
+                {isChinese ? 'AI-ATM 知識自動販賣機' : 'AI-ATM Knowledge Vending SaaS'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                {isChinese
+                  ? '免寫程式、免苦敲鍵盤！AI 一鍵產出 25+ 頁中/英/日 3 版雙語精裝專書，享「微享官網 × 雲教室」雙站聯展與單書 25% 聯盟帶貨；首年 $990（含 3 本書）／次年 $450 全享 100% 倒抵系統費，抵用期每筆實拿 75%！'
+                  : 'Generate 25+ page bilingual e-books in 3 editions, list across nft1314.party & vip.5208.uk, and enjoy 100% fee-credit offset ($990 Yr 1 / $450 Yr 2) keeping 75% net!'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10 text-xs font-black">
+              <a
+                href="#author-coop"
+                className="px-3.5 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white transition-colors"
+              >
+                {isChinese ? '開設 AI-ATM →' : 'Launch AI-ATM →'}
+              </a>
+              <Link
+                href="/ebook-store"
+                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-pink-200 transition-colors"
+              >
+                {isChinese ? '雙語書城' : 'Bookstore'}
+              </Link>
+              <Link
+                href="/studio"
+                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 transition-colors"
+              >
+                {isChinese ? '創作者後台' : 'Studio'}
+              </Link>
+            </div>
+          </div>
+
+          {/* SaaS 02: 萬商自助廣告協播系統 */}
+          <div className="rounded-3xl bg-gradient-to-b from-amber-950/40 via-slate-900/90 to-slate-950 border border-amber-400/35 p-7 flex flex-col justify-between hover:border-amber-400/70 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                  {isChinese ? '第二套 SaaS · SEO/GEO 曝光' : 'SaaS #2 · SEO/GEO Ads'}
+                </span>
+                <span className="text-2xl">📢</span>
+              </div>
+              <h3 className="text-xl font-black text-white mb-2">
+                {isChinese ? '萬商自助廣告協播系統' : 'Global Ad Studio (32→100 WP)'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                {isChinese
+                  ? '搶佔 2027 AI 搜尋（GEO）紅利！依託 32 ➔ 100 座 WordPress 站群每日自動發佈 100～300 篇多語系文案與導購視頻，您的輪播廣告直嵌在所有 SEO/GEO 文章內容中！斗內 $15/月 或 $120/年（買 8 送 4）0 秒開通、到期自動停播絕不偷扣卡。'
+                  : 'Tap 2027 GEO & SEO discovery! Ads rotate directly inside 100–300 daily multilingual articles & shoppable videos across 32→100 WP sites. From $15/mo or $120/yr with zero auto-renewal traps.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10 text-xs font-black">
+              <Link
+                href="/sponsor"
+                className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors"
+              >
+                {isChinese ? '斗內開通曝光 →' : 'Sponsor & Launch →'}
+              </Link>
+              <Link
+                href="/ad-studio"
+                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition-colors"
+              >
+                {isChinese ? '萬商廣告後台' : 'Ad Studio'}
+              </Link>
+            </div>
+          </div>
+
+          {/* SaaS 03: AI 群伙同盟批量複製系統 */}
+          <div className="rounded-3xl bg-gradient-to-b from-emerald-950/45 via-slate-900/90 to-slate-950 border border-emerald-400/40 p-7 flex flex-col justify-between hover:border-emerald-400/80 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">
+                  {isChinese ? '第三套 SaaS · 團隊批量裂變' : 'SaaS #3 · Team Duplication'}
+                </span>
+                <span className="text-2xl">🤝</span>
+              </div>
+              <h3 className="text-xl font-black text-white mb-2">
+                {isChinese ? 'AI 群伙同盟批量複製系統' : 'Team AI-Duplication SaaS'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                {isChinese
+                  ? '$29 開 5 套、$150 開 30 套（領袖送 1 年廣告）、$600 開 50 套（每套再送 30 天廣告）！新人 10 秒建好防搶客預熱頁；領袖用免費 Google 帳號 API 即解鎖 15,000 字知識庫工坊（.txt 匯入＋AI 濃縮＋試問窗），全團共用知識不搶業績！'
+                  : '$29 (5 seats), $150 (30 seats + 1-yr leader ads), $600 (50 seats + 30-day ad trials each). Free Google API unlocks the 15k Knowledge Base Studio powering all reps with zero lead leakage!'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10 text-xs font-black">
+              <Link
+                href="/alliance"
+                className="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-colors"
+              >
+                {isChinese ? '查看批量方案 →' : 'View Batch Plans →'}
+              </Link>
+              <Link
+                href="/alliance/claim"
+                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-200 transition-colors"
+              >
+                {isChinese ? '序號開通' : 'Claim Code'}
+              </Link>
+              <Link
+                href="/alliance/studio"
+                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 transition-colors"
+              >
+                {isChinese ? '領袖工作台' : 'Leader Studio'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. 結構化頁尾收納區（Footer）：清楚分類連結全站所有業務區塊 */}
       <footer className="w-full bg-white/[0.03] border-t border-white/10 py-14 pb-24 md:pb-14">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400 mb-3">
               WeiXiang AI
             </div>
-            <p className="text-xs text-gray-400 leading-relaxed">
+            <p className="text-xs text-gray-400 leading-relaxed mb-3">
               {isChinese
-                ? 'AI 出版與自動商業變現系統，協助全球創作者與企業建立 24H 自動收單與數位交付引擎。'
-                : 'AI Publishing & Automated Commercial Monetization System for global creators and businesses.'}
+                ? 'AI 頂配實戰教材 × 三大自動化變現 SaaS 引擎，支援 PayPal 全球刷卡與 USDT 即時交付，一次買斷拒絕月費陷阱。'
+                : 'AI Master Courses × 3 Automated Monetization SaaS Engines. Instant PayPal & USDT delivery with transparent one-time pricing.'}
             </p>
+            <div className="text-[11px] text-gray-500 space-y-1">
+              <div>CTO SEN · xyz007tw@gmail.com</div>
+              <div>LINE / WeChat: xyz007tw</div>
+            </div>
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '產品與學習資源' : 'Products & Learning'}</h4>
+            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '🎓 AI 頂配教材與學習' : '🎓 Courses & Classroom'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li><a href="https://vip.5208.uk" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">免費 AI 雲教室 (vip.5208.uk) ↗</a></li>
-              <li><Link href="/ebook-store" className="hover:text-emerald-300">{isChinese ? '雙語電子書城 (/ebook-store)' : 'Bilingual E-Book Store'}</Link></li>
-              <li><Link href="/blog" className="hover:text-emerald-300">{isChinese ? '創客實戰專欄 (/blog)' : 'Creator Blog'}</Link></li>
+              <li><a href="#pricing" className="hover:text-emerald-300">{isChinese ? '方案定價（$6–$19 / $198 / $600）' : 'Pricing ($6–$19 / $198 / $600)'}</a></li>
+              <li><a href="#tutor-courses" className="hover:text-emerald-300">{isChinese ? '10 門 AI 實戰課程選課區' : 'All 10 Practical AI Courses'}</a></li>
+              <li><a href="https://vip.5208.uk/courses/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">{isChinese ? '免費 AI 雲教室（第 1 講試讀）↗' : 'Free AI Cloud Classroom (Ch.1) ↗'}</a></li>
+              <li><a href="https://vip.5208.uk/learning-zone/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">{isChinese ? '🧭 AI-ATM 實戰百科中心 ↗' : '🧭 AI-ATM Master Encyclopedia ↗'}</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '商業合作與推廣' : 'Business & Growth'}</h4>
+            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '🚀 三大 AI SaaS 系統' : '🚀 3 AI SaaS Engines'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li><Link href="/alliance" className="hover:text-emerald-300">{isChinese ? '🤝 AI 群伙同盟 SaaS (/alliance)' : '🤝 Team AI-Duplication SaaS'}</Link></li>
-              <li><Link href="/sponsor" className="hover:text-emerald-300">{isChinese ? 'Global Ad Studio 全球廣告贊助' : 'Global Ad Studio Sponsorship'}</Link></li>
-              <li><Link href="/dashboard" className="hover:text-emerald-300">{isChinese ? '會員後台 / 25% 聯盟分潤' : 'Member & 25% Affiliate Dashboard'}</Link></li>
-              <li><a href="#video-shoppable-service" className="hover:text-emerald-300">{isChinese ? 'AI 系統客製開發諮詢' : 'Custom AI System Inquiry'}</a></li>
+              <li><a href="#author-coop" className="hover:text-pink-300">{isChinese ? '🏪 01｜AI-ATM 電子書自動販賣機' : '🏪 01 | AI-ATM E-Book Vending'}</a></li>
+              <li><Link href="/sponsor" className="hover:text-amber-300">{isChinese ? '📢 02｜萬商自助廣告系統 (32➔100站)' : '📢 02 | Global Ad Studio (32→100 WP)'}</Link></li>
+              <li><Link href="/alliance" className="hover:text-emerald-300">{isChinese ? '🤝 03｜AI 群伙同盟批量系統' : '🤝 03 | Team AI-Duplication SaaS'}</Link></li>
+              <li><Link href="/ebook-store" className="hover:text-emerald-300">{isChinese ? '📚 全球名家雙語電子書城' : '📚 Global Bilingual Bookstore'}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '系統授權與技術窗口' : 'License & Support'}</h4>
+            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '💼 分潤、客製與後台' : '💼 Affiliate, Custom & Hub'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li><Link href="/redeem" className="hover:text-emerald-300">{isChinese ? '數位授權序號啟用中心 (/redeem)' : 'Digital License Activation Hub'}</Link></li>
-              <li><span className="text-gray-500">CTO SEN · xyz007tw@gmail.com</span></li>
-              <li><span className="text-gray-500">LINE / WeChat: xyz007tw</span></li>
+              <li><Link href="/dashboard" className="hover:text-emerald-300">{isChinese ? '💰 會員中心 / 25% 聯盟分潤' : '💰 Member & 25% Affiliate Hub'}</Link></li>
+              <li><a href="#video-shoppable-service" className="hover:text-emerald-300">{isChinese ? '🛠️ AI 系統客製開發與協播專區' : '🛠️ Custom AI Development & Agency'}</a></li>
+              <li><Link href="/blog" className="hover:text-emerald-300">{isChinese ? '📝 創客實戰專欄 (/blog)' : '📝 Creator Blog (/blog)'}</Link></li>
+              <li><Link href="/redeem" className="hover:text-emerald-300">{isChinese ? '🔑 數位授權序號啟用中心 (/redeem)' : '🔑 License Activation Hub (/redeem)'}</Link></li>
             </ul>
           </div>
         </div>
