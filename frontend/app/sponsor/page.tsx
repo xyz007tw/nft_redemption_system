@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import BuyNFTButton from '@/components/BuyNFTButton';
 import PayUniButton from '@/components/PayUniButton';
 import PayPalButton from '@/components/PayPalButton';
+import FreeTrialAdBox from '@/components/FreeTrialAdBox';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import Link from 'next/link';
 
@@ -280,6 +281,9 @@ export default function SponsorPage() {
           ? '我們透過目前 32 座 WordPress 站群（擴編至 100 站 WordPress），每日自動發佈 100～300 篇文案與導購視頻，將您的輪播廣告直接嵌入所有 SEO／GEO 文案中曝光！依「協播頻率、每日輪播次數、廣告件數」分為 5 大等級：從 $15 星火體驗（30天/1件）、$120 百站常駐（365天/2件），到 $888 黃金（5件）、$2,700 皇家（12件）與 $6,000 至尊（730天/30件）！到期自動停播，隨時可續加（純贊助回饋，不保證業績額喔）。'
           : 'Across 32 WordPress sites expanding to 100 WP sites, we auto-publish 100–300 daily SEO/GEO articles & shoppable video posts—rotating your ads directly inside article content! Choose from 5 tiers ($15 Spark / $120 Resident / $888 Gold / $2,700 Royal / $6,000 Supreme). Rotation pauses automatically upon expiration and can be extended anytime!'}
       </p>
+
+      {/* 🆓 限量 10,000 位免費 3 天試播體驗入口（Email OTP 鎖定・額滿自動暫停） */}
+      <FreeTrialAdBox isChinese={isChinese} />
 
       {/* 網小白一看秒懂的 3 步輕鬆上手卡片（完全零技術術語） */}
       <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-5 mb-12 relative z-10">

@@ -28,6 +28,7 @@ const AD_TOKEN_SECRET = process.env.ADMIN_SECRET_KEY || 'wx_ad_network_secret_20
  * (向下相容舊標記 MONTHLY_15 / YEARLY_120 / CUSTOM_ADMIN)
  */
 export type AdPlanTier =
+  | 'FREE_TRIAL'
   | 'SPARK_15'
   | 'RESIDENT_120'
   | 'GOLD_888'
@@ -55,6 +56,22 @@ export interface AdTierSpec {
 }
 
 export const AD_TIER_SPECS: Record<string, AdTierSpec> = {
+  FREE_TRIAL: {
+    tier: 'FREE_TRIAL',
+    price_usdt: 0,
+    name_zh: '🆓 3 天免費試播體驗（文末短曝光）',
+    name_cn: '🆓 3 天免费试播体验（文末短曝光）',
+    name_en: '🆓 3-Day Free Trial (Bottom 5s Rotation)',
+    name_ja: '🆓 3日間無料お試し（記事末尾5秒表示）',
+    badge_zh: '🆓 免費試播體驗 · 文末 5 秒輪播',
+    badge_en: '🆓 Free Trial · 5s Bottom Slot',
+    days: 3,
+    weight: 1,
+    daily_rotations_per_site: 15,
+    max_ad_slots: 1,
+    perks_zh: ['免費體驗 3 天（每組電郵終身限 1 次）', '文末 20% 輪播池（每輪短曝光 5 秒）', '純文字精簡廣告卡（升級 $15 即解鎖大橫幅圖＋中段黃金位）'],
+    perks_en: ['3 Days Free Trial (1x per email lifetime)', 'Bottom 20% rotation pool (5s exposure)', 'Compact text card (upgrade $15+ for banner & mid-article slot)']
+  },
   SPARK_15: {
     tier: 'SPARK_15',
     price_usdt: 15,
@@ -229,6 +246,9 @@ export interface SponsorAdvertiser {
   expires_at: string; // ISO 時間戳，依天數精準計算，到期 0 秒自動斷電下架
   redeemed_nft_keys?: string[]; // 已透過 NFT 領取/金流核銷入帳過之憑證識別碼，防止重複刷 180 天
   admin_notes?: string;
+  is_free_trial?: boolean;
+  trial_claimed_at?: string;
+  ai_translate_used_count?: number;
 }
 
 export interface PublicAdItem {
@@ -236,6 +256,8 @@ export interface PublicAdItem {
   advertiser_id: string;
   slot_index: number;
   plan_tier: AdPlanTier;
+  is_free_trial: boolean;
+  display_seconds: number;
   tier_badge_zh: string;
   tier_badge_en: string;
   brand_name: string;
@@ -266,9 +288,48 @@ export interface PublicAdItem {
 
 export interface AdNetworkCloudStore {
   advertisers: Record<string, SponsorAdvertiser>; // key = normalized lowercase email
+  trial_claimed_emails?: Record<string, string>;  // canonicalEmail -> ISO timestamp (permanent 1x lock)
+  trial_claimed_domains?: Record<string, string>; // target_url hostname -> ISO timestamp (30-day lock)
   last_r2_sync_at?: string;
   r2_primary_url?: string;
   r2_mirror_url?: string;
+}
+
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  'tempmail.com', 'temp-mail.org', 'guerrillamail.com', '10minutemail.com',
+  'mailinator.com', 'yopmail.com', 'sharklasers.com', 'trashmail.com',
+  'getnada.com', 'dispostable.com', 'maildrop.cc', 'mohmal.com', 'fakemail.net'
+]);
+
+export function getCanonicalTrialEmail(rawEmail: string): {
+  valid: boolean;
+  canonical: string;
+  error?: string;
+} {
+  const clean = String(rawEmail || '').trim().toLowerCase();
+  const parts = clean.split('@');
+  if (parts.length !== 2 || !parts[0] || !parts[1] || !parts[1].includes('.')) {
+    return { valid: false, canonical: '', error: '請輸入有效的電子信箱格式' };
+  }
+  let [local, domain] = parts;
+  if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
+    return { valid: false, canonical: '', error: '免費試播不支援一次性拋棄式信箱，請使用常用 Gmail / 企業信箱' };
+  }
+  // Normalize Gmail +alias and dots so abc+1@gmail.com == a.b.c@gmail.com
+  if (domain === 'gmail.com' || domain === 'googlemail.com') {
+    domain = 'gmail.com';
+    local = local.split('+')[0].replace(/\./g, '');
+  } else {
+    local = local.split('+')[0];
+  }
+  return { valid: true, canonical: `${local}@${domain}` };
+}
+
+export function getDisplaySecondsForTier(tier?: string): number {
+  if (tier === 'FREE_TRIAL') return 5;
+  if (tier === 'SUPREME_6000') return 20;
+  if (tier === 'ROYAL_2700' || tier === 'GOLD_888' || tier === 'RESIDENT_120' || tier === 'YEARLY_120') return 15;
+  return 12; // SPARK_15 / MONTHLY_15
 }
 
 const DEFAULT_AD_STORE: AdNetworkCloudStore = {
@@ -442,14 +503,19 @@ export function buildPublicAdPool(store: AdNetworkCloudStore): {
   updated_at: string;
   total_active: number;
   ads: PublicAdItem[];
+  paid_ads: PublicAdItem[];
+  free_ads: PublicAdItem[];
 } {
-  const activeAds: PublicAdItem[] = [];
+  const paidAds: PublicAdItem[] = [];
+  const freeAds: PublicAdItem[] = [];
   for (const rawAdv of Object.values(store.advertisers || {})) {
     const adv = enrichAdvertiserTierFields(rawAdv);
     if (!isAdvertiserCurrentlyActive(adv)) continue;
 
     const spec = getAdTierSpecByTier(adv.plan_tier, adv.weight);
-    const maxSlots = adv.max_ad_slots || spec.max_ad_slots;
+    const isFree = spec.tier === 'FREE_TRIAL' || Boolean(adv.is_free_trial && (adv.total_sponsored_usdt || 0) <= 0);
+    const displaySeconds = getDisplaySecondsForTier(isFree ? 'FREE_TRIAL' : spec.tier);
+    const maxSlots = isFree ? 1 : (adv.max_ad_slots || spec.max_ad_slots);
     const slots = (adv.ad_slots || []).slice(0, maxSlots);
 
     slots.forEach((slot, idx) => {
@@ -468,15 +534,18 @@ export function buildPublicAdPool(store: AdNetworkCloudStore): {
       const ctaZh = slot.cta_text_zh || adv.cta_text_zh || '👉 立即前往了解';
       const ctaEn = slot.cta_text_en || adv.cta_text_en || '👉 Learn More';
       const ctaJa = slot.cta_text_ja || adv.cta_text_ja || '👉 詳細を見る';
-      const bannerUrl = slot.banner_image_url !== undefined ? slot.banner_image_url : (adv.banner_image_url || '');
+      // Free trial ads render as clean text-only cards (no banner) to differentiate paid tiers
+      const bannerUrl = isFree ? '' : (slot.banner_image_url !== undefined ? slot.banner_image_url : (adv.banner_image_url || ''));
 
-      activeAds.push({
+      const item: PublicAdItem = {
         id: idx === 0 ? adv.id : `${adv.id}-s${idx + 1}`,
         advertiser_id: adv.id,
         slot_index: idx + 1,
-        plan_tier: spec.tier,
-        tier_badge_zh: spec.badge_zh,
-        tier_badge_en: spec.badge_en,
+        plan_tier: isFree ? 'FREE_TRIAL' : spec.tier,
+        is_free_trial: isFree,
+        display_seconds: displaySeconds,
+        tier_badge_zh: isFree ? AD_TIER_SPECS.FREE_TRIAL.badge_zh : spec.badge_zh,
+        tier_badge_en: isFree ? AD_TIER_SPECS.FREE_TRIAL.badge_en : spec.badge_en,
         brand_name: slot.brand_name || adv.brand_name || '微享萬商推薦夥伴',
         headline_zh: hlZh,
         headline_cn: hlCn,
@@ -492,21 +561,30 @@ export function buildPublicAdPool(store: AdNetworkCloudStore): {
         target_url: tUrl,
         banner_image_url: bannerUrl,
         niche_category: slot.niche_category || adv.niche_category || 'ALL',
-        weight: adv.weight || spec.weight,
-        daily_rotations_per_site: adv.daily_rotations_per_site || spec.daily_rotations_per_site,
+        weight: isFree ? 1 : (adv.weight || spec.weight),
+        daily_rotations_per_site: isFree ? 15 : (adv.daily_rotations_per_site || spec.daily_rotations_per_site),
         max_ad_slots: maxSlots,
         expires_at: adv.expires_at,
         headline: { tw: hlZh, cn: hlCn, en: hlEn, ja: hlJa },
         body: { tw: bdZh, cn: bdCn, en: bdEn, ja: bdJa },
         cta_text: { tw: ctaZh, cn: ctaZh, en: ctaEn, ja: ctaJa },
         banner_url: bannerUrl || ''
-      });
+      };
+
+      if (isFree) {
+        freeAds.push(item);
+      } else {
+        paidAds.push(item);
+      }
     });
   }
+  const activeAds = [...paidAds, ...freeAds];
   return {
     updated_at: new Date().toISOString(),
     total_active: activeAds.length,
-    ads: activeAds
+    ads: activeAds,
+    paid_ads: paidAds,
+    free_ads: freeAds
   };
 }
 
@@ -755,6 +833,7 @@ export async function activateOrExtendSponsorAdAccount(params: {
         ...existing,
         wallet_address: params.walletAddress || existing.wallet_address,
         plan_tier: finalSpec.tier,
+        is_free_trial: false,
         weight: finalSpec.weight,
         daily_rotations_per_site: finalSpec.daily_rotations_per_site,
         max_ad_slots: finalSpec.max_ad_slots,

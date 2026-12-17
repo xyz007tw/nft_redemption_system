@@ -523,6 +523,24 @@ export default function AdStudioPage() {
         ) : (
           /* 已登入：萬商廣告自助設定與即時預覽中心 */
           <div>
+            {(advertiser.plan_tier === 'FREE_TRIAL' || (advertiser.total_sponsored_usdt || 0) <= 0) && (
+              <div className="mb-6 rounded-2xl bg-gradient-to-r from-amber-950/70 via-rose-950/60 to-purple-950/70 border-2 border-amber-400/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="text-sm font-black text-amber-300">
+                    ⏳ 您目前為「🆓 3 天免費試播體驗版」（剩餘 {advertiser.remaining_days ?? 0} 天 · 文末短曝光 5 秒純文字輪播）
+                  </div>
+                  <p className="text-xs text-gray-200 mt-1">
+                    立即斗內 <strong>$15（30天）</strong> 或 <strong>$120（365天買8送4）</strong> 無縫轉正（原有文案免重填），立刻解鎖：<strong>文章中段 100% 黃金位 ＋ 停留時間拉長至 12～20 秒 ＋ 上傳專屬大橫幅圖 ＋ 不限次 AI 翻譯</strong>！
+                  </p>
+                </div>
+                <Link
+                  href="/sponsor"
+                  className="shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black text-xs sm:text-sm text-center"
+                >
+                  ⚡ 立即升級付費黃金版位 →
+                </Link>
+              </div>
+            )}
             {/* 頂部 4 張數據卡片 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               <div className="bg-gradient-to-br from-cyan-950/60 to-blue-950/50 border border-cyan-500/40 rounded-2xl p-5">

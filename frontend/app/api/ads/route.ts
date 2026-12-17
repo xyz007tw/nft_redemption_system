@@ -8,6 +8,7 @@ import {
   saveAdNetworkStore,
   buildPublicAdPool,
   normalizeAdEmail,
+  getCanonicalTrialEmail,
   verifyAdMagicToken,
   createAdMagicToken,
   validateAdvertiserContent,
@@ -25,6 +26,27 @@ import { putObjectToDedicatedR2 } from '@/lib/r2Storage';
 import { verifyAdminRequest } from '@/lib/adminAuth';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
+
+// 免費試播 OTP 暫存池 (15 分鐘失效)、IP 24 小時防刷限流、與全球限量 10,000 名自動暫停門檻
+const MAX_FREE_TRIAL_SLOTS = 10000;
+const pendingTrialOtps = new Map<string, { code: string; email: string; canonical: string; expiresAt: number }>();
+const trialIpRateMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkTrialIpLimit(req: Request, maxPerDay = 3): boolean {
+  const ip =
+    req.headers.get('cf-connecting-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown';
+  const now = Date.now();
+  const entry = trialIpRateMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    trialIpRateMap.set(ip, { count: 1, resetAt: now + 24 * 60 * 60 * 1000 });
+    return true;
+  }
+  if (entry.count >= maxPerDay) return false;
+  entry.count += 1;
+  return true;
+}
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -50,6 +72,21 @@ export async function GET(req: Request) {
     const niche = (url.searchParams.get('niche') || 'ALL').toUpperCase();
 
     const store = await loadAdNetworkStore();
+
+    if (mode === 'trial_quota') {
+      const claimedCount = Object.keys(store.trial_claimed_emails || {}).length;
+      const remaining = Math.max(0, MAX_FREE_TRIAL_SLOTS - claimedCount);
+      return NextResponse.json(
+        {
+          success: true,
+          max_slots: MAX_FREE_TRIAL_SLOTS,
+          claimed_count: claimedCount,
+          remaining_slots: remaining,
+          paused: claimedCount >= MAX_FREE_TRIAL_SLOTS
+        },
+        { headers: CORS_HEADERS }
+      );
+    }
 
     if (mode === 'member_status') {
       const qEmail = normalizeAdEmail(url.searchParams.get('email') || '');
@@ -164,34 +201,39 @@ export async function GET(req: Request) {
       );
     }
 
-    // Default: Public Agent Feed & WordPress 100-Site Ad Network Pool
+    // Default: Public Agent Feed & WordPress 100-Site Ad Network Pool (Paid + Free Dual Pools)
     const pool = buildPublicAdPool(store);
-    let filteredAds = pool.ads;
-    if (niche && niche !== 'ALL') {
-      filteredAds = filteredAds.filter(a => a.niche_category === 'ALL' || a.niche_category === niche);
-    }
-
-    // 格式化供本地端 / 雲端 AI Agent 直接嵌入文章之 HTML 卡片與結構化清單
-    const agentFormatted = filteredAds.map(ad => {
+    const filterAndLocalize = (list: typeof pool.ads) => {
+      const filtered = niche && niche !== 'ALL'
+        ? list.filter(a => a.niche_category === 'ALL' || a.niche_category === niche)
+        : list;
       const isEn = lang === 'en' || lang === 'en-us';
       const isJa = lang === 'ja' || lang === 'jp' || lang === 'ja-jp';
       const isCn = lang === 'cn' || lang === 'zh-cn';
-      return {
+      return filtered.map(ad => ({
         ...ad,
         localized_headline: isEn ? ad.headline_en : isJa ? ad.headline_ja : isCn ? ad.headline_cn : ad.headline_zh,
         localized_body: isEn ? ad.body_en : isJa ? ad.body_ja : isCn ? ad.body_cn : ad.body_zh,
         localized_cta: isEn ? ad.cta_text_en : isJa ? ad.cta_text_ja : ad.cta_text_zh
-      };
-    });
+      }));
+    };
+
+    const agentFormatted = filterAndLocalize(pool.ads);
+    const paidFormatted = filterAndLocalize(pool.paid_ads);
+    const freeFormatted = filterAndLocalize(pool.free_ads);
 
     return NextResponse.json(
       {
         success: true,
         updated_at: pool.updated_at,
         total_active: agentFormatted.length,
+        total_paid: paidFormatted.length,
+        total_free: freeFormatted.length,
         r2_primary_url: AD_R2_PRIMARY_URL,
         r2_mirror_url: AD_R2_MIRROR_URL,
-        ads: agentFormatted
+        ads: agentFormatted,
+        paid_ads: paidFormatted,
+        free_ads: freeFormatted
       },
       { headers: CORS_HEADERS }
     );
@@ -205,6 +247,285 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const action = body.action as string;
+
+    // =========================================================================
+    // 0A. 免費 3 天試播：發送 6 碼 Email OTP 驗證碼（嚴格鎖定單一電郵終身限 1 次）
+    // =========================================================================
+    if (action === 'request_trial_otp') {
+      if (!checkTrialIpLimit(req, 4)) {
+        return NextResponse.json(
+          { success: false, error: '⏳ 同一網路 24 小時內申請次數已達上限，請明日再試。' },
+          { status: 429, headers: CORS_HEADERS }
+        );
+      }
+
+      const rawEmail = String(body.email || '').trim().toLowerCase();
+      const canon = getCanonicalTrialEmail(rawEmail);
+      if (!canon.valid) {
+        return NextResponse.json({ success: false, error: canon.error || '信箱格式無效' }, { status: 400, headers: CORS_HEADERS });
+      }
+
+      const store = await loadAdNetworkStore();
+      const totalTrialClaimed = Object.keys(store.trial_claimed_emails || {}).length;
+      if (totalTrialClaimed >= MAX_FREE_TRIAL_SLOTS) {
+        return NextResponse.json(
+          { success: false, error: `🎉 本波限量 ${MAX_FREE_TRIAL_SLOTS.toLocaleString()} 位免費試播名額已全數額滿並暫停開放！歡迎直接於本頁斗內 $15(1個月) 或 $120(1年) 啟用付費黃金版位。` },
+          { status: 403, headers: CORS_HEADERS }
+        );
+      }
+      if (store.trial_claimed_emails?.[canon.canonical]) {
+        return NextResponse.json(
+          { success: false, error: '🔒 此電子信箱已領取過「3 天免費試播體驗」（每組信箱終身限 1 次）。如需繼續曝光，請於本頁斗內 $15(1個月) 或 $120(1年) 升級付費黃金版位！' },
+          { status: 409, headers: CORS_HEADERS }
+        );
+      }
+      if (store.advertisers?.[rawEmail]) {
+        return NextResponse.json(
+          { success: false, error: '您已經是萬商廣告會員！請直接登入 /ad-studio 管理您的廣告，或於本頁斗內延長天數。' },
+          { status: 409, headers: CORS_HEADERS }
+        );
+      }
+
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      pendingTrialOtps.set(canon.canonical, {
+        code: otpCode,
+        email: rawEmail,
+        canonical: canon.canonical,
+        expiresAt: Date.now() + 15 * 60 * 1000
+      });
+
+      if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+        });
+        await transporter.sendMail({
+          from: `"WeiXiang 萬商廣告試播中心" <${process.env.EMAIL_USER}>`,
+          to: rawEmail,
+          subject: `🆓 【萬商廣告 3 天免費試播】您的 6 碼信箱驗證碼：${otpCode}`,
+          html: `
+            <div style="font-family: sans-serif; max-width: 560px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px;">
+              <h2 style="color: #0f172a; margin-top: 0;">🆓 歡迎體驗微享萬商廣告 3 天免費試播！</h2>
+              <p style="color: #334155;">請於網頁輸入以下 6 碼驗證碼，即可立即開通 3 天免費文末短曝光試播（15 分鐘內有效）：</p>
+              <div style="font-size: 32px; font-weight: 900; letter-spacing: 6px; color: #059669; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 12px; padding: 16px; text-align: center; margin: 18px 0;">
+                ${otpCode}
+              </div>
+              <p style="font-size: 12px; color: #64748b;">每組電子信箱終身限體驗 1 次，3 天到期後自動停播，絕不扣款！</p>
+            </div>
+          `
+        });
+      }
+
+      return NextResponse.json(
+        { success: true, message: `✅ 6 碼驗證碼已寄送至 ${rawEmail}（請檢查收件匣或垃圾郵件匣，15 分鐘內有效）。` },
+        { headers: CORS_HEADERS }
+      );
+    }
+
+    // =========================================================================
+    // 0B. 免費 3 天試播：核驗 OTP ＋ AI 合規 1 秒審查 ＋ 自動 4 語系翻譯 ＋ 開通 3 天
+    // =========================================================================
+    if (action === 'verify_trial_otp') {
+      const rawEmail = String(body.email || '').trim().toLowerCase();
+      const inputOtp = String(body.otp || '').trim();
+      const canon = getCanonicalTrialEmail(rawEmail);
+      if (!canon.valid) {
+        return NextResponse.json({ success: false, error: canon.error || '信箱格式無效' }, { status: 400, headers: CORS_HEADERS });
+      }
+
+      const pending = pendingTrialOtps.get(canon.canonical);
+      if (!pending || Date.now() > pending.expiresAt || pending.code !== inputOtp) {
+        return NextResponse.json(
+          { success: false, error: '❌ 驗證碼錯誤或已過期（15 分鐘內有效），請重新寄送驗證碼。' },
+          { status: 400, headers: CORS_HEADERS }
+        );
+      }
+
+      const brandName = String(body.brand_name || '').trim().slice(0, 60);
+      const headlineZh = String(body.headline_zh || '').trim().slice(0, 90);
+      const bodyZh = String(body.body_zh || '').trim().slice(0, 220);
+      const targetUrl = String(body.target_url || '').trim();
+      const ctaZh = String(body.cta_text_zh || '👉 立即前往了解').trim().slice(0, 35);
+
+      if (!brandName || !headlineZh || !bodyZh || !targetUrl) {
+        return NextResponse.json(
+          { success: false, error: '請完整填寫品牌名稱、廣告標題、介紹短文與推廣網址' },
+          { status: 400, headers: CORS_HEADERS }
+        );
+      }
+
+      const check = validateAdvertiserContent({
+        brand_name: brandName,
+        headline_zh: headlineZh,
+        body_zh: bodyZh,
+        target_url: targetUrl
+      });
+      if (!check.valid) {
+        return NextResponse.json({ success: false, error: `🛡️ 廣告合規審核未通過：${check.reason}` }, { status: 400, headers: CORS_HEADERS });
+      }
+
+      // Extract target hostname for 30-day anti-spam dedupe
+      let targetHost = '';
+      try {
+        targetHost = new URL(targetUrl).hostname.replace(/^www\./, '').toLowerCase();
+      } catch {
+        return NextResponse.json({ success: false, error: '請輸入有效的 http:// 或 https:// 推廣網址' }, { status: 400, headers: CORS_HEADERS });
+      }
+
+      const store = await loadAdNetworkStore();
+      const totalTrialClaimed = Object.keys(store.trial_claimed_emails || {}).length;
+      if (totalTrialClaimed >= MAX_FREE_TRIAL_SLOTS) {
+        return NextResponse.json(
+          { success: false, error: `🎉 本波限量 ${MAX_FREE_TRIAL_SLOTS.toLocaleString()} 位免費試播名額已全數額滿並暫停開放！歡迎直接於本頁斗內 $15(1個月) 或 $120(1年) 啟用付費黃金版位。` },
+          { status: 403, headers: CORS_HEADERS }
+        );
+      }
+      if (store.trial_claimed_emails?.[canon.canonical]) {
+        return NextResponse.json({ success: false, error: '🔒 此信箱已領取過 3 天免費試播體驗（終身限 1 次）。' }, { status: 409, headers: CORS_HEADERS });
+      }
+      const prevDomainAt = store.trial_claimed_domains?.[targetHost];
+      if (prevDomainAt && Date.now() - new Date(prevDomainAt).getTime() < 30 * 86400 * 1000) {
+        return NextResponse.json(
+          { success: false, error: `🔒 網域 (${targetHost}) 於 30 天內已使用過免費試播，如需持續推流請直接斗內 $15/月 升級正式付費版！` },
+          { status: 409, headers: CORS_HEADERS }
+        );
+      }
+
+      // 1-second AI compliance check + 4-language translation using gemini-2.5-flash-lite ($0.00015)
+      let hlCn = headlineZh, hlEn = headlineZh, hlJa = headlineZh;
+      let bdCn = bodyZh, bdEn = bodyZh, bdJa = bodyZh;
+      let ctaEn = '👉 Learn More', ctaJa = '👉 詳細を見る';
+      if (process.env.GEMINI_API_KEY) {
+        try {
+          const auditPrompt = `你是嚴格的廣告合規審查與翻譯官。請先檢查以下廣告是否涉及「色情、賭博、毒品、非法詐騙、資金盤保證獲利、假藥療效」。若違規回傳 {"ok":false,"reason":"原因"}；若合規請翻譯成簡中/英文/日文並回傳純 JSON（不要 markdown）：
+{"ok":true,"headline_cn":"...","headline_en":"...","headline_ja":"...","body_cn":"...","body_en":"...","body_ja":"...","cta_text_en":"...","cta_text_ja":"..."}
+
+品牌：${brandName}
+標題：${headlineZh}
+內文：${bodyZh}
+網址：${targetUrl}`;
+          const aiResp = await ai.models.generateContent({
+            model: 'gemini-2.5-flash-lite',
+            contents: [{ role: 'user', parts: [{ text: auditPrompt }] }],
+            config: { temperature: 0.2, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } }
+          });
+          const rawJson = (aiResp.text || '').replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(rawJson);
+          if (parsed && parsed.ok === false) {
+            return NextResponse.json(
+              { success: false, error: `🛡️ AI 合規審查未通過：${parsed.reason || '內容不符合全球廣告規範'}` },
+              { status: 400, headers: CORS_HEADERS }
+            );
+          }
+          if (parsed && parsed.ok) {
+            hlCn = parsed.headline_cn || headlineZh;
+            hlEn = parsed.headline_en || headlineZh;
+            hlJa = parsed.headline_ja || headlineZh;
+            bdCn = parsed.body_cn || bodyZh;
+            bdEn = parsed.body_en || bodyZh;
+            bdJa = parsed.body_ja || bodyZh;
+            ctaEn = parsed.cta_text_en || ctaEn;
+            ctaJa = parsed.cta_text_ja || ctaJa;
+          }
+        } catch (aiAuditErr) {
+          console.warn('[FreeTrial AI Audit/Translate Warning]:', aiAuditErr);
+        }
+      }
+
+      const now = new Date();
+      const expDate = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
+      const passCode = 'WX' + crypto.randomBytes(3).toString('hex').toUpperCase();
+      const newId = 'ad-trial-' + Date.now().toString(36) + '-' + crypto.randomBytes(2).toString('hex');
+
+      const trialAdv: SponsorAdvertiser = enrichAdvertiserTierFields({
+        id: newId,
+        email: rawEmail,
+        password_code: passCode,
+        brand_name: brandName,
+        headline_zh: headlineZh,
+        headline_cn: hlCn,
+        headline_en: hlEn,
+        headline_ja: hlJa,
+        body_zh: bodyZh,
+        body_cn: bdCn,
+        body_en: bdEn,
+        body_ja: bdJa,
+        cta_text_zh: ctaZh,
+        cta_text_en: ctaEn,
+        cta_text_ja: ctaJa,
+        target_url: targetUrl,
+        banner_image_url: '',
+        niche_category: 'ALL',
+        plan_tier: 'FREE_TRIAL',
+        is_free_trial: true,
+        trial_claimed_at: now.toISOString(),
+        ai_translate_used_count: 1,
+        weight: 1,
+        daily_rotations_per_site: 15,
+        max_ad_slots: 1,
+        status: 'ACTIVE',
+        total_sponsored_usdt: 0,
+        impressions_count: 0,
+        clicks_count: 0,
+        agreed_no_guarantee_at: now.toISOString(),
+        created_at: now.toISOString(),
+        updated_at: now.toISOString(),
+        expires_at: expDate.toISOString(),
+        admin_notes: `[${now.toISOString().slice(0, 10)}] 3天免費試播 OTP 驗證開通 (${targetHost})`
+      });
+
+      store.advertisers[rawEmail] = trialAdv;
+      store.trial_claimed_emails = store.trial_claimed_emails || {};
+      store.trial_claimed_emails[canon.canonical] = now.toISOString();
+      store.trial_claimed_domains = store.trial_claimed_domains || {};
+      store.trial_claimed_domains[targetHost] = now.toISOString();
+
+      await saveAdNetworkStore(store, true);
+      pendingTrialOtps.delete(canon.canonical);
+
+      const adToken = createAdMagicToken(rawEmail);
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party';
+      const magicLoginUrl = `${siteUrl}/ad-studio?ad_token=${encodeURIComponent(adToken)}`;
+
+      if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+        try {
+          const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+          });
+          await transporter.sendMail({
+            from: `"WeiXiang 萬商廣告試播中心" <${process.env.EMAIL_USER}>`,
+            to: rawEmail,
+            subject: `🎉 【3 天免費試播已上線】您的廣告已排入 32 座 WordPress 站群輪播！`,
+            html: `
+              <div style="font-family: sans-serif; max-width: 600px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px;">
+                <h2 style="color: #0f172a; margin-top: 0;">🎉 您的 3 天萬商廣告免費試播已正式上線！</h2>
+                <p>系統已自動為您完成繁/簡/英/日 4 語系翻譯，並排入微享 32 座 WordPress 站群文末輪播池（試播效期至 <strong>${expDate.toISOString().slice(0, 10)}</strong>，到期自動停播絕不扣款）：</p>
+                <div style="background: #f8fafc; padding: 16px; border-radius: 12px; margin: 16px 0; border: 1px solid #cbd5e1;">
+                  <p style="margin: 6px 0;"><strong>📧 登入信箱：</strong>${rawEmail}</p>
+                  <p style="margin: 6px 0;"><strong>🔑 專屬密碼：</strong><code>${passCode}</code></p>
+                  <p style="margin: 6px 0;"><strong>👀 查看即時數據後台：</strong><a href="${magicLoginUrl}">點此一鍵免密登入 /ad-studio ➔</a></p>
+                </div>
+                <p style="font-size: 13px; color: #334155;">💡 <strong>想搶佔「文章中段 100% 黃金位 ＋ 停留時間拉長 3 倍（12～20秒）＋ 上傳專屬大橫幅圖」？</strong> 隨時至 <a href="${siteUrl}/sponsor">${siteUrl}/sponsor</a> 斗內 $15（30天）或 $120（365天）立即無縫升級，原有文案免重填！</p>
+              </div>
+            `
+          });
+        } catch (mailErr) {
+          console.error('[FreeTrial Welcome Mail Error]:', mailErr);
+        }
+      }
+
+      return NextResponse.json(
+        {
+          success: true,
+          message: '🎉 3 天免費試播已正式上線！系統已自動翻譯 4 語系並排入 32 站群文末輪播，快登入 /ad-studio 查看即時曝光與點擊吧！',
+          adToken,
+          magicLoginUrl,
+          advertiser: trialAdv
+        },
+        { headers: CORS_HEADERS }
+      );
+    }
 
     // =========================================================================
     // 1. 客戶登入 (/ad-studio)
@@ -475,7 +796,7 @@ export async function POST(req: Request) {
     }
 
     // =========================================================================
-    // 4. AI 一鍵多語系廣告文案翻譯與潤飾 (gemini-2.5-flash)
+    // 4. AI 一鍵多語系廣告文案翻譯與潤飾 (統一使用高 CP 值 gemini-2.5-flash-lite)
     // =========================================================================
     if (action === 'ai_translate_ad') {
       const headlineZh = String(body.headline_zh || '').trim();
@@ -484,6 +805,27 @@ export async function POST(req: Request) {
 
       if (!headlineZh || !bodyZh) {
         return NextResponse.json({ success: false, error: '請先輸入繁體中文（或主語系）廣告標題與內文' }, { status: 400, headers: CORS_HEADERS });
+      }
+
+      // Check free trial 1-time AI translation cap
+      let trialEmailToIncrement = '';
+      if (body.adToken || body.email) {
+        const store = await loadAdNetworkStore();
+        let targetEmail = normalizeAdEmail(body.email || '');
+        if (body.adToken) {
+          const v = verifyAdMagicToken(String(body.adToken));
+          if (v.valid && v.email) targetEmail = normalizeAdEmail(v.email);
+        }
+        const adv = targetEmail ? store.advertisers?.[targetEmail] : undefined;
+        if (adv && (adv.plan_tier === 'FREE_TRIAL' || adv.is_free_trial) && (adv.total_sponsored_usdt || 0) <= 0) {
+          if ((adv.ai_translate_used_count || 0) >= 1) {
+            return NextResponse.json(
+              { success: false, error: '🔒 免費試播體驗已包含 1 次 AI 四語系翻譯額度（開通時已完成）。斗內 $15/月 升級正式版即可不限次數使用 AI 潤飾翻譯！' },
+              { status: 403, headers: CORS_HEADERS }
+            );
+          }
+          trialEmailToIncrement = targetEmail;
+        }
       }
 
       const prompt = `你是一位精通全球跨國數位行銷的頂尖廣告文案總監。請將以下客戶的廣告標題、宣傳短文與按鈕文字，精準翻譯並潤飾為「簡體中文 (cn)」、「地道高轉化英文 (en)」與「自然商務日文 (ja)」，直接輸出純 JSON 格式（不要加 markdown code block）：
@@ -505,12 +847,19 @@ export async function POST(req: Request) {
 
       try {
         const resp = await ai.models.generateContent({
-          model: 'gemini-2.5-flash',
+          model: 'gemini-2.5-flash-lite',
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          config: { temperature: 0.4 }
+          config: { temperature: 0.4, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } }
         });
         const rawText = (resp.text || '').replace(/```json|```/g, '').trim();
         const parsed = JSON.parse(rawText);
+        if (trialEmailToIncrement) {
+          const store = await loadAdNetworkStore();
+          if (store.advertisers?.[trialEmailToIncrement]) {
+            store.advertisers[trialEmailToIncrement].ai_translate_used_count = (store.advertisers[trialEmailToIncrement].ai_translate_used_count || 0) + 1;
+            await saveAdNetworkStore(store, false);
+          }
+        }
         return NextResponse.json({ success: true, translated: parsed }, { headers: CORS_HEADERS });
       } catch (aiErr: any) {
         console.warn('[Ad AI Translate Fallback]:', aiErr.message);
@@ -531,9 +880,24 @@ export async function POST(req: Request) {
     }
 
     // =========================================================================
-    // 5. 客戶上傳廣告橫幅圖片至專用 Cloudflare R2 (1.5208.uk)
+    // 5. 客戶上傳廣告橫幅圖片至專用 Cloudflare R2 (1.5208.uk)（免費試播為純文字卡不開放上傳）
     // =========================================================================
     if (action === 'upload_ad_banner') {
+      if (body.adToken || body.email) {
+        const store = await loadAdNetworkStore();
+        let targetEmail = normalizeAdEmail(body.email || '');
+        if (body.adToken) {
+          const v = verifyAdMagicToken(String(body.adToken));
+          if (v.valid && v.email) targetEmail = normalizeAdEmail(v.email);
+        }
+        const adv = targetEmail ? store.advertisers?.[targetEmail] : undefined;
+        if (adv && (adv.plan_tier === 'FREE_TRIAL' || adv.is_free_trial) && (adv.total_sponsored_usdt || 0) <= 0) {
+          return NextResponse.json(
+            { success: false, error: '🔒 3 天免費試播體驗採「精簡純文字卡」曝光；斗內 $15/月 升級正式付費版即刻解鎖專屬大橫幅圖片上傳與文章中段黃金版位！' },
+            { status: 403, headers: CORS_HEADERS }
+          );
+        }
+      }
       const base64Data = String(body.base64Data || '');
       const fileName = String(body.fileName || 'banner.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
       const contentType = String(body.contentType || 'image/jpeg');
