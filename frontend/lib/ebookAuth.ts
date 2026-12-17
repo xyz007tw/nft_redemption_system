@@ -112,7 +112,7 @@ export function hasPurchasedEBookInStore(
 }
 
 /**
- * 查驗指定 Email 是否曾購買 AI 頂配教材 $198 終身旗艦合輯 (Pkg 100)，若已購則自動賦予新書解鎖資格
+ * 查驗指定 Email 是否曾購買 AI 頂配教材 $198 終身旗艦合輯 (Pkg 100) 或 $600+ 眾籌/累積消費方案，若已購則自動賦予全套新書解鎖資格
  */
 export async function hasVip198BundleEntitlement(readerEmail: string): Promise<boolean> {
   const cleanEmail = (readerEmail || '').toLowerCase().trim();
@@ -124,14 +124,14 @@ export async function hasVip198BundleEntitlement(readerEmail: string): Promise<b
     );
     const { data, error } = await supabase
       .from('users')
-      .select('last_purchased_package, has_purchased')
+      .select('last_purchased_package, has_purchased, total_sales')
       .ilike('email', cleanEmail)
       .limit(5);
     if (error || !Array.isArray(data)) return false;
     return data.some(
       (row: any) =>
-        String(row?.last_purchased_package || '').trim() === '100' &&
-        row?.has_purchased !== false
+        (String(row?.last_purchased_package || '').trim() === '100' && row?.has_purchased !== false) ||
+        Number(row?.total_sales || 0) >= 600
     );
   } catch {
     return false;

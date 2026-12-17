@@ -3,6 +3,7 @@ import type { EBookCloudStoreShape } from '@/lib/ebookAuth';
 import { AGY_BUFFER_EBOOK } from '@/lib/ebookCatalog/agyBufferBook';
 import { AGY_VIDEO_EBOOK } from '@/lib/ebookCatalog/agyVideoBook';
 import { AGY_MATRIX_EBOOK } from '@/lib/ebookCatalog/agyMatrixBook';
+import { AGY_TREND_EBOOK } from '@/lib/ebookCatalog/agyTrendBook';
 
 export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
   franchisees: {
@@ -23,6 +24,7 @@ export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
     }
   },
   books: [
+    AGY_TREND_EBOOK,
     AGY_MATRIX_EBOOK,
     AGY_VIDEO_EBOOK,
     AGY_BUFFER_EBOOK,
@@ -205,6 +207,9 @@ export function hydrateEBookCloudStore(parsedStore: EBookCloudStoreShape): EBook
   }
   if (!hydratedBooks.some((b) => b.id === AGY_MATRIX_EBOOK.id)) {
     hydratedBooks.unshift(AGY_MATRIX_EBOOK);
+  }
+  if (!hydratedBooks.some((b) => b.id === AGY_TREND_EBOOK.id)) {
+    hydratedBooks.unshift(AGY_TREND_EBOOK);
   }
 
   parsedStore.books = hydratedBooks;
