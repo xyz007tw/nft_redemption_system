@@ -455,22 +455,25 @@ export default function ChatWidget() {
           </div>
         )}
 
-        {/* 斗內支持 Floating Pill (位於 AI 客服正上方，取代原 AI 頂配教材鈕) */}
+        {/* AI來客免錢 Floating Pill (直達 https://nft1314.party/sponsor 免費試播與斗內專區) */}
         {!isOpen && (
           <a
-            href="/#donate-support"
-            onClick={(e) => handleJumpToSection(e, 'donate-support')}
+            href="https://nft1314.party/sponsor"
+            onClick={() => {
+              setDesktopMenuOpen(false);
+              setMobileMenuOpen(false);
+            }}
             className="group flex items-center gap-2 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-black px-4 py-2.5 rounded-full shadow-[0_0_25px_rgba(244,63,94,0.6)] border border-white/40 hover:scale-105 transition-all duration-300 text-sm whitespace-nowrap"
           >
-            <span className="text-base">💖</span>
+            <span className="text-base">🚀</span>
             <span>
-              {lang === 'zh-TW' ? '斗內送AI技能' :
-               lang === 'zh-CN' ? '斗内送AI技能' :
-               lang === 'ja-JP' ? '支援でAIスキル贈呈' :
-               lang === 'ko-KR' ? '후원 시 AI 스킬 증정' :
-               lang === 'vi-VN' ? 'Ủng hộ nhận Kỹ năng AI' :
-               lang === 'id-ID' ? 'Donasi Bonus Skill AI' :
-               'Donate for AI Skills'}
+              {lang === 'zh-TW' ? 'AI來客免錢' :
+               lang === 'zh-CN' ? 'AI来客免钱' :
+               lang === 'ja-JP' ? '無料AI集客' :
+               lang === 'ko-KR' ? '무료 AI 집객' :
+               lang === 'vi-VN' ? 'AI Khách Miễn Phí' :
+               lang === 'id-ID' ? 'AI Traffic Gratis' :
+               'Free AI Traffic'}
             </span>
           </a>
         )}
@@ -661,21 +664,24 @@ export default function ChatWidget() {
 
         {/* 底部橫向三合一導覽列 */}
         <div className="bg-slate-950/95 backdrop-blur-xl border-t border-white/15 px-2.5 py-2 shadow-[0_-4px_25px_rgba(0,0,0,0.65)] grid grid-cols-3 gap-2">
-          {/* 左：斗內支持 */}
+          {/* 左：AI來客免錢（直達 https://nft1314.party/sponsor） */}
           <a
-            href="/#donate-support"
-            onClick={(e) => handleJumpToSection(e, 'donate-support')}
+            href="https://nft1314.party/sponsor"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setIsOpen(false);
+            }}
             className="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-black text-xs shadow-md whitespace-nowrap"
           >
-            <span>💖</span>
+            <span>🚀</span>
             <span>
-              {lang === 'zh-TW' ? '斗內送AI技能' :
-               lang === 'zh-CN' ? '斗内送AI技能' :
-               lang === 'ja-JP' ? 'AIスキル贈呈' :
-               lang === 'ko-KR' ? 'AI스킬증정' :
-               lang === 'vi-VN' ? 'Tặng AI Skill' :
-               lang === 'id-ID' ? 'Bonus AI' :
-               'AI Skills'}
+              {lang === 'zh-TW' ? 'AI來客免錢' :
+               lang === 'zh-CN' ? 'AI来客免钱' :
+               lang === 'ja-JP' ? '無料AI集客' :
+               lang === 'ko-KR' ? '무료AI집객' :
+               lang === 'vi-VN' ? 'AI Miễn Phí' :
+               lang === 'id-ID' ? 'AI Gratis' :
+               'Free AI Traffic'}
             </span>
           </a>
 
