@@ -65,7 +65,7 @@ interface AllianceStoreData {
 const DATA_FILE = path.join(process.cwd(), 'data', 'alliance_members.json');
 const ALLIANCE_STORE_PKG_ID = 990996;
 const ALLIANCE_STORE_PREFIX = '__WX_ALLIANCE_STORE__:';
-const CACHE_TTL_MS = 15_000;
+const CACHE_TTL_MS = 120_000; // 2 分鐘伺服器記憶體快取，降低 Supabase 讀取 I/O
 
 const DEFAULT_STORE: AllianceStoreData = {
   members: {
@@ -802,13 +802,63 @@ export async function incrementTenantAiUsage(ownerCode: string): Promise<void> {
   }
 }
 
+// 同盟預熱頁曝光／點擊批次寫入緩衝區（每 5 分鐘或滿 100 筆才寫入 Supabase 1 次，永不吃爆 Disk I/O）
+const ALLIANCE_EVENT_FLUSH_MS = 5 * 60 * 1000;
+const ALLIANCE_EVENT_BATCH_SIZE = 100;
+const pendingAllianceEvents = new Map<string, { views: number; clicks: number }>();
+let pendingAllianceCount = 0;
+let lastAllianceFlushAt = Date.now();
+let isFlushingAlliance = false;
+
+async function flushPendingAllianceEvents(): Promise<void> {
+  if (isFlushingAlliance || pendingAllianceEvents.size === 0) return;
+  isFlushingAlliance = true;
+  const snapshot = Array.from(pendingAllianceEvents.entries());
+  pendingAllianceEvents.clear();
+  pendingAllianceCount = 0;
+  lastAllianceFlushAt = Date.now();
+  try {
+    const store = await loadAllianceStore(true);
+    let dirty = false;
+    for (const [code, delta] of snapshot) {
+      const m = store.members[code];
+      if (m) {
+        m.views = (m.views || 0) + delta.views;
+        m.clicks = (m.clicks || 0) + delta.clicks;
+        dirty = true;
+      }
+    }
+    if (dirty) {
+      await saveAllianceStore(store);
+    }
+  } catch (err) {
+    console.warn('[AllianceStore] Batch event flush warning:', err);
+  } finally {
+    isFlushingAlliance = false;
+  }
+}
+
 export async function recordAllianceEvent(code: string, event: 'view' | 'click'): Promise<{ views: number; clicks: number } | null> {
   const store = await loadAllianceStore();
   const clean = String(code || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
   const member = store.members[clean];
   if (!member) return null;
+
   if (event === 'view') member.views += 1;
   if (event === 'click') member.clicks += 1;
-  await saveAllianceStore(store);
+
+  const cur = pendingAllianceEvents.get(clean) || { views: 0, clicks: 0 };
+  if (event === 'view') cur.views += 1;
+  if (event === 'click') cur.clicks += 1;
+  pendingAllianceEvents.set(clean, cur);
+  pendingAllianceCount += 1;
+
+  if (
+    pendingAllianceCount >= ALLIANCE_EVENT_BATCH_SIZE ||
+    Date.now() - lastAllianceFlushAt >= ALLIANCE_EVENT_FLUSH_MS
+  ) {
+    void flushPendingAllianceEvents();
+  }
+
   return { views: member.views, clicks: member.clicks };
 }

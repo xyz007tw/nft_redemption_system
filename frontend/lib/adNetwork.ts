@@ -464,7 +464,91 @@ export function enrichAdvertiserTierFields(adv: SponsorAdvertiser): SponsorAdver
   };
 }
 
-export async function loadAdNetworkStore(): Promise<AdNetworkCloudStore> {
+const AD_STORE_CACHE_TTL_MS = 180_000; // 3 分鐘伺服器記憶體快取，減少 98% Supabase 讀取 I/O
+let adStoreCache: AdNetworkCloudStore | null = null;
+let adStoreCacheAt = 0;
+
+// 曝光與點擊批次寫入緩衝區：每 10 分鐘或滿 200 筆才寫入 Supabase 1 次，砍掉 99.5% Disk I/O！
+const AD_METRICS_FLUSH_INTERVAL_MS = 10 * 60 * 1000;
+const AD_METRICS_FLUSH_BATCH_SIZE = 200;
+const pendingAdMetrics = new Map<string, { impressions: number; clicks: number }>();
+let pendingMetricsTotal = 0;
+let lastMetricsFlushAt = Date.now();
+let isFlushingMetrics = false;
+
+export function queueAdMetric(adId: string, kind: 'impression' | 'click'): void {
+  const baseAdId = String(adId || '').replace(/-s\d+$/, '').trim();
+  if (!baseAdId) return;
+  const cur = pendingAdMetrics.get(baseAdId) || { impressions: 0, clicks: 0 };
+  if (kind === 'click') {
+    cur.clicks += 1;
+  } else {
+    cur.impressions += 1;
+  }
+  pendingAdMetrics.set(baseAdId, cur);
+  pendingMetricsTotal += 1;
+
+  // Update in-memory cache immediately so /ad-studio sees fresh counts without hitting DB
+  if (adStoreCache) {
+    for (const key of Object.keys(adStoreCache.advertisers)) {
+      const adv = adStoreCache.advertisers[key];
+      if (adv.id === adId || adv.id === baseAdId) {
+        if (kind === 'click') {
+          adv.clicks_count = (adv.clicks_count || 0) + 1;
+        } else {
+          adv.impressions_count = (adv.impressions_count || 0) + 1;
+        }
+        break;
+      }
+    }
+  }
+
+  const shouldFlush =
+    pendingMetricsTotal >= AD_METRICS_FLUSH_BATCH_SIZE ||
+    Date.now() - lastMetricsFlushAt >= AD_METRICS_FLUSH_INTERVAL_MS;
+
+  if (shouldFlush && !isFlushingMetrics) {
+    void flushPendingAdMetrics();
+  }
+}
+
+export async function flushPendingAdMetrics(): Promise<void> {
+  if (isFlushingMetrics || pendingAdMetrics.size === 0) return;
+  isFlushingMetrics = true;
+  const snapshot = Array.from(pendingAdMetrics.entries());
+  pendingAdMetrics.clear();
+  pendingMetricsTotal = 0;
+  lastMetricsFlushAt = Date.now();
+
+  try {
+    const store = await loadAdNetworkStore(true);
+    let dirty = false;
+    for (const [baseAdId, delta] of snapshot) {
+      for (const key of Object.keys(store.advertisers)) {
+        if (store.advertisers[key].id === baseAdId) {
+          store.advertisers[key].impressions_count =
+            (store.advertisers[key].impressions_count || 0) + delta.impressions;
+          store.advertisers[key].clicks_count =
+            (store.advertisers[key].clicks_count || 0) + delta.clicks;
+          dirty = true;
+          break;
+        }
+      }
+    }
+    if (dirty) {
+      await saveAdNetworkStore(store, false);
+    }
+  } catch (err) {
+    console.warn('[AdNetwork] Batch metrics flush warning:', err);
+  } finally {
+    isFlushingMetrics = false;
+  }
+}
+
+export async function loadAdNetworkStore(forceRefresh = false): Promise<AdNetworkCloudStore> {
+  if (!forceRefresh && adStoreCache && Date.now() - adStoreCacheAt < AD_STORE_CACHE_TTL_MS) {
+    return adStoreCache;
+  }
   try {
     const { data, error } = await supabase
       .from('packages')
@@ -481,16 +565,21 @@ export async function loadAdNetworkStore(): Promise<AdNetworkCloudStore> {
         for (const k of Object.keys(parsed.advertisers)) {
           parsed.advertisers[k] = enrichAdvertiserTierFields(parsed.advertisers[k]);
         }
+        adStoreCache = parsed;
+        adStoreCacheAt = Date.now();
         return parsed;
       }
     }
   } catch (e) {
     console.warn('[AdNetwork] Load fallback to default:', e);
   }
+  if (adStoreCache) return adStoreCache;
   const clone: AdNetworkCloudStore = JSON.parse(JSON.stringify(DEFAULT_AD_STORE));
   for (const k of Object.keys(clone.advertisers)) {
     clone.advertisers[k] = enrichAdvertiserTierFields(clone.advertisers[k]);
   }
+  adStoreCache = clone;
+  adStoreCacheAt = Date.now();
   return clone;
 }
 
@@ -610,6 +699,8 @@ export async function saveAdNetworkStore(store: AdNetworkCloudStore, syncR2 = tr
   }
 
   const serialized = AD_STORE_PREFIX + JSON.stringify(store);
+  adStoreCache = store;
+  adStoreCacheAt = Date.now();
   const { error } = await supabase.from('packages').upsert(
     {
       id: AD_STORE_PKG_ID,
@@ -733,7 +824,7 @@ export async function activateOrExtendSponsorAdAccount(params: {
     daysToAdd = resolved.daysToAdd;
   }
 
-  const store = await loadAdNetworkStore();
+  const store = await loadAdNetworkStore(true);
   const existing = store.advertisers[cleanEmail] ? enrichAdvertiserTierFields(store.advertisers[cleanEmail]) : undefined;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party';
 

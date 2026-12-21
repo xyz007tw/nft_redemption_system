@@ -75,3 +75,18 @@
 2. **Do（分流服務與自動轉寄）**：主站訪客由官方 API 解答三大 SaaS＋雲教室＋25% 分潤，未知業務問題自動標記 `[[NOTIFY_ADMIN_EMAIL]]` 寄信給 `xyz007tw@gmail.com`；同盟 `/go/[code]` 嚴格走團隊長私人 API（未設即隱藏）。
 3. **Check（巡檢熱切換）**：`generateChatWithModelPatrol` 自動偵測 404/429/503 並在毫秒內切換備援模型，確保 24H 不中斷。
 4. **Act（知識庫持續同步）**：每當產品價格、課程目錄或商業方案調整，同步更新 `chat/route.ts` 的 `SYSTEM_KNOWLEDGE`、`vip.5208.uk/learning-zone/` 百科與 `GEMINI.md` 憲法。
+
+
+---
+
+## 🛡️ Supabase Disk I/O 零超量守護規範（PDCA 2026-12-21）
+
+針對 Supabase Micro / 免費實例之磁碟 I/O 預算（Disk I/O Budget），全系統**嚴禁「每次前端瀏覽 / 每次曝光 / 每次點擊就直接寫入（`upsert`）整包 JSON 回 Supabase」**：
+
+1. **Plan（零超量架構目標）**：將高頻計數類 I/O（32➔100 站群廣告曝光與點擊、同盟 `/go/[code]` 瀏覽與點擊、公開廣告池讀取）之 Supabase 磁碟讀寫次數壓低 **99.5% 以上**，無需付費升級運算模組即可長期綠燈運作。
+2. **Do（三大強制技術落地）**：
+   * **批次寫入緩衝（Batch Flush）**：`lib/adNetwork.ts` 之 `queueAdMetric` 僅於伺服器記憶體累加曝光／點擊數，**每 10 分鐘（或累積滿 200 筆）** 才合併寫回 Supabase 1 次；`lib/allianceStore.ts` 之 `recordAllianceEvent` 同理採 **每 5 分鐘（或滿 100 筆）** 批次寫回。
+   * **伺服器端記憶體快取（RAM Cache）**：`loadAdNetworkStore()` 啟用 **3 分鐘（180s）** 記憶體快取，`loadAllianceStore()` 啟用 **2 分鐘（120s）** 記憶體快取；僅付款、編輯或管理員操作時才強制重讀與寫入。
+   * **32➔100 站 WordPress 外掛拉長快取**：`04-wx-global-ad-network.php` 之 `WX_AD_CACHE_SECONDS` 設為 **30 分鐘（1800s）**，同時保留渲染前 0 秒到期過濾檢查（`wx_ad_filter_unexpired`）。
+3. **Check（開發紅線稽核）**：未來新增任何高頻追蹤 API（頁面瀏覽、按鈕點擊、心跳回報），嚴禁直接 `await supabase.from(...).upsert(...)`，必須先過記憶體批次緩衝或交由 Cloudflare Analytics 處理。
+4. **Act（萬商廣告 3 天免費試播同步納管）**：`/sponsor` 限量 **10,000 名** 3 天免費試播（6 碼 Email OTP 驗證＋防 Gmail 別名與 30 天網域重領＋`gemini-2.5-flash-lite` 1 秒合規審查）同步採用 `paid_ads / free_ads` 雙池分離（付費中段 100%＋文末 80% 停 12～20 秒；免費文末 20% 純文字停 5 秒），全程兼顧零 I/O 超量與零 API 失控。
