@@ -9,11 +9,11 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/social-studio',
-        destination: 'https://5208.uk/social-studio',
+        destination: 'http://2.31.201.97:8027/',
       },
       {
         source: '/social-studio/:path*',
-        destination: 'https://5208.uk/social-studio/:path*',
+        destination: 'http://2.31.201.97:8027/:path*',
       },
     ];
   },
