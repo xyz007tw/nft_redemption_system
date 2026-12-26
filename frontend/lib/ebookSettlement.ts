@@ -8,8 +8,12 @@ import { AGY_MATRIX_EBOOK } from '@/lib/ebookCatalog/agyMatrixBook';
 import { AGY_TREND_EBOOK } from '@/lib/ebookCatalog/agyTrendBook';
 import { AGY_CLOSER_EBOOK } from '@/lib/ebookCatalog/agyCloserBook';
 import { AGY_STICKER_EBOOK } from '@/lib/ebookCatalog/agyStickerBook';
+import { AGY_EXCEL_EBOOK } from '@/lib/ebookCatalog/agyExcelBook';
+import { AGY_NOTION_CANVA_EBOOK } from '@/lib/ebookCatalog/agyNotionCanvaBook';
 
 export const VIP_198_BUNDLED_BOOK_IDS = [
+  AGY_EXCEL_EBOOK.id,
+  AGY_NOTION_CANVA_EBOOK.id,
   AGY_CLOSER_EBOOK.id,
   AGY_STICKER_EBOOK.id,
   AGY_TREND_EBOOK.id,
