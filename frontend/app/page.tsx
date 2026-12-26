@@ -731,7 +731,7 @@ export default function Home() {
               </h3>
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
                 {isChinese
-                  ? '前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費！付費 $9/月・$95/年解鎖自有 WP 同步與去微享化；$129/年與 $299 多站版內建雲端極速短影音暫放區（1 日自動清），直發 FB/IG Reels 與 YT Shorts！'
+                  ? '7 天即刻體驗 ➔ 第 8 天自接免費 Google Key 永久免費一直用！付費 $9/月・$95/年解鎖自有 WP 同步與去微享化；$129/年與 $299 多站版內建雲端極速短影音暫放區（24H 自動清），直發 FB/IG Reels 與 YT Shorts！'
                   : 'Free Forever (7-day managed AI → Day 8+ BYO Google Key). Unlock WP sync ($95/yr), Cloud 24h Reels/Shorts staging ($129/yr), or 5-site Business ($299/yr).'}
               </p>
             </div>

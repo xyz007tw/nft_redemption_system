@@ -244,7 +244,7 @@ export default function UnifiedSaasHub({ email }: { email: string }) {
             </div>
             <h3 className="text-lg font-bold text-white">社群轉發小幫手 (/social-studio)</h3>
             <p className="text-xs text-gray-400 mt-1">
-              前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費；付費解鎖自有 WP＋雲端極速短影音暫放區（1 日自動清）。
+              7 天即體驗 ➔ 第 8 天自接免費 Google Key 免費一直用；付費解鎖自有 WP＋雲端極速短影音暫放區（24H 自動清）。
             </p>
           </div>
 
@@ -254,7 +254,7 @@ export default function UnifiedSaasHub({ email }: { email: string }) {
                 href="/social-studio"
                 className="flex-1 text-center py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition"
               >
-                {sys?.saas4_social_studio.unlocked ? '📱 進入社群轉發工作台 ↗' : '🎁 免費開通（前7天本家AI）'}
+                {sys?.saas4_social_studio.unlocked ? '📱 進入社群轉發工作台 ↗' : '🎁 7天即體驗・免費一直用'}
               </a>
               <button
                 type="button"
