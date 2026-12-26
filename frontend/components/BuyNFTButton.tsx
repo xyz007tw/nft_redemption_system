@@ -19,7 +19,7 @@ interface BuyNFTButtonProps {
 
 export default function BuyNFTButton({ packageId, priceInUSDT }: BuyNFTButtonProps) {
   const { address, isConnected } = useAccount();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const router = useRouter();
 
   const price = parseUnits(priceInUSDT.toString(), 6);
@@ -110,6 +110,11 @@ export default function BuyNFTButton({ packageId, priceInUSDT }: BuyNFTButtonPro
     buttonText = `Step 1: 授權 USDT 額度 ($${priceInUSDT})`;
   } else if (isConnected && !needsApproval) {
     buttonText = `Step 2: 確認支付 $${priceInUSDT} USDT`;
+  }
+
+  // 簡體中文模式自動隱藏加密貨幣 USDT 支付按鈕，避免大陸合規風控（繁中/英/日 100% 照舊顯示）
+  if (lang === 'zh-CN') {
+    return null;
   }
 
   return (

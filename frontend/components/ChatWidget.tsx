@@ -211,6 +211,11 @@ export default function ChatWidget() {
     }
   };
 
+  // 🔐 大陸乾淨接觸頁 (/cn) 隱私隔離守則：不渲染全域懸浮按鈕，維持 100% 純淨無敏感字眼
+  if (pathname === '/cn' || pathname?.startsWith('/cn/')) {
+    return null;
+  }
+
   // 🔐 同盟預熱頁 (/go/[code]) 私人 API 隱私隔離守則：
   // 1. 若團隊長尚未設定自己的私人 Gemini API Key -> 直接完全隱藏 AI 客服與所有微享官方懸浮鈕！
   // 2. 若團隊長已設定私人 API Key -> 僅顯示該團隊專屬 AI 談單客服按鈕（絕不顯示微享官方導流按鈕防搶客）

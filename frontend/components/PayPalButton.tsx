@@ -107,7 +107,9 @@ export default function PayPalButton({ packageId, priceInUSDT, productType, prod
             <span>/ 信用卡 / 銀聯卡 結帳</span>
           </div>
           <span className="text-[11px] font-semibold text-cyan-200">
-            {isChinese
+            {lang === 'zh-CN'
+              ? `💳 银联双币卡 · Visa/MasterCard ($${priceInUSDT} ≈ ¥${Math.round(priceInUSDT * 7.25)})｜无境外卡加微信 ceo1314home`
+              : isChinese
               ? '💳 支援全球 Visa · MasterCard · 中國大陸銀聯卡 · PayPal 餘額'
               : '💳 Global Credit Cards · China UnionPay · PayPal Balance'}
           </span>
