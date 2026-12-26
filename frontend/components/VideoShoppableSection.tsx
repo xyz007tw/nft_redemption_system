@@ -1117,16 +1117,16 @@ export default function VideoShoppableSection() {
                   <div className="text-[11px] text-slate-400 uppercase tracking-wider">
                     {isZh ? 'LINE 官方專人接洽 ID' : 'Official LINE ID'}
                   </div>
-                  <div className="text-base font-extrabold text-[#38bdf8] my-2">xyz007tw</div>
+                  <div className="text-base font-extrabold text-[#38bdf8] my-2">ceo1314home</div>
                 </div>
                 <a
-                  href="https://line.me/ti/p/~xyz007tw"
+                  href="https://line.me/ti/p/~ceo1314home"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => handleCopyId('xyz007tw', 'LINE')}
+                  onClick={() => handleCopyId('ceo1314home', 'LINE')}
                   className="mt-2 w-full py-2.5 px-4 rounded-lg bg-[#06c755] hover:bg-[#05a847] text-white text-xs font-extrabold transition-colors"
                 >
-                  {isZh ? '📲 點擊加 LINE 好友洽詢' : '📲 Add on LINE (xyz007tw)'}
+                  {isZh ? '📲 點擊加 LINE 好友洽詢' : '📲 Add on LINE (ceo1314home)'}
                 </a>
               </div>
 
@@ -1137,14 +1137,14 @@ export default function VideoShoppableSection() {
                   <div className="text-[11px] text-slate-400 uppercase tracking-wider">
                     {isZh ? '微信 (WeChat) 專人接洽 ID' : 'WeChat Official ID'}
                   </div>
-                  <div className="text-base font-extrabold text-[#38bdf8] my-2">xyz007tw</div>
+                  <div className="text-base font-extrabold text-[#38bdf8] my-2">ceo1314home</div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleCopyId('xyz007tw', 'WeChat / 微信')}
+                  onClick={() => handleCopyId('ceo1314home', 'WeChat / 微信')}
                   className="mt-2 w-full py-2.5 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold cursor-pointer transition-colors"
                 >
-                  {isZh ? '📋 一鍵複製微信 ID 加好友' : '📋 Copy WeChat ID: xyz007tw'}
+                  {isZh ? '📋 一鍵複製微信 ID 加好友' : '📋 Copy WeChat ID: ceo1314home'}
                 </button>
               </div>
             </div>

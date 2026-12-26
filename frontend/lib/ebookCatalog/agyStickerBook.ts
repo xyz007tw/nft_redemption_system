@@ -12,7 +12,7 @@ export const AGY_STICKER_EBOOK: EBookProject = {
   author_name: 'CTO SEN (20年總工程師)',
   author_email: 'xyz007tw@gmail.com',
   author_cta_url: 'https://aitutor.vip/waia',
-  author_line_id: 'xyz007tw',
+  author_line_id: 'ceo1314home',
   title_zh: '$1 啟動 AI 貼圖印鈔機！不畫畫、不寫程式，用聊天打造「LINE 貼圖 × 全球數位周邊」一鍵生成裁切上架流',
   title_zh_cn: '$1 启动 AI 贴图印钞机！不画画、不写程序，用聊天打造「LINE 贴图 × 全球数字周边」一键生成裁切上架流',
   title_en: 'The $1 AI Sticker & Digital Asset Factory: Generate, Auto-Crop & Publish Global LINE Stickers & Etsy Packs Using Plain Chat',

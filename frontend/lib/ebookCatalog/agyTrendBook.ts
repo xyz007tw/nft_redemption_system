@@ -12,7 +12,7 @@ export const AGY_TREND_EBOOK: EBookProject = {
   author_name: 'CTO SEN (20年總工程師)',
   author_email: 'xyz007tw@gmail.com',
   author_cta_url: 'https://aitutor.vip/waia',
-  author_line_id: 'xyz007tw',
+  author_line_id: 'ceo1314home',
   title_zh: '$1 啟動 AI 印鈔機！用聊天打造「全球熱點雷達 × 6 語系社群自動發文流」：AGY 小白對話實戰',
   title_zh_cn: '$1 启动 AI 印钞机！用聊天打造「全球热点雷达 × 6 语系社群自动发文流」：AGY 小白对话实战',
   title_en: 'The $1 AI Trend-to-Post Machine: Build a 24/7 Global Viral Radar & 6-Language Social Autopilot Using Only Plain Chat',

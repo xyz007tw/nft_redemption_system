@@ -350,13 +350,13 @@ export default function FranchiseEBookSection() {
       'id-ID': '💬 Konsultasi AI untuk Paket Khusus'
     } as Record<string, string>)[lang] || '💬 Consult AI Support for Bespoke Plan',
     contactLineBtn: ({
-      'zh-TW': '📱 直接聯繫總工程師 CTO SEN (Line: xyz007tw)',
-      'zh-CN': '📱 直接联系总工程师 CTO SEN (Line: xyz007tw)',
-      'en-US': '📱 Contact CTO SEN Directly (Line: xyz007tw)',
-      'ja-JP': '📱 チーフエンジニア CTO SEN に直接連絡 (Line: xyz007tw)',
-      'vi-VN': '📱 Liên hệ Trực tiếp CTO SEN (Line: xyz007tw)',
-      'id-ID': '📱 Hubungi CTO SEN Langsung (Line: xyz007tw)'
-    } as Record<string, string>)[lang] || '📱 Contact CTO SEN Directly (Line: xyz007tw)',
+      'zh-TW': '📱 直接聯繫總工程師 CTO SEN (Line: ceo1314home)',
+      'zh-CN': '📱 直接联系总工程师 CTO SEN (Line: ceo1314home)',
+      'en-US': '📱 Contact CTO SEN Directly (Line: ceo1314home)',
+      'ja-JP': '📱 チーフエンジニア CTO SEN に直接連絡 (Line: ceo1314home)',
+      'vi-VN': '📱 Liên hệ Trực tiếp CTO SEN (Line: ceo1314home)',
+      'id-ID': '📱 Hubungi CTO SEN Langsung (Line: ceo1314home)'
+    } as Record<string, string>)[lang] || '📱 Contact CTO SEN Directly (Line: ceo1314home)',
     emailUsBtn: ({
       'zh-TW': '✉️ Email 來信諮詢 (xyz007tw@gmail.com)',
       'zh-CN': '✉️ Email 来信咨询 (xyz007tw@gmail.com)',
@@ -642,7 +642,7 @@ export default function FranchiseEBookSection() {
             </button>
 
             <a
-              href="https://line.me/ti/p/~xyz007tw"
+              href="https://line.me/ti/p/~ceo1314home"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-3 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400 text-emerald-200 font-bold text-sm transition-all hover:scale-105"

@@ -38,7 +38,7 @@ export default function FranchiseStudioPage() {
     author_name: '微享特約創作者',
     author_email: 'xyz007tw@gmail.com',
     author_cta_url: 'https://aitutor.vip/waia',
-    author_line_id: 'xyz007tw',
+    author_line_id: 'ceo1314home',
     title_zh: 'AI 自動化獲客與知識變現聖經',
     title_en: 'The Bible of AI Automated Traffic & Knowledge Monetization',
     title_ja: 'AI自動化集客と知識マネタイズバイブル',

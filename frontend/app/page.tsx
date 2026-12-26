@@ -720,7 +720,7 @@ export default function Home() {
             </p>
             <div className="text-[11px] text-gray-500 space-y-1">
               <div>CTO SEN · xyz007tw@gmail.com</div>
-              <div>LINE / WeChat: xyz007tw</div>
+              <div>LINE / WeChat: ceo1314home</div>
             </div>
           </div>
 

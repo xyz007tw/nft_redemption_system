@@ -38,7 +38,7 @@ export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
       author_name: 'CTO SEN (總工程師)',
       author_email: 'xyz007tw@gmail.com',
       author_cta_url: 'https://aitutor.vip/waia',
-      author_line_id: 'xyz007tw',
+      author_line_id: 'ceo1314home',
       title_zh: 'Antigravity × Remotion 全自動印鈔級影音與電子書實戰指南',
       title_zh_cn: 'Antigravity × Remotion 全自动印钞级影音与电子书实战指南',
       title_en: 'Antigravity × Remotion Automated Video & E-Book Practical Guide',

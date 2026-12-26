@@ -830,7 +830,7 @@ export function generateStandaloneEBookHTML(
         </div>
         <hr style="margin:28px 0;border:none;border-top:1px dashed #cbd5e1;" />
         <div style="font-size:13px;color:#475569;line-height:1.7;">
-          <strong>🛠️ CTO-客服諮詢 (中文/英文雙語) : xyz007tw@gmail.com (Line/微信: xyz007tw)</strong><br/>
+          <strong>🛠️ CTO-客服諮詢 (中文/英文雙語) : xyz007tw@gmail.com (Line/微信: ceo1314home)</strong><br/>
           <strong>** 请「總工程師」喝杯珍奶吧 ** 👉 <a href="https://aitutor.vip/waia" target="_blank">https://aitutor.vip/waia</a></strong>
         </div>
       </div>

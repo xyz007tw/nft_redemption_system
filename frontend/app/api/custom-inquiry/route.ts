@@ -133,7 +133,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       inquiryId: newRecord.id,
-      message: '✅ 您的客製化需求單已成功提交至總工程師 SEN！我們將認真評估並在 24 小時內與您聯繫，您亦可直接加 LINE 或微信 (ID: xyz007tw) 加速對接！'
+      message: '✅ 您的客製化需求單已成功提交至總工程師 SEN！我們將認真評估並在 24 小時內與您聯繫，您亦可直接加 LINE 或微信 (ID: ceo1314home) 加速對接！'
     });
   } catch (err: any) {
     console.error('[Custom Inquiry API Error]:', err);

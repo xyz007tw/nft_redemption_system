@@ -11,7 +11,7 @@ export const AGY_VIDEO_EBOOK: EBookProject = {
   author_name: 'CTO SEN (20年總工程師)',
   author_email: 'xyz007tw@gmail.com',
   author_cta_url: 'https://aitutor.vip/waia',
-  author_line_id: 'xyz007tw',
+  author_line_id: 'ceo1314home',
   title_zh: '不寫程式！用聊天做出 24H 爆款短影音工廠：AGY 小白對話流 × 從腳本到 Buffer 自動發片實戰',
   title_zh_cn: '不写程序！用聊天做出 24H 爆款短视频工厂：AGY 小白对话流 × 从脚本到 Buffer 自动发片实战',
   title_en: 'Zero-Code Viral Video Factory: Build a 24/7 AI Short-Video & Buffer Autopilot Using Only Plain Chat',

@@ -217,7 +217,7 @@ export default function Dashboard() {
           `✅ 已寄出教學開通通知至 ${targetEmail}，下方已為您產生簽章專屬教材下載連結！`
         );
       } else {
-        setCourseForwardMsg(`⚠️ ${data?.error || '領取教材失敗，請確認購買紀錄或聯繫 CTO SEN (xyz007tw)'}`);
+        setCourseForwardMsg(`⚠️ ${data?.error || '領取教材失敗，請確認購買紀錄或聯繫 CTO SEN (ceo1314home)'}`);
       }
     } catch {
       setCourseForwardMsg('❌ 領取連線異常，請稍後再試。');

@@ -82,7 +82,7 @@ const DEFAULT_STORE: AllianceStoreData = {
       headline: '🚀 24H AI 自動獲客 × 全球聯盟複製系統｜免陌生開發、自動篩選精準夥伴',
       subheadline: '領袖批發發卡制：1 個推薦網址立即啟動專屬預熱頁；團隊長綁定私人 Gemini API 即刻啟動全組織 24H AI 談單客服！',
       videoUrl: 'https://www.youtube.com/embed/flO2mSCrSI8',
-      contactInfo: 'LINE / WeChat: xyz007tw',
+      contactInfo: 'LINE / WeChat: ceo1314home',
       views: 128,
       clicks: 34,
       createdAt: '2026-12-01T00:00:00.000Z',

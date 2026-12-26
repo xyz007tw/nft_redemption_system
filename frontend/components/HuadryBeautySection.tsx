@@ -787,7 +787,7 @@ export default function HuadryBeautySection() {
 
           <div className="text-xs text-pink-100 space-y-1 opacity-95">
             <p>
-              📞 <strong>LINE / WeChat 諮詢總窗口：</strong>xyz007tw（或美業專線：ceo1314home） ｜ 📧 <strong>Email：</strong>xyz007tw@gmail.com
+              📞 <strong>LINE / WeChat 諮詢總窗口：</strong>ceo1314home（或美業專線：ceo1314home） ｜ 📧 <strong>Email：</strong>xyz007tw@gmail.com
             </p>
             <p>
               🌸 <strong>花緹生技專屬免費註冊推薦網址：</strong>

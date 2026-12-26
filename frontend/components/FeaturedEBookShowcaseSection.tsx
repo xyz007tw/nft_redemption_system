@@ -28,7 +28,7 @@ export default function FeaturedEBookShowcaseSection({ initialBooks }: FeaturedE
       author_name: 'CTO SEN (總工程師)',
       author_email: 'xyz007tw@gmail.com',
       author_cta_url: 'https://aitutor.vip/waia',
-      author_line_id: 'xyz007tw',
+      author_line_id: 'ceo1314home',
       title_zh: 'Antigravity × Remotion 全自動印鈔級影音與電子書實戰指南',
       title_zh_cn: 'Antigravity × Remotion 全自动印钞级影音与电子书实战指南',
       title_en: 'Antigravity × Remotion Automated Video & E-Book Practical Guide',
@@ -847,7 +847,7 @@ export default function FeaturedEBookShowcaseSection({ initialBooks }: FeaturedE
                   <div className="min-w-0">
                     <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block">AUTHOR PROFILE</span>
                     <h4 className="text-sm font-black text-white truncate mt-0.5">{currentBook.author_name}</h4>
-                    <p className="text-xs text-gray-300 truncate">LINE/微信：{currentBook.author_line_id || 'xyz007tw'}</p>
+                    <p className="text-xs text-gray-300 truncate">LINE/微信：{currentBook.author_line_id || 'ceo1314home'}</p>
                     {currentBook.author_cta_url && (
                       <a
                         href={currentBook.author_cta_url}

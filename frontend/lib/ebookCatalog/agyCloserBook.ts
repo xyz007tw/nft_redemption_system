@@ -12,7 +12,7 @@ export const AGY_CLOSER_EBOOK: EBookProject = {
   author_name: 'CTO SEN (20年總工程師)',
   author_email: 'xyz007tw@gmail.com',
   author_cta_url: 'https://aitutor.vip/waia',
-  author_line_id: 'xyz007tw',
+  author_line_id: 'ceo1314home',
   title_zh: '$1 打造 24H 全球超級業務員！用聊天建出「6 語系 AI 自動客服 × 睡後導購成交系統」：AGY 小白實戰',
   title_zh_cn: '$1 打造 24H 全球超级业务员！用聊天建出「6 语系 AI 自动客服 × 睡后导购成交系统」：AGY 小白实战',
   title_en: 'The $1 24/7 AI Sales Closer: Build a 6-Language Customer Support & Auto-Checkout Bot Using Only Plain Chat',

@@ -11,7 +11,7 @@ export const AGY_BUFFER_EBOOK: EBookProject = {
   author_name: 'CTO SEN (20年總工程師)',
   author_email: 'xyz007tw@gmail.com',
   author_cta_url: 'https://aitutor.vip/waia',
-  author_line_id: 'xyz007tw',
+  author_line_id: 'ceo1314home',
   title_zh: '不寫一行程式！用對話打造你的 24H AI 自動來客流：從 SEO/GEO 爆款寫作到 Buffer 全自動發佈小白實戰',
   title_zh_cn: '不写一行程序！用对话打造你的 24H AI 自动来客流：从 SEO/GEO 爆款写作到 Buffer 全自动发布小白实战',
   title_en: 'Zero-Code AI Traffic Engine: Build Your 24/7 SEO, GEO & Buffer Content Autopilot Using Only Plain Conversation',

@@ -12,7 +12,7 @@ export const AGY_MATRIX_EBOOK: EBookProject = {
   author_name: 'CTO SEN (20年總工程師)',
   author_email: 'xyz007tw@gmail.com',
   author_cta_url: 'https://aitutor.vip/waia',
-  author_line_id: 'xyz007tw',
+  author_line_id: 'ceo1314home',
   title_zh: '不寫程式！一人營運全球 AI 雙軸矩陣：AGY 進階對話流 × 短影音＋SEO/GEO 站群聯動、自動補水與零人工自癒實戰',
   title_zh_cn: '不写程序！一人运营全球 AI 双轴矩阵：AGY 进阶对话流 × 短视频＋SEO/GEO 站群联动、自动补水与零人工自愈实战',
   title_en: 'Zero-Code AI Matrix Commander: Unify Short Videos, SEO/GEO Sites, Auto-Replenishing Queues & Self-Healing QA Using Plain Chat',

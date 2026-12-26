@@ -181,9 +181,9 @@ export const BLOG_CATEGORIES: Array<{
   {
     id: 'web3-sponsor',
     icon: '💎',
-    name_zh: '算力眾籌 & $3 斗內解鎖流水',
-    name_en: 'Web3 Crowdfund & $3 Sponsor',
-    name_ja: 'クラウドファンディング＆$3支援',
+    name_zh: '萬商廣告 & $3 斗內支持研發',
+    name_en: 'Ad Studio & $3 AI Sponsor',
+    name_ja: '万商広告＆$3 AI開発支援',
     target_href: '/sponsor',
   },
 ];
@@ -296,7 +296,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: '四、如何預約總工程師 SEN 為您的品牌量身打造 AI-ATM？',
-        body: '如果您也有自己的產品、課程、顧問服務或實體事業，想要建置專屬的自動化尋客與變現系統，歡迎直接在微享官網首頁的「🛠️ AI客製服務 ➔ 👑 總工程師20年資歷」專區填寫線上需求單，或直接透過右下角 AI 客服與 LINE / 微信（ID: xyz007tw）與我一對一對接。我們堅持：精準駕控 AI 程序、客製真誠對應、系統需求任務認真執行！',
+        body: '如果您也有自己的產品、課程、顧問服務或實體事業，想要建置專屬的自動化尋客與變現系統，歡迎直接在微享官網首頁的「🛠️ AI客製服務 ➔ 👑 總工程師20年資歷」專區填寫線上需求單，或直接透過右下角 AI 客服與 LINE / 微信（ID: ceo1314home）與我一對一對接。我們堅持：精準駕控 AI 程序、客製真誠對應、系統需求任務認真執行！',
       },
     ],
     faqs: [
@@ -393,7 +393,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     sections: [
       {
         heading: '一、什麼是「25% 人推人脈複利」？三大獎金池拆解',
-        body: '在微享生態系中，無論是電子書加盟 ($990)、單本購書 ($39)、AI 頂配教材、AI 客製化服務還是算力眾籌，每一筆推廣成交都會精準撥出高達 25% 的推廣服務費，分為三大塊：\n\n1. 【無限代級差獎金（最高 10%）】：依個人累積業績劃分 3%（>$600~$6,000）、6%（>$6,000~$15,000）、10%（>$15,000）。\n2. 【對等獎金 100% 匹配（最高 10%）】：這是威力最驚人的設計！「你直推的下線領多少級差獎金，你就同步領 100% 等額的對等獎金」！培養出一個強者，你的收入直接翻倍。\n3. 【永久 5% 全球領袖分紅】：當你達成最高階 10%（累積業績達 $15,000 USDT），全平台每一筆新訂單都會提撥 5% 進入全球分紅池，由所有 10% 領袖永久均分！',
+        body: '在微享生態系中，無論是電子書加盟 ($990)、單本購書 ($39)、AI 頂配教材、AI 客製化服務還是企業級系統授權方案，每一筆推廣成交都會精準撥出高達 25% 的推廣服務費，分為三大塊：\n\n1. 【無限代級差獎金（最高 10%）】：依個人累積業績劃分 3%（>$600~$6,000）、6%（>$6,000~$15,000）、10%（>$15,000）。\n2. 【對等獎金 100% 匹配（最高 10%）】：這是威力最驚人的設計！「你直推的下線領多少級差獎金，你就同步領 100% 等額的對等獎金」！培養出一個強者，你的收入直接翻倍。\n3. 【永久 5% 全球領袖分紅】：當你達成最高階 10%（累積業績達 $15,000 USDT），全平台每一筆新訂單都會提撥 5% 進入全球分紅池，由所有 10% 領袖永久均分！',
         highlight_tip: '🔥 零漏單鐵律：就算有自然流量訪客沒帶推薦碼自己跑到官網下單，系統也會自動綁定至最高 10% 領袖並全額撥足 25%，絕不漏單！',
       },
       {
@@ -404,7 +404,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         q: '為什麼我斗內 $3 再買 $990 電子書加盟方案，就能直接升上 3% 級差？',
-        a: '因為微享將所有自消費（含斗內、加盟、教材、眾籌、客製服務）100% 計入您的累積資格業績 ($3 + $990 = $993 > $600)，讓您免去從零苦熬，直接以 3% 級差起跑推廣！',
+        a: '因為微享將所有自消費（含斗內、加盟、教材、萬商廣告、客製服務）100% 計入您的累積資格業績 ($3 + $990 = $993 > $600)，讓您免去從零苦熬，直接以 3% 級差起跑推廣！',
       },
       {
         q: '如果我的朋友沒有 Web3 錢包，直接用信用卡刷卡買書，我領得到推薦獎金嗎？',
@@ -505,41 +505,41 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     category_id: 'web3-sponsor',
     badge_zh: '💎 小資起步神操作',
     badge_en: '💎 $3 Starter Strategy',
-    title_zh: '只要一杯珍奶 $3 美金！微享「斗內贊助解鎖 25% 流水」與 Web3 算力眾籌小資攻略',
-    title_en: 'Start for the Price of a Bubble Tea ($3): How Sponsorship & Web3 Crowdfunding Unlock Your AI Cashflow',
-    subtitle_zh: '請總工程師喝杯珍奶，不僅完成永久上下線綁定，連 $3 都能 100% 計入你的級差升等累積業績！',
-    subtitle_en: 'Buy the Chief Architect a bubble tea for $3 to lock in your referral binding and stack toward your tier qualification.',
-    excerpt_zh: '預算有限又想參與全球 AI 自動來客生態系？本文帶你看懂為什麼許多聰明創客第一步都是先到 `/sponsor` 斗內 $3，或從 $150 啟航算力憑證開始布局！',
-    excerpt_en: 'Learn why savvy beginners start with a $3 sponsorship or $150 Web3 compute voucher to build their passive income network.',
-    author_name: '阿哲 · Web3 斜槓玩家',
-    author_role_zh: '小資數位資產研究員',
+    title_zh: '只要一杯珍奶 $3 美金！微享「支持 AI 研發解鎖分潤」與萬商自助廣告系統小資攻略',
+    title_en: 'Start for the Price of a Bubble Tea ($3): How AI Sponsorship & Global Ad Studio Boost Your Brand',
+    subtitle_zh: '請總工程師喝杯珍奶，不僅完成永久上下線綁定與 100% 計入級差累積業績，更可開通 32~100 站多語系自助廣告輪播！',
+    subtitle_en: 'Buy the Chief Architect a bubble tea for $3 to lock in your referral binding, stack your tier qualification, and unlock multilingual ad rotation.',
+    excerpt_zh: '預算有限又想讓品牌自動獲得全球曝光？本文帶你看懂為什麼許多創客第一步都是先到 `/sponsor` 斗內 $3，或從 $15 星火體驗／$120 百站常駐開始布局！',
+    excerpt_en: 'Learn why savvy creators start with a $3 AI R&D tip or $15/$120 Global Ad Studio rotation to grow brand exposure and partner commissions.',
+    author_name: '阿哲 · AI 數位品牌觀察家',
+    author_role_zh: '小資數位行銷與 AI 自動化研究員',
     author_avatar: '🧋',
     published_at: '2026-10-26',
     read_minutes: 4,
     cover_image: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80',
     seo_keywords: [
-      '斗內解鎖25%流水',
+      '支持AI研發回饋',
       '請總工程師喝珍奶',
-      'Web3算力眾籌憑證',
+      '萬商自助廣告系統',
       '小資斜槓起步',
     ],
     target_section_href: '/sponsor',
-    target_cta_text_zh: '💎 立即前往「斗內解鎖 25% 流水 (/sponsor)」或首頁眾籌專區',
-    target_cta_text_en: '💎 Visit Sponsor Page (/sponsor) or Web3 Crowdfunding Now',
+    target_cta_text_zh: '💎 立即前往「支持 AI 研發與萬商廣告專區 (/sponsor)」體驗',
+    target_cta_text_en: '💎 Visit AI Sponsor & Global Ad Studio (/sponsor) Now',
     sections: [
       {
         heading: '一、為什麼「請總工程師喝杯珍奶 ($3)」是最高 CP 值的第一步？',
-        body: '如果你剛來到微享 AI 官網，還在熟悉整個生態系，點擊頂部導覽列的「💎 斗內解鎖25%流水 (/sponsor)」是最輕鬆的入場方式。雖然純斗內贊助（SPONSOR）不對上線發放推廣佣金，但這筆斗內金額會 100% 併入你個人的「級差分潤累積業績」，並立即為你的信箱或錢包啟動專屬推薦碼！',
+        body: '如果你剛來到微享 AI 官網，還在熟悉整個生態系，點擊頂部導覽列的「💎 斗內支持與萬商廣告 (/sponsor)」是最輕鬆的入場方式。雖然純支持贊助（SPONSOR）不對上線發放推廣佣金，但這筆支持金額會 100% 併入你個人的「級差分潤累積業績」，並立即為你的信箱或帳戶啟動專屬推薦碼！',
       },
       {
-        heading: '二、想要更高算力回饋？5 大 Web3 眾籌憑證方案從 $150 起航',
-        body: '除了小額斗內，微享首頁更提供從 $150（啟航版）、$510、$1,500、$5,400 到 $12,000（旗艦版 +197% 預期回報）的 5 大算力眾籌憑證方案，全面支援信用卡與 USDT 雙軌結帳，並完整納入 25% 聯盟分潤體系，讓你的數位資產與推廣網路同步增值。',
+        heading: '二、想要全年多語系站群曝光？5 大萬商自助廣告協播方案從 $15 起航',
+        body: '除了 $3 小額支持，微享更提供從 $15（星火體驗 30 天）、$120（百站常駐 365 天）、$888（黃金聚客 5 件·8x 權重）、$2,700（皇家霸屏 12 件·20x 權重）到 $6,000（萬商至尊 30 件·50x 全時段置頂）的 5 大萬商自助廣告系統方案；另有企業級整合授權（$1,788 / $5,400 / $12,000）免收基礎建置費。全面支援信用卡與 USDT 雙軌結帳，付款後 0 秒自動寄發帳密，直接在 32~100 座多語系自媒體站群輪播曝光！',
       },
     ],
     faqs: [
       {
         q: '斗內贊助的金額會算進我的個人累積業績嗎？',
-        a: '會的！買家本人的斗內贊助金額 100% 併入個人的「級差分潤累積業績 (total_sales)」用來認定升等資格（3% / 6% / 10%），僅排除對上線發放 25% 佣金。',
+        a: '會的！買家本人的支持贊助金額 100% 併入個人的「級差分潤累積業績 (total_sales)」用來認定升等資格（3% / 6% / 10%），僅排除對上線發放 25% 佣金。',
       },
     ],
   },

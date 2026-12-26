@@ -284,7 +284,7 @@ export async function sendVipCourseWelcomeEmail(options: {
       <!-- 20-Year Chief Architect Footer -->
       <div style="text-align: center; padding-top: 20px; border-top: 1px solid #f1f5f9; font-size: 12px; color: #94a3b8; line-height: 1.7;">
         <div>20 年首席架構師親授 · VIP 創客實戰學院 · AI-ATM 自動商業變現系統</div>
-        <div>24H AI 客服全天候待命 · 技術諮詢總窗口：CTO SEN (Email: xyz007tw@gmail.com / LINE: xyz007tw)</div>
+        <div>24H AI 客服全天候待命 · 技術諮詢總窗口：CTO SEN (Email: xyz007tw@gmail.com / LINE: ceo1314home)</div>
       </div>
 
     </div>

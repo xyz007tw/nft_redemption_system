@@ -91,7 +91,7 @@ export default function CustomArchitectureSection() {
     } catch (err: any) {
       setSubmitResult({
         type: 'err',
-        text: `❌ 提交失敗：${err.message || '請直接來信 xyz007tw@gmail.com 或加 LINE/微信 (ID: xyz007tw)'}`
+        text: `❌ 提交失敗：${err.message || '請直接來信 xyz007tw@gmail.com 或加 LINE/微信 (ID: ceo1314home)'}`
       });
     } finally {
       setSubmitting(false);
@@ -884,13 +884,13 @@ export default function CustomArchitectureSection() {
               <div className="text-[11px] text-slate-400 mt-1 uppercase font-bold">
                 {isJa ? '公式 LINE ID' : isZhCN ? '官方 LINE ID' : isZhTW ? '官方 LINE ID' : 'Official LINE ID'}
               </div>
-              <div className="text-base font-extrabold text-sky-300 my-1">xyz007tw</div>
+              <div className="text-base font-extrabold text-sky-300 my-1">ceo1314home</div>
             </div>
             <a
-              href="https://line.me/ti/p/~xyz007tw"
+              href="https://line.me/ti/p/~ceo1314home"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => handleCopyId('xyz007tw', 'LINE')}
+              onClick={() => handleCopyId('ceo1314home', 'LINE')}
               className="mt-2 w-full py-2 px-3 rounded-lg bg-[#06c755] hover:bg-[#05a847] text-white text-xs font-bold transition-all text-center"
             >
               {isJa ? '📲 LINEで友達追加' : isZhCN ? '📲 加 LINE 好友' : isZhTW ? '📲 加 LINE 好友' : '📲 Add LINE Friend'}
@@ -904,11 +904,11 @@ export default function CustomArchitectureSection() {
               <div className="text-[11px] text-slate-400 mt-1 uppercase font-bold">
                 {isJa ? '公式 WeChat ID' : isZhCN ? '官方 微信 ID' : isZhTW ? '官方 微信 ID' : 'Official WeChat ID'}
               </div>
-              <div className="text-base font-extrabold text-sky-300 my-1">xyz007tw</div>
+              <div className="text-base font-extrabold text-sky-300 my-1">ceo1314home</div>
             </div>
             <button
               type="button"
-              onClick={() => handleCopyId('xyz007tw', 'WeChat / 微信')}
+              onClick={() => handleCopyId('ceo1314home', 'WeChat / 微信')}
               className="mt-2 w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all cursor-pointer text-center"
             >
               {isJa ? '📋 WeChat IDをコピー' : isZhCN ? '📋 复制微信 ID' : isZhTW ? '📋 複製微信 ID' : '📋 Copy WeChat ID'}

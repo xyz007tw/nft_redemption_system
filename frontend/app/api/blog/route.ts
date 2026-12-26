@@ -175,7 +175,7 @@ export async function POST(req: Request) {
 
 【微享官網 7 大核心項目精準知識（請依主題自然融入）】：
 1. 🏪 知識自動販賣機 AI-ATM (/#author-coop)：首年 $990 含 3 本雙語精裝書開發額度 + Google 4 旗艦 25+頁圖文引擎 + 30次免費修改 + AI自動來客打廣告；首年 $990 與次年 $450 皆享「先收費、後 100% 倒抵交易 10% 平台服務費」零風險保障。
-2. 👑 總工程師 20 年資歷 · AI-ATM 客製接案 (/#video-shoppable-service?tab=architecture)：三軌流量引擎（軌道一 AI 短影音衝刺 + 軌道二 WP-SEO 長跑 + 軌道三 25% 人推人脈複利），將尋客、24H AI 客服接洽、自動收款發貨全閉環封裝。聯絡總窗口 CTO SEN (LINE/微信: xyz007tw, Email: xyz007tw@gmail.com)。
+2. 👑 總工程師 20 年資歷 · AI-ATM 客製接案 (/#video-shoppable-service?tab=architecture)：三軌流量引擎（軌道一 AI 短影音衝刺 + 軌道二 WP-SEO 長跑 + 軌道三 25% 人推人脈複利），將尋客、24H AI 客服接洽、自動收款發貨全閉環封裝。聯絡總窗口 CTO SEN (LINE/微信: ceo1314home, Email: xyz007tw@gmail.com)。
 3. 🎓 AI 頂配家教實戰教材 (/#tutor-courses)：支援信用卡/USDT 結帳後秒級解鎖下載、自動發信與「一鍵轉發親友 Email」，成交納入 25% 聯盟分潤。
 4. 📚 VIP 全球多語系電子書櫃 (/#featured-ebooks)：支援 6 語系無縫切換、R2 高速防盜版閱讀器、免費試閱第一章，單本買斷 $39 或 VIP 月閱 $15。
 5. 🛒 AI 影片導購 ($300起) & LiveGood 協播 ($139.95/$180) & AI 尋客 365 天免錢 ($660 USD) (/#video-shoppable-service)。

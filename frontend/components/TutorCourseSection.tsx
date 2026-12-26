@@ -683,8 +683,8 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                 </p>
                 <p className="text-gray-300">
                   {isChinese
-                    ? `AI 頂配教材 SKU #${selectedCourse.id} 正待 Polygon 鏈上批次啟動；如需立即自動開通與接收 4 語系下載包，請直接使用上方「PayUni 刷卡」或「PayPal」秒級結帳。若需以 USDT 轉帳購買，請聯繫總工程師 CTO SEN（LINE / 微信：xyz007tw）人工即時開通。`
-                    : `AI Master Material SKU #${selectedCourse.id} is pending on-chain Polygon batch activation. Use PayUni or PayPal above for instant auto-unlock & download links, or contact CTO SEN (LINE/WeChat: xyz007tw) for direct USDT fulfillment.`}
+                    ? `AI 頂配教材 SKU #${selectedCourse.id} 正待 Polygon 鏈上批次啟動；如需立即自動開通與接收 4 語系下載包，請直接使用上方「PayUni 刷卡」或「PayPal」秒級結帳。若需以 USDT 轉帳購買，請聯繫總工程師 CTO SEN（LINE / 微信：ceo1314home）人工即時開通。`
+                    : `AI Master Material SKU #${selectedCourse.id} is pending on-chain Polygon batch activation. Use PayUni or PayPal above for instant auto-unlock & download links, or contact CTO SEN (LINE/WeChat: ceo1314home) for direct USDT fulfillment.`}
                 </p>
               </div>
             </div>
