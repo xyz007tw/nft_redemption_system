@@ -148,6 +148,13 @@ export default function Home() {
                 </a>
               )
             )}
+            <a
+              href="/social-studio"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-500/20 to-emerald-500/20 hover:from-sky-500/35 hover:to-emerald-500/35 border border-sky-400/50 text-sky-300 hover:text-white text-sm font-black shadow-[0_0_18px_rgba(56,189,248,0.25)] transition-all whitespace-nowrap"
+            >
+              <span>📱</span>
+              <span>{isChinese ? 'AI發文免錢' : 'Free AI Social'}</span>
+            </a>
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -288,7 +295,7 @@ export default function Home() {
             { num: '$6 起', label: isChinese ? '無痛破冰單門買斷' : 'Starter From $6' },
             { num: '10 門課', label: isChinese ? '49 講＋4 語系 PDF' : '49 Lessons + 4-Lang PDFs' },
             { num: '3 秒', label: isChinese ? '付款自動開通雲教室' : 'Instant Classroom Unlock' },
-            { num: '3 大 SaaS', label: isChinese ? '出版・廣告・同盟引擎' : '3 Ready SaaS Engines' },
+            { num: '4 大 SaaS', label: isChinese ? '出版・廣告・同盟・社群' : '4 Ready SaaS Engines' },
           ].map((stat) => (
             <div key={stat.label} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="text-xl sm:text-2xl font-black text-emerald-400">{stat.num}</div>
