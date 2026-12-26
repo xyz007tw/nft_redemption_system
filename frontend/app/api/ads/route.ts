@@ -75,15 +75,31 @@ export async function GET(req: Request) {
     const store = await loadAdNetworkStore();
 
     if (mode === 'trial_quota') {
-      const claimedCount = Object.keys(store.trial_claimed_emails || {}).length;
+      const claimedEntries = Object.entries(store.trial_claimed_emails || {});
+      const claimedCount = claimedEntries.length;
       const remaining = Math.max(0, MAX_FREE_TRIAL_SLOTS - claimedCount);
+      const maskEmail = (raw: string) => {
+        const [local = '', domain = ''] = raw.split('@');
+        if (!domain) return '***';
+        const head = local.slice(0, 2);
+        const tail = local.length > 3 ? local.slice(-1) : '';
+        return `${head}***${tail}@${domain}`;
+      };
+      const recentClaimers = claimedEntries
+        .sort((a, b) => String(b[1] || '').localeCompare(String(a[1] || '')))
+        .slice(0, 20)
+        .map(([em, at]) => ({
+          masked_user: maskEmail(em),
+          claimed_at: at,
+        }));
       return NextResponse.json(
         {
           success: true,
           max_slots: MAX_FREE_TRIAL_SLOTS,
           claimed_count: claimedCount,
           remaining_slots: remaining,
-          paused: claimedCount >= MAX_FREE_TRIAL_SLOTS
+          paused: claimedCount >= MAX_FREE_TRIAL_SLOTS,
+          recent_claimers: recentClaimers,
         },
         { headers: CORS_HEADERS }
       );

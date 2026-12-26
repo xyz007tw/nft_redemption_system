@@ -5,11 +5,10 @@ import Link from 'next/link';
 
 export default function FreeTrialAdBox({ isChinese }: { isChinese: boolean }) {
   const [quota, setQuota] = useState<{
-    max_slots: number;
-    claimed_count: number;
-    remaining_slots: number;
     paused: boolean;
+    recent_claimers: { masked_user: string; claimed_at: string }[];
   } | null>(null);
+  const [tickerIdx, setTickerIdx] = useState(0);
 
   const [step, setStep] = useState<'email' | 'verify' | 'done'>('email');
   const [email, setEmail] = useState('');
@@ -28,15 +27,22 @@ export default function FreeTrialAdBox({ isChinese }: { isChinese: boolean }) {
       .then((d) => {
         if (d.success) {
           setQuota({
-            max_slots: d.max_slots,
-            claimed_count: d.claimed_count,
-            remaining_slots: d.remaining_slots,
-            paused: d.paused,
+            paused: Boolean(d.paused),
+            recent_claimers: Array.isArray(d.recent_claimers) ? d.recent_claimers : [],
           });
         }
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    const list = quota?.recent_claimers || [];
+    if (list.length <= 1) return;
+    const timer = setInterval(() => {
+      setTickerIdx((prev) => (prev + 1) % list.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [quota?.recent_claimers?.length]);
 
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,18 +123,26 @@ export default function FreeTrialAdBox({ isChinese }: { isChinese: boolean }) {
               : 'No credit card required—auto-stops after 3 days! Free trials rotate in the bottom 20% slot (5s text card); upgrade to $15/mo anytime for 100% mid-article placement, 12–20s exposure & banner image!'}
           </p>
         </div>
-        {quota && (
-          <div className="shrink-0 rounded-2xl bg-black/50 border border-emerald-400/30 px-4 py-3 text-center min-w-[165px]">
-            <div className="text-[11px] text-gray-400 font-bold">
-              {isChinese ? '限量 10,000 名剩餘名額' : 'Remaining Free Slots'}
+        {quota && quota.recent_claimers.length > 0 ? (
+          <div className="shrink-0 rounded-2xl bg-black/50 border border-emerald-400/35 px-4 py-3 text-left min-w-[210px] max-w-[260px]">
+            <div className="flex items-center gap-1.5 text-[11px] text-emerald-300 font-bold mb-1">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              {isChinese ? '即時試播領用動態' : 'Live Trial Activity'}
             </div>
-            <div className="text-2xl font-black text-emerald-400 mt-0.5">
-              {quota.remaining_slots.toLocaleString()}
+            <div className="text-xs font-mono font-bold text-white truncate">
+              {quota.recent_claimers[tickerIdx % quota.recent_claimers.length]?.masked_user}
             </div>
-            <div className="text-[10px] text-gray-400">
-              {isChinese
-                ? `已領用 ${quota.claimed_count.toLocaleString()} / ${quota.max_slots.toLocaleString()}`
-                : `${quota.claimed_count.toLocaleString()} / ${quota.max_slots.toLocaleString()} claimed`}
+            <div className="text-[10px] text-gray-400 mt-0.5">
+              {isChinese ? '✅ 已成功開通 3 天免費試播' : '✅ Activated 3-Day Free Trial'}
+            </div>
+          </div>
+        ) : (
+          <div className="shrink-0 rounded-2xl bg-black/45 border border-emerald-400/25 px-4 py-3 text-center min-w-[180px]">
+            <div className="text-xs font-black text-emerald-300">
+              {isChinese ? '⚡ 32 站群即時上架' : '⚡ Live on 32 WP Sites'}
+            </div>
+            <div className="text-[11px] text-gray-400 mt-1">
+              {isChinese ? '免綁卡・到期自動停播' : 'No Card · Auto-Stops'}
             </div>
           </div>
         )}

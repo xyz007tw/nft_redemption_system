@@ -288,6 +288,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <Link href="/admin" className="block px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
             📊 營運總覽
           </Link>
+          <Link href="/admin/saas" className="block px-4 py-3 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/25 transition-colors font-black">
+            🚀 4大SaaS總控＆單一開通
+          </Link>
           <Link href="/admin/users" className="block px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
             👥 會員與組織樹
           </Link>
