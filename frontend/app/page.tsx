@@ -264,7 +264,7 @@ export default function Home() {
             href="#pricing"
             className="px-9 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-lg shadow-[0_0_35px_rgba(16,185,129,0.45)] transition-all transform hover:scale-105"
           >
-            {isChinese ? '🎓 立即選購 AI 頂配教材（$6–$19 / $198 / $600） →' : '🎓 Explore AI Master Courses ($6–$19 / $198 / $600) →'}
+            {isChinese ? '🎓 立即選購 AI 頂配教材（$6–$19 破冰體驗） →' : '🎓 Explore AI Master Courses (From $6–$19) →'}
           </a>
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
             <a
@@ -774,7 +774,7 @@ export default function Home() {
           <div>
             <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '🎓 AI 頂配教材與學習' : '🎓 Courses & Classroom'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li><a href="#pricing" className="hover:text-emerald-300">{isChinese ? '方案定價（$6–$19 / $198 / $600）' : 'Pricing ($6–$19 / $198 / $600)'}</a></li>
+              <li><a href="#pricing" className="hover:text-emerald-300">{isChinese ? '方案定價（$6–$19 起無痛體驗）' : 'Pricing (Starter From $6–$19)'}</a></li>
               <li><a href="#tutor-courses" className="hover:text-emerald-300">{isChinese ? '10 門 AI 實戰課程選課區' : 'All 10 Practical AI Courses'}</a></li>
               <li><a href="https://vip.5208.uk/courses/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">{isChinese ? '免費 AI 雲教室（第 1 講試讀）↗' : 'Free AI Cloud Classroom (Ch.1) ↗'}</a></li>
               <li><a href="https://vip.5208.uk/learning-zone/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">{isChinese ? '🧭 AI-ATM 實戰百科中心 ↗' : '🧭 AI-ATM Master Encyclopedia ↗'}</a></li>
