@@ -77,8 +77,8 @@ export default function Home() {
     {
       href: '/social-studio',
       icon: '📱',
-      title: isChinese ? '社群轉發＋R2 短影音系統' : 'Social Auto & R2 Reels SaaS',
-      desc: isChinese ? '前 7 天免費 ➔ 第 8 天自接 Key 永久用・WP 同步＋R2 短影音直發 Reels/Shorts' : 'Free Forever (7-day AI → BYO Key) · WP Sync + R2 24h Reels & YT Shorts',
+      title: isChinese ? '社群轉發＋雲端短影音系統' : 'Social Auto & Cloud Reels SaaS',
+      desc: isChinese ? '前 7 天免費 ➔ 第 8 天自接 Key 永久用・WP 同步＋雲端短影音直發 Reels/Shorts' : 'Free Forever (7-day AI → BYO Key) · WP Sync + Cloud Reels & YT Shorts',
     },
   ];
 
@@ -710,7 +710,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* SaaS 04: 社群轉發小幫手＋R2 短影音暫放區 */}
+          {/* SaaS 04: 社群轉發小幫手＋雲端短影音暫放區 */}
           <div className="rounded-3xl bg-gradient-to-b from-sky-950/50 via-slate-900/90 to-slate-950 border border-sky-400/40 p-7 flex flex-col justify-between hover:border-sky-400/80 transition-all">
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -720,12 +720,12 @@ export default function Home() {
                 <span className="text-2xl">📱</span>
               </div>
               <h3 className="text-xl font-black text-white mb-2">
-                {isChinese ? '社群轉發＋R2 短影音小幫手' : 'Social Auto & R2 Reels SaaS'}
+                {isChinese ? '社群轉發＋雲端短影音小幫手' : 'Social Auto & Cloud Reels SaaS'}
               </h3>
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
                 {isChinese
-                  ? '前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費！付費 $9/月・$95/年解鎖自有 WP 同步與去微享化；$129/年與 $299 多站版內建 R2 短影音暫放區（1 日自動清），直發 FB/IG Reels 與 YT Shorts！'
-                  : 'Free Forever (7-day managed AI → Day 8+ BYO Google Key). Unlock WP sync ($95/yr), R2 24h Reels/Shorts staging ($129/yr), or 5-site Business ($299/yr).'}
+                  ? '前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費！付費 $9/月・$95/年解鎖自有 WP 同步與去微享化；$129/年與 $299 多站版內建雲端極速短影音暫放區（1 日自動清），直發 FB/IG Reels 與 YT Shorts！'
+                  : 'Free Forever (7-day managed AI → Day 8+ BYO Google Key). Unlock WP sync ($95/yr), Cloud 24h Reels/Shorts staging ($129/yr), or 5-site Business ($299/yr).'}
               </p>
             </div>
             <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10 text-xs font-black">
@@ -780,7 +780,7 @@ export default function Home() {
               <li><a href="#author-coop" className="hover:text-pink-300">{isChinese ? '🏪 01｜AI-ATM 電子書自動販賣機' : '🏪 01 | AI-ATM E-Book Vending'}</a></li>
               <li><Link href="/sponsor" className="hover:text-amber-300">{isChinese ? '📢 02｜萬商自助廣告系統 (32➔100站)' : '📢 02 | Global Ad Studio (32→100 WP)'}</Link></li>
               <li><Link href="/alliance" className="hover:text-emerald-300">{isChinese ? '🤝 03｜AI 群伙同盟批量系統' : '🤝 03 | Team AI-Duplication SaaS'}</Link></li>
-              <li><a href="/social-studio" className="hover:text-sky-300">{isChinese ? '📱 04｜社群轉發＋R2 短影音小幫手' : '📱 04 | Social Studio + R2 Reels'}</a></li>
+              <li><a href="/social-studio" className="hover:text-sky-300">{isChinese ? '📱 04｜社群轉發＋雲端短影音小幫手' : '📱 04 | Social Studio + Cloud Reels'}</a></li>
               <li><Link href="/ebook-store" className="hover:text-emerald-300">{isChinese ? '📚 全球名家雙語電子書城' : '📚 Global Bilingual Bookstore'}</Link></li>
             </ul>
           </div>

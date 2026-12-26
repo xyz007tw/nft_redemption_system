@@ -34,10 +34,10 @@ export function resolveSocialPlanFromPkg(pkgId: number, paidUsd: number): {
   bonusAdDays: number;
 } {
   if (pkgId === 304 || paidUsd >= 280) {
-    return { planTier: 'biz_299', planName: '多站商務影音版（5 WP站＋90支R2短影音/月）', bonusAdDays: 30 };
+    return { planTier: 'biz_299', planName: '多站商務影音版（5 WP站＋90支雲端短影音/月）', bonusAdDays: 30 };
   }
   if (pkgId === 303 || paidUsd >= 125) {
-    return { planTier: 'pro_video_annual', planName: '個人影音全能版（圖文＋R2短影音年繳）', bonusAdDays: 30 };
+    return { planTier: 'pro_video_annual', planName: '個人影音全能版（圖文＋雲端短影音年繳）', bonusAdDays: 30 };
   }
   if (pkgId === 302 || paidUsd >= 90) {
     return { planTier: 'pro_annual', planName: '個人專業圖文版（年繳＋贈萬商廣告30天）', bonusAdDays: 30 };

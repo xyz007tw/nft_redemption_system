@@ -51,7 +51,7 @@ export default function UnifiedSaasHub({ email }: { email: string }) {
   const socialPlans = {
     '301': { pkgId: 301, price: 9, label: '個人圖文月繳 ($9 首月優惠)' },
     '302': { pkgId: 302, price: 95, label: '個人圖文年繳 ($95・贈萬商廣告30天)' },
-    '303': { pkgId: 303, price: 129, label: '個人影音全能年繳 ($129・含R2短影音)' },
+    '303': { pkgId: 303, price: 129, label: '個人影音全能年繳 ($129・含雲端短影音)' },
     '304': { pkgId: 304, price: 299, label: '多站商務影音年繳 ($299・5 WP站+90支/月)' },
   } as const;
 
@@ -244,7 +244,7 @@ export default function UnifiedSaasHub({ email }: { email: string }) {
             </div>
             <h3 className="text-lg font-bold text-white">社群轉發小幫手 (/social-studio)</h3>
             <p className="text-xs text-gray-400 mt-1">
-              前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費；付費解鎖自有 WP＋R2 短影音暫放區（1 日自動清）。
+              前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費；付費解鎖自有 WP＋雲端極速短影音暫放區（1 日自動清）。
             </p>
           </div>
 
