@@ -33,21 +33,29 @@ export async function GET(req: Request) {
     ]);
 
     const userRow = userRes?.data || null;
+    const toList = (val: any): any[] =>
+      Array.isArray(val) ? val : val && typeof val === 'object' ? Object.values(val) : [];
 
     // 1. SaaS 1: AI-ATM / Courses / E-Books
     const saas1Unlocked = Boolean(userRow?.has_purchased);
 
     // 2. SaaS 2: Global Ad Network (/ad-studio)
-    const adMember = (adStore?.members || []).find(
-      (m: any) => String(m?.email || '').trim().toLowerCase() === email
-    );
+    const adCandidates = [
+      ...toList((adStore as any)?.advertisers),
+      ...toList((adStore as any)?.members),
+    ];
+    const adMember =
+      (adStore as any)?.advertisers?.[email] ||
+      adCandidates.find((m: any) => String(m?.email || '').trim().toLowerCase() === email);
     const nowMs = Date.now();
-    const adExpMs = adMember?.expiresAt ? new Date(adMember.expiresAt).getTime() : 0;
+    const adExpStr = adMember?.expiresAt || adMember?.expires_at || null;
+    const adExpMs = adExpStr ? new Date(adExpStr).getTime() : 0;
     const adRemainingDays = adExpMs > nowMs ? Math.ceil((adExpMs - nowMs) / (1000 * 60 * 60 * 24)) : 0;
     const saas2Active = Boolean(adMember && adRemainingDays > 0);
 
     // 3. SaaS 3: AI Alliance (/alliance/studio)
-    const allianceMember = (allianceStore?.members || []).find(
+    const allianceList = toList((allianceStore as any)?.members);
+    const allianceMember = allianceList.find(
       (m: any) => String(m?.email || '').trim().toLowerCase() === email
     );
     const saas3Active = Boolean(allianceMember && allianceMember.status !== 'suspended');
@@ -68,9 +76,9 @@ export async function GET(req: Request) {
         },
         saas2_ad_studio: {
           unlocked: saas2Active,
-          tier: adMember?.planTier || null,
+          tier: adMember?.planTier || adMember?.plan_tier || null,
           remainingDays: adRemainingDays,
-          expiresAt: adMember?.expiresAt || null,
+          expiresAt: adExpStr,
           studioUrl: '/ad-studio',
         },
         saas3_alliance: {

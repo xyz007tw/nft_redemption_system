@@ -51,10 +51,13 @@ export async function GET(req: Request) {
         .catch(() => null),
     ]);
 
-    const adTrialUsed = Object.keys(adStore?.trial_claimed_emails || {}).length;
-    const adAdvertisersCount = Object.keys(adStore?.advertisers || {}).length;
-    const allianceMembersCount = Array.isArray(allianceStore?.members) ? allianceStore.members.length : 0;
-    const allianceVouchersCount = Array.isArray(allianceStore?.vouchers) ? allianceStore.vouchers.length : 0;
+    const countItems = (val: any): number =>
+      Array.isArray(val) ? val.length : val && typeof val === 'object' ? Object.keys(val).length : 0;
+
+    const adTrialUsed = countItems(adStore?.trial_claimed_emails);
+    const adAdvertisersCount = countItems(adStore?.advertisers);
+    const allianceMembersCount = countItems(allianceStore?.members);
+    const allianceVouchersCount = countItems(allianceStore?.vouchers);
 
     return NextResponse.json({
       ok: true,
