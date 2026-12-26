@@ -74,6 +74,12 @@ export default function Home() {
       title: isChinese ? 'AI 群伙同盟系統' : 'Team AI-Duplication Hub',
       desc: isChinese ? '批量開 5～50 套・免費 Google API 切換＋15,000 字團隊知識庫工坊' : '5–50 rep funnels · Free Google API switcher + 15k Team Knowledge Base',
     },
+    {
+      href: '/social-studio',
+      icon: '📱',
+      title: isChinese ? '社群轉發＋R2 短影音系統' : 'Social Auto & R2 Reels SaaS',
+      desc: isChinese ? '前 7 天免費 ➔ 第 8 天自接 Key 永久用・WP 同步＋R2 短影音直發 Reels/Shorts' : 'Free Forever (7-day AI → BYO Key) · WP Sync + R2 24h Reels & YT Shorts',
+    },
   ];
 
   const navItems = [
@@ -166,7 +172,7 @@ export default function Home() {
         {mobileNavOpen && (
           <div className="md:hidden w-full bg-[#0a0a0f]/95 backdrop-blur-2xl border-b border-white/10 px-4 py-3 flex flex-col gap-2">
             <div className="text-[11px] font-black uppercase tracking-wider text-emerald-400 px-2 pt-1">
-              🚀 {isChinese ? '三大 AI 變現引擎' : 'AI Revenue Suite'}
+              🚀 {isChinese ? '四大 AI 變現引擎' : '4 AI Revenue Engines'}
             </div>
             {saasSystems.map((sys) => (
               <Link
@@ -213,8 +219,8 @@ export default function Home() {
           <span>✦</span>
           <span>
             {isChinese
-              ? '20 年首席架構師親授 · 2026–2027 AI-ATM 實戰頂配教材 × 三大變現 SaaS'
-              : '20-Year Chief Architect · 2026–2027 AI-ATM Master Courses × 3 Revenue SaaS Engines'}
+              ? '20 年首席架構師親授 · 2026–2027 AI-ATM 實戰頂配教材 × 四大變現 SaaS'
+              : '20-Year Chief Architect · 2026–2027 AI-ATM Master Courses × 4 Revenue SaaS Engines'}
           </span>
         </div>
 
@@ -749,8 +755,8 @@ export default function Home() {
             </div>
             <p className="text-xs text-gray-400 leading-relaxed mb-3">
               {isChinese
-                ? 'AI 頂配實戰教材 × 三大自動化變現 SaaS 引擎，支援 PayPal 全球刷卡與 USDT 即時交付，一次買斷拒絕月費陷阱。'
-                : 'AI Master Courses × 3 Automated Monetization SaaS Engines. Instant PayPal & USDT delivery with transparent one-time pricing.'}
+                ? 'AI 頂配實戰教材 × 四大自動化變現 SaaS 引擎，單一總後台統一歸戶、各自獨立開通，支援 PayPal 全球刷卡與 USDT 即時交付。'
+                : 'AI Master Courses × 4 Automated Monetization SaaS Engines. Unified /dashboard hub with instant PayPal & USDT activation.'}
             </p>
             <div className="text-[11px] text-gray-500 space-y-1">
               <div>CTO SEN · xyz007tw@gmail.com</div>
