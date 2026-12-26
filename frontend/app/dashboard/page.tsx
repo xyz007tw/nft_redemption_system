@@ -7,6 +7,7 @@ import { createClient } from '@supabase/supabase-js';
 import { useLanguage } from '@/lib/LanguageContext';
 import { toDownloadLinkItems } from '@/lib/vipLinks';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import UnifiedSaasHub from '@/components/UnifiedSaasHub';
 import Link from 'next/link';
 
 // 初始化 Supabase 客戶端
@@ -422,6 +423,9 @@ export default function Dashboard() {
           </div>
         </div>
         
+        {/* 統一 4 大 AI SaaS 雲端工作台（單一帳號歸戶，各套獨立開通與付費） */}
+        <UnifiedSaasHub email={effectiveUserEmail || activeEmail || ''} />
+
         {/* 財務數據區塊 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div className="bg-gray-800 p-8 rounded-2xl border border-gray-700 shadow-lg">

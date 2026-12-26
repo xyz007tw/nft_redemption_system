@@ -574,8 +574,8 @@ export default function Home() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-black tracking-wide mb-4">
             {isChinese
-              ? '🚀 三大 AI SaaS 商業引擎總覽 · 2026–2027 全自動快速變現矩陣'
-              : '🚀 3 AI SAAS REVENUE ENGINES · 2026–2027 AUTOMATED MONETIZATION SUITE'}
+              ? '🚀 四大 AI SaaS 商業引擎總覽 · 2026–2027 全自動快速變現矩陣'
+              : '🚀 4 AI SAAS REVENUE ENGINES · 2026–2027 AUTOMATED MONETIZATION SUITE'}
           </span>
           <h2 className="text-3xl sm:text-4xl font-black mb-3 leading-tight">
             {isChinese
@@ -584,12 +584,12 @@ export default function Home() {
           </h2>
           <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
             {isChinese
-              ? '全系列皆採正規商業 SaaS 授權、支援 PayPal 與 USDT 即時開通、拒絕月費陷阱，並完整串聯全站 25% 聯盟分潤飛輪！'
-              : 'All 3 SaaS engines support instant PayPal & USDT activation with zero forced monthly traps and 25% partner commission eligibility.'}
+              ? '全系列皆採正規商業 SaaS 授權、單一帳號統一歸戶於會員總後台 (/dashboard)，各自獨立開通與付費，完整串聯全站 25% 聯盟分潤飛輪！'
+              : 'All 4 SaaS engines unify under one /dashboard account with independent pay-as-you-unlock activation and 25% partner commission eligibility.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* SaaS 01: AI-ATM 知識自動販賣機 */}
           <div className="rounded-3xl bg-gradient-to-b from-pink-950/40 via-slate-900/90 to-slate-950 border border-pink-400/35 p-7 flex flex-col justify-between hover:border-pink-400/70 transition-all">
             <div>
@@ -703,6 +703,40 @@ export default function Home() {
               </Link>
             </div>
           </div>
+
+          {/* SaaS 04: 社群轉發小幫手＋R2 短影音暫放區 */}
+          <div className="rounded-3xl bg-gradient-to-b from-sky-950/50 via-slate-900/90 to-slate-950 border border-sky-400/40 p-7 flex flex-col justify-between hover:border-sky-400/80 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-black px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40">
+                  {isChinese ? '第四套 SaaS · 站內養粉' : 'SaaS #4 · Social Auto'}
+                </span>
+                <span className="text-2xl">📱</span>
+              </div>
+              <h3 className="text-xl font-black text-white mb-2">
+                {isChinese ? '社群轉發＋R2 短影音小幫手' : 'Social Auto & R2 Reels SaaS'}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                {isChinese
+                  ? '前 7 天本家 AI 免費體驗 ➔ 第 8 天自接免費 Google Key 永久免費！付費 $9/月・$95/年解鎖自有 WP 同步與去微享化；$129/年與 $299 多站版內建 R2 短影音暫放區（1 日自動清），直發 FB/IG Reels 與 YT Shorts！'
+                  : 'Free Forever (7-day managed AI → Day 8+ BYO Google Key). Unlock WP sync ($95/yr), R2 24h Reels/Shorts staging ($129/yr), or 5-site Business ($299/yr).'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10 text-xs font-black">
+              <a
+                href="/social-studio"
+                className="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 transition-colors"
+              >
+                {isChinese ? '免費開通 / 試剪 →' : 'Start Free / Try →'}
+              </a>
+              <Link
+                href="/dashboard"
+                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 transition-colors"
+              >
+                {isChinese ? '統一總後台' : 'Unified Hub'}
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -735,11 +769,12 @@ export default function Home() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '🚀 三大 AI SaaS 系統' : '🚀 3 AI SaaS Engines'}</h4>
+            <h4 className="text-sm font-bold text-white mb-3">{isChinese ? '🚀 四大 AI SaaS 系統' : '🚀 4 AI SaaS Engines'}</h4>
             <ul className="space-y-2 text-xs text-gray-400">
               <li><a href="#author-coop" className="hover:text-pink-300">{isChinese ? '🏪 01｜AI-ATM 電子書自動販賣機' : '🏪 01 | AI-ATM E-Book Vending'}</a></li>
               <li><Link href="/sponsor" className="hover:text-amber-300">{isChinese ? '📢 02｜萬商自助廣告系統 (32➔100站)' : '📢 02 | Global Ad Studio (32→100 WP)'}</Link></li>
               <li><Link href="/alliance" className="hover:text-emerald-300">{isChinese ? '🤝 03｜AI 群伙同盟批量系統' : '🤝 03 | Team AI-Duplication SaaS'}</Link></li>
+              <li><a href="/social-studio" className="hover:text-sky-300">{isChinese ? '📱 04｜社群轉發＋R2 短影音小幫手' : '📱 04 | Social Studio + R2 Reels'}</a></li>
               <li><Link href="/ebook-store" className="hover:text-emerald-300">{isChinese ? '📚 全球名家雙語電子書城' : '📚 Global Bilingual Bookstore'}</Link></li>
             </ul>
           </div>

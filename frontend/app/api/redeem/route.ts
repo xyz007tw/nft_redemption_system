@@ -291,6 +291,43 @@ export async function POST(req: Request) {
         } catch (allianceErr) {
           console.error('[Redeem] Alliance SaaS activation error:', allianceErr);
         }
+      } else if (productType === 'SOCIAL_SAAS' || [301, 302, 303, 304, 305].includes(purchasedPkgId)) {
+        try {
+          const { activateSocialStudioAccount } = await import('@/lib/socialStudio');
+          const socialRes = await activateSocialStudioAccount({
+            email: cleanEmail,
+            pkgId: purchasedPkgId,
+            paidUsd: pkgPrice,
+          });
+          if (socialRes.bonusAdDays > 0) {
+            const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
+            await activateOrExtendSponsorAdAccount({
+              email: cleanEmail,
+              paidAmountUsdt: pkgPrice,
+              walletAddress,
+              explicitDaysToAdd: socialRes.bonusAdDays,
+              explicitPlanTier: 'SPARK_15',
+              idempotencyKey: `SOCIAL_WEB3_AD_${redeemCourseTxnId}`,
+              adminNote: `Web3 社群轉發小幫手年繳搭贈萬商廣告 (${socialRes.planTier}, 贈 ${socialRes.bonusAdDays} 天)`,
+              sendWelcomeEmail: false,
+            });
+          }
+          const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party';
+          emailSubject = `📱 【第四套 SaaS 開通成功】${socialRes.planName} 已啟動！`;
+          emailHtml = `
+            <div style="font-family: sans-serif; max-width: 640px; padding: 24px; border: 1px solid #e5e7eb; border-radius: 16px;">
+              <h2 style="color: #0f172a; margin-top: 0;">🎉 您的「社群轉發小幫手 (/social-studio)」已開通！</h2>
+              <p>您的 USDT 付款（$${pkgPrice} USDT）已確認收訖，已為 <strong>${cleanEmail}</strong> 開通 <strong>${socialRes.planName}</strong>：</p>
+              <div style="background: #f8fafc; padding: 18px; border-radius: 12px; margin: 18px 0; border: 1px solid #cbd5e1;">
+                <p style="margin: 6px 0;"><strong>🚀 進入工作台：</strong><a href="${siteUrl}/social-studio">${siteUrl}/social-studio</a></p>
+                <p style="margin: 6px 0;"><strong>🆔 Tenant ID：</strong><code>${socialRes.tenantId || '請於會員中心查看'}</code></p>
+                <p style="margin: 6px 0;"><strong>📢 年繳加贈萬商廣告：</strong>${socialRes.bonusAdDays > 0 ? `✅ 已加贈 ${socialRes.bonusAdDays} 天` : '月繳方案不含加贈'}</p>
+              </div>
+            </div>
+          `;
+        } catch (socialErr) {
+          console.error('[Redeem] Social Studio SaaS activation error:', socialErr);
+        }
       } else if (productType === 'SPONSOR') {
         try {
           const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
