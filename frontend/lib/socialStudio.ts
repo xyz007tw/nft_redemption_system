@@ -1,9 +1,23 @@
 // lib/socialStudio.ts
 // Unified helper connecting nft1314.party (PayPal IPN / USDT Redeem / /dashboard Hub)
 // to the 4th SaaS (WeiXiang Social Studio running on Hetzner: https://5208.uk/social-studio).
+import crypto from 'crypto';
 
 const SOCIAL_STUDIO_API_BASE =
   (process.env.SOCIAL_STUDIO_API_BASE || 'https://5208.uk/social-studio').replace(/\/+$/, '');
+
+function resolveWebhookSecret(): string {
+  const explicit = (process.env.SOCIAL_STUDIO_WEBHOOK_SECRET || '').trim();
+  if (explicit) return explicit;
+  const supaKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (supaKey && !supaKey.startsWith('placeholder')) {
+    return crypto
+      .createHmac('sha256', supaKey)
+      .update('wx-social-studio-billing-v2')
+      .digest('hex');
+  }
+  return '';
+}
 
 export interface SocialStudioActivationResult {
   ok: boolean;
@@ -40,7 +54,7 @@ export async function activateSocialStudioAccount(params: {
   paidUsd: number;
 }): Promise<SocialStudioActivationResult> {
   const { planTier, planName, bonusAdDays } = resolveSocialPlanFromPkg(params.pkgId, params.paidUsd);
-  const webhookSecret = process.env.SOCIAL_STUDIO_WEBHOOK_SECRET || '';
+  const webhookSecret = resolveWebhookSecret();
 
   try {
     const resp = await fetch(`${SOCIAL_STUDIO_API_BASE}/api/billing/activate`, {
