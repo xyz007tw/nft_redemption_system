@@ -112,11 +112,14 @@ export function hasPurchasedEBookInStore(
 }
 
 /**
- * 查驗指定 Email 是否曾購買 AI 頂配教材 $198 終身旗艦合輯 (Pkg 100) 或 $600+ 眾籌/累積消費方案，若已購則自動賦予全套新書解鎖資格
+ * 查詢指定 Email 的合輯解鎖層級：
+ * - 'VIP_600': 累積消費/眾籌 >= $600（可解鎖全套含第 11 本以後名家電子書）
+ * - 'VIP_198': 購買 AI 頂配教材 $198 (Pkg 100)（僅限解鎖前 10 套名家電子書）
+ * - 'NONE': 無合輯資格
  */
-export async function hasVip198BundleEntitlement(readerEmail: string): Promise<boolean> {
+export async function getVipBundleTier(readerEmail: string): Promise<'NONE' | 'VIP_198' | 'VIP_600'> {
   const cleanEmail = (readerEmail || '').toLowerCase().trim();
-  if (!cleanEmail || !cleanEmail.includes('@')) return false;
+  if (!cleanEmail || !cleanEmail.includes('@')) return 'NONE';
   try {
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',
@@ -127,15 +130,29 @@ export async function hasVip198BundleEntitlement(readerEmail: string): Promise<b
       .select('last_purchased_package, has_purchased, total_sales')
       .ilike('email', cleanEmail)
       .limit(5);
-    if (error || !Array.isArray(data)) return false;
-    return data.some(
-      (row: any) =>
-        (String(row?.last_purchased_package || '').trim() === '100' && row?.has_purchased !== false) ||
-        Number(row?.total_sales || 0) >= 600
-    );
+    if (error || !Array.isArray(data)) return 'NONE';
+    if (data.some((row: any) => Number(row?.total_sales || 0) >= 600)) {
+      return 'VIP_600';
+    }
+    if (
+      data.some(
+        (row: any) =>
+          String(row?.last_purchased_package || '').trim() === '100' && row?.has_purchased !== false
+      )
+    ) {
+      return 'VIP_198';
+    }
+    return 'NONE';
   } catch {
-    return false;
+    return 'NONE';
   }
+}
+
+/**
+ * 向下相容：查驗指定 Email 是否具備 $198 或 $600+ 合輯資格
+ */
+export async function hasVip198BundleEntitlement(readerEmail: string): Promise<boolean> {
+  return (await getVipBundleTier(readerEmail)) !== 'NONE';
 }
 
 /**

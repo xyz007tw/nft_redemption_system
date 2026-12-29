@@ -3,11 +3,11 @@ import { generateStandaloneEBookHTML, type EBookExportLangMode } from '@/lib/ebo
 import { verifyAdminRequest } from '@/lib/adminAuth';
 import {
   hasPurchasedEBookInStore,
-  hasVip198BundleEntitlement,
+  getVipBundleTier,
   loadEBookCloudStore,
   verifyEBookAccess
 } from '@/lib/ebookAuth';
-import { VIP_198_BUNDLED_BOOK_IDS } from '@/lib/ebookSettlement';
+import { VIP_198_BUNDLED_BOOK_IDS, VIP_600_BUNDLED_BOOK_IDS } from '@/lib/ebookSettlement';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,12 +78,12 @@ export async function GET(req: Request) {
   const hasValidSig =
     Boolean(cleanEmail && sig) &&
     (verifyEBookAccess(cleanEmail, book.id, sig) || verifyEBookAccess(cleanEmail, 'ALL_VIP', sig));
-  const hasVip198Access =
-    Boolean(cleanEmail) &&
-    VIP_198_BUNDLED_BOOK_IDS.includes(book.id) &&
-    (await hasVip198BundleEntitlement(cleanEmail));
+  const bundleTier = cleanEmail ? await getVipBundleTier(cleanEmail) : 'NONE';
+  const hasVipBundleAccess =
+    (bundleTier === 'VIP_600' && VIP_600_BUNDLED_BOOK_IDS.includes(book.id)) ||
+    (bundleTier === 'VIP_198' && VIP_198_BUNDLED_BOOK_IDS.includes(book.id));
   const hasDbPurchase =
-    (Boolean(cleanEmail) && hasPurchasedEBookInStore(store, cleanEmail, book.id)) || hasVip198Access;
+    (Boolean(cleanEmail) && hasPurchasedEBookInStore(store, cleanEmail, book.id)) || hasVipBundleAccess;
 
   if (!isAdmin && book.status !== 'APPROVED_PUBLISHED') {
     return new NextResponse(renderPaywallHtml(book.title_zh || book.id, book.id, '本書尚在審核或未公開上架。'), {

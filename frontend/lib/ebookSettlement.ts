@@ -10,8 +10,16 @@ import { AGY_CLOSER_EBOOK } from '@/lib/ebookCatalog/agyCloserBook';
 import { AGY_STICKER_EBOOK } from '@/lib/ebookCatalog/agyStickerBook';
 import { AGY_EXCEL_EBOOK } from '@/lib/ebookCatalog/agyExcelBook';
 import { AGY_NOTION_CANVA_EBOOK } from '@/lib/ebookCatalog/agyNotionCanvaBook';
+import { AGY_FINANCE_EBOOK } from '@/lib/ebookCatalog/agyFinanceBook';
+import { AGY_ECOM_PL_EBOOK } from '@/lib/ebookCatalog/agyEcomPlBook';
+import { AGY_HR_PAYROLL_EBOOK } from '@/lib/ebookCatalog/agyHrPayrollBook';
+import { AGY_FREELANCE_CRM_EBOOK } from '@/lib/ebookCatalog/agyFreelanceCrmBook';
+import { AGY_AI_SHEETS_EBOOK } from '@/lib/ebookCatalog/agyAiSheetsBook';
 
+// 🔒 $198 頂配教材合輯上限 strictly 10 套名家電子書
 export const VIP_198_BUNDLED_BOOK_IDS = [
+  AGY_ECOM_PL_EBOOK.id,
+  AGY_FINANCE_EBOOK.id,
   AGY_EXCEL_EBOOK.id,
   AGY_NOTION_CANVA_EBOOK.id,
   AGY_CLOSER_EBOOK.id,
@@ -20,6 +28,18 @@ export const VIP_198_BUNDLED_BOOK_IDS = [
   AGY_MATRIX_EBOOK.id,
   AGY_VIDEO_EBOOK.id,
   AGY_BUFFER_EBOOK.id,
+];
+
+// 👑 滿 10 套後進階專書：$198 不可解鎖，僅限 $600+ 方案自動解鎖
+export const VIP_600_ONLY_BOOK_IDS = [
+  AGY_HR_PAYROLL_EBOOK.id,
+  AGY_FREELANCE_CRM_EBOOK.id,
+  AGY_AI_SHEETS_EBOOK.id,
+];
+
+export const VIP_600_BUNDLED_BOOK_IDS = [
+  ...VIP_198_BUNDLED_BOOK_IDS,
+  ...VIP_600_ONLY_BOOK_IDS,
 ];
 
 const supabase = createClient(
@@ -161,15 +181,17 @@ export async function grantVipBundleEBookAccess(params: {
   const cleanEmail = (params.email || '').trim().toLowerCase();
   if (!cleanEmail || !cleanEmail.includes('@')) return null;
 
+  const isBundle600 = Number(params.priceUsdt) >= 600;
   const isBundle198 = Number(params.pkgId) === 100 || Number(params.priceUsdt) >= 198;
-  if (!isBundle198) return null;
+  if (!isBundle198 && !isBundle600) return null;
 
   try {
     const store = (await loadEBookCloudStore(DEFAULT_EBOOK_STORE)) as EBookCloudStore;
     if (!store.reader_purchases) store.reader_purchases = {};
     if (!store.reader_purchases[cleanEmail]) store.reader_purchases[cleanEmail] = [];
 
-    for (const bid of VIP_198_BUNDLED_BOOK_IDS) {
+    const targetBookIds = isBundle600 ? VIP_600_BUNDLED_BOOK_IDS : VIP_198_BUNDLED_BOOK_IDS;
+    for (const bid of targetBookIds) {
       if (!store.reader_purchases[cleanEmail].includes(bid)) {
         store.reader_purchases[cleanEmail].push(bid);
       }

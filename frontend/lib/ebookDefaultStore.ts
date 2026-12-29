@@ -8,6 +8,11 @@ import { AGY_CLOSER_EBOOK } from '@/lib/ebookCatalog/agyCloserBook';
 import { AGY_STICKER_EBOOK } from '@/lib/ebookCatalog/agyStickerBook';
 import { AGY_EXCEL_EBOOK } from '@/lib/ebookCatalog/agyExcelBook';
 import { AGY_NOTION_CANVA_EBOOK } from '@/lib/ebookCatalog/agyNotionCanvaBook';
+import { AGY_FINANCE_EBOOK } from '@/lib/ebookCatalog/agyFinanceBook';
+import { AGY_ECOM_PL_EBOOK } from '@/lib/ebookCatalog/agyEcomPlBook';
+import { AGY_HR_PAYROLL_EBOOK } from '@/lib/ebookCatalog/agyHrPayrollBook';
+import { AGY_FREELANCE_CRM_EBOOK } from '@/lib/ebookCatalog/agyFreelanceCrmBook';
+import { AGY_AI_SHEETS_EBOOK } from '@/lib/ebookCatalog/agyAiSheetsBook';
 
 export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
   franchisees: {
@@ -28,6 +33,11 @@ export const DEFAULT_EBOOK_STORE: EBookCloudStoreShape = {
     }
   },
   books: [
+    AGY_AI_SHEETS_EBOOK,
+    AGY_FREELANCE_CRM_EBOOK,
+    AGY_HR_PAYROLL_EBOOK,
+    AGY_ECOM_PL_EBOOK,
+    AGY_FINANCE_EBOOK,
     AGY_EXCEL_EBOOK,
     AGY_NOTION_CANVA_EBOOK,
     AGY_CLOSER_EBOOK,
@@ -230,6 +240,17 @@ export function hydrateEBookCloudStore(parsedStore: EBookCloudStoreShape): EBook
   }
   if (!hydratedBooks.some((b) => b.id === AGY_EXCEL_EBOOK.id)) {
     hydratedBooks.unshift(AGY_EXCEL_EBOOK);
+  }
+  for (const extraBook of [
+    AGY_FINANCE_EBOOK,
+    AGY_ECOM_PL_EBOOK,
+    AGY_HR_PAYROLL_EBOOK,
+    AGY_FREELANCE_CRM_EBOOK,
+    AGY_AI_SHEETS_EBOOK,
+  ]) {
+    if (!hydratedBooks.some((b) => b.id === extraBook.id)) {
+      hydratedBooks.unshift(extraBook);
+    }
   }
 
   parsedStore.books = hydratedBooks;
