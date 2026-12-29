@@ -54,10 +54,14 @@ export function buildPostSummary(p: BlogPost): BlogPost {
   };
 }
 
-async function readR2Json<T>(key: string): Promise<T | null> {
+async function readR2Json<T>(key: string, bypassCache = false): Promise<T | null> {
   try {
-    const res = await fetch(`${R2_AIVIDEO_PUBLIC_DOMAIN}/${key}`, {
-      next: { revalidate: 300 },
+    // 僅由上方 RAM 快取 (CACHE_TTL_MS = 5 分鐘) 控管，避免 Next.js Data Cache 凍住舊版 index.json
+    const url = bypassCache
+      ? `${R2_AIVIDEO_PUBLIC_DOMAIN}/${key}?t=${Date.now()}`
+      : `${R2_AIVIDEO_PUBLIC_DOMAIN}/${key}`;
+    const res = await fetch(url, {
+      cache: 'no-store',
     });
     if (!res.ok) return null;
     return (await res.json()) as T;
@@ -115,7 +119,7 @@ export async function loadAllBlogPosts(bypassCache = false): Promise<BlogPost[]>
   }
 
   const [r2Index, supabaseStore] = await Promise.all([
-    readR2Json<{ posts?: BlogPost[] }>(R2_BLOG_INDEX_KEY),
+    readR2Json<{ posts?: BlogPost[] }>(R2_BLOG_INDEX_KEY, bypassCache),
     readSupabaseDelta(),
   ]);
 
@@ -178,7 +182,10 @@ export async function loadBlogPostBySlug(slug: string, bypassCache = false): Pro
   }
 
   // 2. Fetch single post JSON directly from Cloudflare R2 (~60 KB, $0 Supabase egress)
-  const r2Post = await readR2Json<BlogPost>(`${R2_BLOG_POST_PREFIX}/${encodeURIComponent(slug)}.json`);
+  const r2Post = await readR2Json<BlogPost>(
+    `${R2_BLOG_POST_PREFIX}/${encodeURIComponent(slug)}.json`,
+    bypassCache
+  );
   if (r2Post && r2Post.slug) {
     cachedSlugPosts.set(slug, { post: r2Post, cachedAt: Date.now() });
     return r2Post;
