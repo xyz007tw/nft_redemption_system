@@ -4,8 +4,9 @@ export type { VipSignedDownloadLinks, VipDownloadLinkItem } from './vipLinks';
 export { toDownloadLinkItems } from './vipLinks';
 
 export const COURSE_NAMES: Record<number, string> = {
-  100: '🏆 教材 11｜全套 10 門課 VIP 買斷旗艦合輯（含熱銷教材＋贈萬商廣告系統 1 年）',
-  112: '👑 教材 12｜終身全站課程 VIP 通行證（未來所有新課永久免費＋贈萬商廣告系統 3 年）',
+  100: '🏆 教材 11｜全套 10 門核心課 VIP 買斷合輯（85講＋前10套名家書＋贈萬商廣告系統 1 年｜未來調漲至 $248）',
+  111: '🚀 教材 12｜進階持續課 VIP 升級方案（可補差價＋加碼一整套 SaaS 自產書系統，享 $990 等值抵扣額）',
+  112: '👑 教材 13｜終身全站尊榮通行證（未來所有新課＋全套名家書永久免費＋贈萬商廣告系統 3 年）',
   101: '20年首席架構師 · AI-ATM 自動商業變現大師班',
   102: 'SaaS-AVME 3.0 雙引擎 · AI 短影音自動化大師手冊',
   103: 'WordPress 多語系 · 自動化 SEO 站群變現術',
@@ -69,27 +70,39 @@ function escapeHtml(str: string): string {
 export async function autoEnrollVipStudent(email: string, pkgId: number, txnId: string): Promise<EnrollResult> {
   try {
     const numericPkgId = Number(pkgId);
-    const wpPkgId = numericPkgId === 112 ? 100 : numericPkgId;
+    const wpPkgId = (numericPkgId === 111 || numericPkgId === 112) ? 100 : numericPkgId;
     const cleanEmail = email.toLowerCase().trim();
 
-    // Auto-activate bundled Global Ad Studio access for Set 11 ($198 -> 1 Year) & Set 12 ($600 -> 3 Years)
-    if (cleanEmail.includes('@') && (numericPkgId === 100 || numericPkgId === 112)) {
+    // Auto-activate bundled Global Ad Studio access for Set 11 ($198 -> 1 Yr), Set 12 ($398 -> 1 Yr + $990 SaaS), Set 13 ($600 -> 3 Yrs)
+    if (cleanEmail.includes('@') && (numericPkgId === 100 || numericPkgId === 111 || numericPkgId === 112)) {
       try {
         const { activateOrExtendSponsorAdAccount } = await import('@/lib/adNetwork');
         const isLifetimePass = numericPkgId === 112;
         await activateOrExtendSponsorAdAccount({
           email: cleanEmail,
-          paidAmountUsdt: isLifetimePass ? 600 : 198,
+          paidAmountUsdt: isLifetimePass ? 600 : numericPkgId === 111 ? 398 : 198,
           explicitDaysToAdd: isLifetimePass ? 1095 : 365,
           explicitPlanTier: isLifetimePass ? 'GOLD_888' : 'RESIDENT_120',
           idempotencyKey: `VIP_COURSE_${numericPkgId}_${txnId}`,
           adminNote: isLifetimePass
-            ? `教材 12 終身通行證 ($600) 加贈萬商廣告系統 3 年 (1,095天)`
+            ? `教材 13 終身通行證 ($600) 加贈萬商廣告系統 3 年 (1,095天)`
+            : numericPkgId === 111
+            ? `教材 12 進階持續課升級方案 ($398) 加贈萬商廣告系統 1 年 + SaaS 自產書系統 ($990 等值抵扣額)`
             : `教材 11 全套合輯 ($198) 加贈萬商廣告系統 1 年 (365天)`,
           sendWelcomeEmail: true
         });
       } catch (adBonusErr) {
         console.error('[VIP Auto-Enroll] Bonus Ad Studio activation error:', adBonusErr);
+      }
+
+      // 🎁 $398 (Pkg 111) 自動開通一整套電子書 SaaS 自產書系統，享 $990 等值服務費抵扣額
+      if (numericPkgId === 111) {
+        try {
+          const { grantSaas990CreditForVip398 } = await import('@/lib/ebookSettlement');
+          await grantSaas990CreditForVip398(cleanEmail);
+        } catch (saasErr) {
+          console.error('[VIP Auto-Enroll] $398 SaaS $990 credit provisioning error:', saasErr);
+        }
       }
     }
 

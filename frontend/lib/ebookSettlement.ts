@@ -230,3 +230,56 @@ export async function grantVipBundleEBookAccess(params: {
     return null;
   }
 }
+
+/**
+ * 🎁 $398 (Pkg 111) 加碼自動開通一整套電子書 SaaS 自產書系統，享有 $990 等值 10% 平台服務費抵扣額
+ */
+export async function grantSaas990CreditForVip398(email: string): Promise<boolean> {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  if (!cleanEmail || !cleanEmail.includes('@')) return false;
+  try {
+    const store = (await loadEBookCloudStore(DEFAULT_EBOOK_STORE)) as EBookCloudStore;
+    if (!store.franchisees) store.franchisees = {};
+    const existing = store.franchisees[cleanEmail];
+    const expiresAt = new Date(Date.now() + 365 * 86400 * 1000).toISOString();
+    if (existing) {
+      existing.plan_status = 'ACTIVE_YEAR_1';
+      existing.book_quota_total = Math.max(Number(existing.book_quota_total || 0), 3);
+      existing.fee_credit_balance = Math.max(Number(existing.fee_credit_balance || 0), 990);
+      existing.ai_traffic_enabled = true;
+      existing.expires_at = expiresAt;
+    } else {
+      store.franchisees[cleanEmail] = {
+        wallet_address: cleanEmail,
+        email: cleanEmail,
+        plan_status: 'ACTIVE_YEAR_1',
+        agreed_terms_at: new Date().toISOString(),
+        book_quota_total: 3,
+        book_created_count: 0,
+        fee_credit_balance: 990,
+        total_sales_usdt: 0,
+        ai_traffic_enabled: true,
+        expires_at: expiresAt
+      };
+    }
+
+    const payload = STORE_PREFIX + JSON.stringify(store);
+    await supabase.from('packages').upsert(
+      {
+        id: STORE_PKG_ID,
+        name_zh: '__SYSTEM_EBOOK_STORE__',
+        name_en: '__SYSTEM_EBOOK_STORE__',
+        amount: 1,
+        price: 990,
+        discount_text: 'SYSTEM_STORE',
+        roi_text: payload,
+        is_active: false
+      },
+      { onConflict: 'id' }
+    );
+    return true;
+  } catch (err) {
+    console.error('[grantSaas990CreditForVip398] Error:', err);
+    return false;
+  }
+}

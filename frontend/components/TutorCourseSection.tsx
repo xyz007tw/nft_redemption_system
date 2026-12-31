@@ -149,11 +149,27 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 100,
-      name_zh: '🏆 教材 11｜全套 10 門課 VIP 買斷旗艦合輯（含熱銷新書＋贈「萬商廣告系統 1 年」使用權）',
-      name_en: 'VIP 100 | All 10 Courses + Bestselling Book + 1-Year Global Ad Studio Bundle',
+      name_zh: '🏆 教材 11｜全套 10 門核心課 VIP 買斷合輯（49講重磅擴充至85講！＋前10套名家書＋萬商廣告1年）',
+      name_en: 'VIP 100 | All 10 Core Courses (Expanded to 85 Lessons!) + First 10 Master E-Books + 1-Year Ad Studio',
       amount: 1,
       price: 198,
-      discount_text: isChinese ? '👑 現省$173+・含前面10門課＋熱銷教材＋贈萬商廣告1年(365天)・享25%分潤' : '👑 Save $173+ · All 10 Courses + Flagship Book + 1-Year Ad Studio · 25% Affiliate',
+      discount_text: isChinese
+        ? '📢 教案擴充期維持 $198（未來將調漲至 $248）・含 10 門課 85 講＋前 10 套名家書＋萬商廣告 1 年'
+        : '📢 Price Locking at $198 (Increasing to $248 after expansion) · 10 Courses (85 Lessons) + First 10 Books + 1-Yr Ads',
+      product_type: 'DIRECT_COURSE',
+      course_link: 'https://vip.5208.uk/dashboard/',
+      promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
+      promo_html_en: BIGMONEY_PROMO_HTML_EN
+    },
+    {
+      id: 111,
+      name_zh: '🚀 教材 12｜進階持續課 VIP 升級方案（可補差價 $200＋加碼一整套 SaaS 自產書系統，享 $990 等值抵扣額！）',
+      name_en: 'VIP 111 | Continuous Advanced Courses + Full E-Book SaaS Auto-Publisher ($990 Credit Value Included!)',
+      amount: 1,
+      price: 398,
+      discount_text: isChinese
+        ? '🔥 $198 舊生可補差價 $200 升級・加碼贈全套電子書 SaaS 自產書系統（享 $990 等值 10% 服務費抵扣額）＋萬商廣告 1 年'
+        : '🔥 Upgrade from $198 for $200 Diff · Includes Full E-Book SaaS System ($990 Fee Credit Value!) + 1-Yr Ad Studio',
       product_type: 'DIRECT_COURSE',
       course_link: 'https://vip.5208.uk/dashboard/',
       promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
@@ -161,11 +177,13 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 112,
-      name_zh: '👑 教材 12｜終身全站課程 VIP 通行證（未來所有新課永久免費解鎖＋萬商廣告系統 3 年）',
-      name_en: 'VIP 112 | All-Access Lifetime Pass (All Future Courses Free Forever + 3-Year Ad Studio)',
+      name_zh: '👑 教材 13｜終身全站尊榮通行證（全站新課永久免費＋13套全名家電子書自動解鎖＋萬商廣告 3 年）',
+      name_en: 'VIP 112 | All-Access Lifetime Pass (All Future Courses + All 13+ Master E-Books Unlocked + 3-Year Ad Studio)',
       amount: 1,
       price: 600,
-      discount_text: isChinese ? '♾️ 永久免再付費・未來全站新課自動免費解鎖＋贈萬商廣告3年＋直升3%推廣級差' : '♾️ Never Pay Again · All Future Courses Free + 3-Year Ad Studio + Instant 3% Tier',
+      discount_text: isChinese
+        ? '♾️ 永久免再付費・全站新課＋滿10套後全部名家書自動解鎖＋贈萬商廣告3年＋直升3%推廣級差'
+        : '♾️ Never Pay Again · All Future Courses & All 13+ Master Books Free + 3-Year Ad Studio + Instant 3% Tier',
       product_type: 'DIRECT_COURSE',
       course_link: 'https://vip.5208.uk/dashboard/',
       promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
@@ -175,17 +193,27 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
 
   const syncedPriceMap: Record<number, number> = {
     101: 19, 102: 15, 103: 15, 104: 19, 105: 19,
-    106: 19, 107: 6, 108: 12, 109: 9, 110: 19, 100: 198, 112: 600,
+    106: 19, 107: 6, 108: 12, 109: 9, 110: 19, 100: 198, 111: 398, 112: 600,
   };
   const baseCourses = (courses && courses.length > 0 ? courses : fallbackCourses).map((c) => {
     if (c.id === 100) {
       return { ...c, ...fallbackCourses.find((f) => f.id === 100), price: 198 };
     }
+    if (c.id === 111) {
+      return { ...c, ...fallbackCourses.find((f) => f.id === 111), price: 398 };
+    }
+    if (c.id === 112) {
+      return { ...c, ...fallbackCourses.find((f) => f.id === 112), price: 600 };
+    }
     return syncedPriceMap[c.id] !== undefined ? { ...c, price: syncedPriceMap[c.id] } : c;
   });
-  const displayCourses = baseCourses.some((c) => c.id === 112)
-    ? baseCourses
-    : [...baseCourses, fallbackCourses.find((f) => f.id === 112)!];
+  let displayCourses = baseCourses;
+  if (!displayCourses.some((c) => c.id === 111)) {
+    displayCourses = [...displayCourses, fallbackCourses.find((f) => f.id === 111)!];
+  }
+  if (!displayCourses.some((c) => c.id === 112)) {
+    displayCourses = [...displayCourses, fallbackCourses.find((f) => f.id === 112)!];
+  }
   const [selectedCourseId, setSelectedCourseId] = useState<number>(displayCourses[0].id);
   const selectedCourse = displayCourses.find(c => c.id === selectedCourseId) || displayCourses[0];
   const selectedCourseIndex = displayCourses.findIndex(c => c.id === selectedCourse.id);
@@ -621,36 +649,57 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                     {isChinese ? '✓ 計入 25% 推廣業績分潤' : '✓ 25% Affiliate Commission'}
                   </span>
                 </div>
-                {(selectedCourse.id === 100 || Number(selectedCourse.price) >= 198) && (
-                  <div className="mt-3 p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-200 leading-relaxed space-y-1.5">
-                    <span className="font-black text-amber-300 block">
-                      {isChinese
-                        ? '🎁 $198 合輯已合併收錄 Zero-Code 三部曲全套（免費全文解鎖＋贈送萬商廣告系統一年）：'
-                        : '🎁 Full Zero-Code Trilogy Unlocked Free + 1-Year Ad Network Included in $198 Bundle:'}
-                    </span>
+                {(selectedCourse.id === 100 || selectedCourse.id === 111 || selectedCourse.id === 112 || Number(selectedCourse.price) >= 198) && (
+                  <div className="mt-3 p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-200 leading-relaxed space-y-2">
+                    {selectedCourse.id === 100 && (
+                      <>
+                        <span className="font-black text-amber-300 block">
+                          {isChinese
+                            ? '📢 教案擴充調價預告：10 門核心課已由 49 講擴充至 85 講！現行 $198 為限時鎖價，未來將調漲至 $248。'
+                            : '📢 Upcoming Price Notice: 10 core courses expanded from 49 to 85 lessons! Current $198 locks your price before increasing to $248.'}
+                        </span>
+                        <p className="text-amber-100/90">
+                          {isChinese
+                            ? '🎁 含 10 門核心課（85 講終身免費看）＋ 前 10 套官方名家電子書自動解鎖 ＋ 贈萬商廣告系統 1 年！日後想進階學習持續更新課，可直接補差價 $200 升級 $398 方案（加碼再送價值 $990 的 SaaS 自產書系統）。'
+                            : '🎁 Includes 10 Core Courses (85 Lessons) + First 10 Official Master E-Books + 1-Year Ad Network! Upgrade later to $398 by paying the $200 difference (unlocks Full E-Book SaaS with $990 credit).'}
+                        </p>
+                      </>
+                    )}
+                    {selectedCourse.id === 111 && (
+                      <>
+                        <span className="font-black text-emerald-300 block">
+                          {isChinese
+                            ? '🚀 $398 進階持續課升級方案（支援 $198 舊生補差價 $200 升級！）：'
+                            : '🚀 $398 Continuous Advanced Courses Pass ($198 Buyers Upgrade for $200 Diff!):'}
+                        </span>
+                        <p className="text-amber-100/90">
+                          {isChinese
+                            ? '💎 除原有 10 門課（85 講）與後續持續進階課程外，加碼直接升級「一整套電子書 SaaS 自產書系統（享有 $990 等值 10% 平台服務費抵扣額 + 首年 3 本配額 + 官網/雲教室雙站展售）」＋ 萬商廣告系統 1 年！'
+                            : '💎 Includes all 10 Core Courses (85 Lessons), continuous advanced courses, PLUS a Full E-Book SaaS Auto-Publisher Account ($990 equivalent fee-credit balance + 3-book quota + Dual-Site Exhibition) + 1-Year Ad Studio!'}
+                        </p>
+                      </>
+                    )}
+                    {selectedCourse.id === 112 && (
+                      <>
+                        <span className="font-black text-amber-300 block">
+                          {isChinese
+                            ? '👑 $600 終身全站尊榮通行證：全站所有課程永久免費 ＋ 滿 10 套後全部官方名家電子書（現已 13 套）自動解鎖！'
+                            : '👑 $600 All-Access Lifetime Pass: All Future Courses Free Forever + All 13+ Official Master E-Books Auto-Unlocked!'}
+                        </span>
+                        <p className="text-amber-100/90">
+                          {isChinese
+                            ? '♾️ 另加贈萬商廣告系統 3 年（1,095 天）並直升 3% 推廣級差資格（註：客戶端 SaaS 自產書維持獨立販售）。'
+                            : '♾️ Plus 3-Year Global Ad Studio (1,095 days) and Instant 3% Affiliate Tier (Note: third-party franchisee SaaS books remain sold independently).'}
+                        </p>
+                      </>
+                    )}
                     <a
-                      href="/ebook-store?book=ebook-agy-matrix-001"
-                      className="block text-amber-200 hover:text-amber-100 underline font-bold"
+                      href="/ebook-store"
+                      className="inline-block text-cyan-300 hover:text-cyan-200 underline font-bold pt-1"
                     >
                       {isChinese
-                        ? '👑 《不寫程式！一人營運全球 AI 雙軸矩陣》（原價 $69 / 早鳥 $49）免費試閱 ➔'
-                        : '👑 Zero-Code AI Matrix Commander (Ch 1-2 Free Preview) ➔'}
-                    </a>
-                    <a
-                      href="/ebook-store?book=ebook-agy-video-001"
-                      className="block text-pink-300 hover:text-pink-200 underline font-bold"
-                    >
-                      {isChinese
-                        ? '🎬 《不寫程式！用聊天做出 24H 爆款短影音工廠》（原價 $12 / 優惠 $9）免費試閱 ➔'
-                        : '🎬 Zero-Code Viral Video Factory (Ch 1-2 Free Preview) ➔'}
-                    </a>
-                    <a
-                      href="/ebook-store?book=ebook-agy-buffer-001"
-                      className="block text-cyan-300 hover:text-cyan-200 underline font-bold"
-                    >
-                      {isChinese
-                        ? '📖 《不寫一行程式！用對話打造你的 24H AI 自動來客流》（原價 $39 / 優惠 $27）免費試閱 ➔'
-                        : '📖 Zero-Code AI Traffic Engine (Ch 1-2 Free Preview) ➔'}
+                        ? '📚 前往名家電子書城免費試閱第 1~2 章（優惠延長至 2027/01/31）➔'
+                        : '📚 Browse All 13 Official Master E-Books (Free Ch 1-2 Preview · Promo Until 2027/01/31) ➔'}
                     </a>
                   </div>
                 )}

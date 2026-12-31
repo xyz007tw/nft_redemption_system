@@ -78,7 +78,7 @@ export async function POST(req: Request) {
     const maxAllowedUsdt = Math.max(1, Math.ceil(actualPaidTwd / 28)); // 給予匯率寬容上限 (約 1 USDT = 28~33 TWD)
 
     const BUILTIN_PRICES: Record<number, number> = {
-      100: 198, 101: 39, 102: 39, 103: 39, 104: 49, 105: 59,
+      100: 198, 111: 398, 112: 600, 101: 39, 102: 39, 103: 39, 104: 49, 105: 59,
       106: 49, 107: 29, 108: 39, 109: 29, 110: 59,
       9: 39, 25: 39, 30: 39, 35: 49, 40: 59,
       45: 49, 50: 29, 55: 39, 60: 29, 65: 59
