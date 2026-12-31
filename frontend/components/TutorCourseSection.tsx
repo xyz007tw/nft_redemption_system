@@ -698,8 +698,8 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                         </span>
                         <p className="text-amber-100/90">
                           {isChinese
-                            ? '💎 含原 10 門課（85 講）＋ 後續持續進階課程 ＋ 萬商廣告系統 1 年！完成購買後，另享 VIP 專屬特權：僅需再加碼 +$398（合計 $796）即可自動開通原價 $990 的一整套電子書 SaaS 自產書系統（享 $990 等值 10% 平台服務費抵扣額）！'
-                            : '💎 Includes 10 Core Courses (85 Lessons) + Continuous Advanced Courses + 1-Year Ad Studio! Plus exclusive VIP add-on privilege: add just +$398 (total $796) to unlock the full $990 E-Book SaaS Auto-Publisher with $990 fee-credit value!'}
+                            ? '💎 含原 10 門課（85 講）＋ 前 10 套官方名家電子書自動解鎖（與 $198 一致）＋ 後續持續進階課程 ＋ 萬商廣告系統 1 年！完成購買後，另享 VIP 專屬特權：僅需再加碼 +$398（合計 $796）即可自動開通原價 $990 的一整套電子書 SaaS 自產書系統（享 $990 等值 10% 平台服務費抵扣額）！'
+                            : '💎 Includes 10 Core Courses (85 Lessons) + First 10 Official Master E-Books (same as $198) + Continuous Advanced Courses + 1-Year Ad Studio! Plus exclusive VIP add-on privilege: add just +$398 (total $796) to unlock the full $990 E-Book SaaS Auto-Publisher with $990 fee-credit value!'}
                         </p>
                       </>
                     )}

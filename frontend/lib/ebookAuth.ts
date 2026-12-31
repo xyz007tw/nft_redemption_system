@@ -131,14 +131,20 @@ export async function getVipBundleTier(readerEmail: string): Promise<'NONE' | 'V
       .ilike('email', cleanEmail)
       .limit(5);
     if (error || !Array.isArray(data)) return 'NONE';
-    if (data.some((row: any) => Number(row?.total_sales || 0) >= 600)) {
-      return 'VIP_600';
-    }
     if (
       data.some(
         (row: any) =>
-          String(row?.last_purchased_package || '').trim() === '100' && row?.has_purchased !== false
+          (String(row?.last_purchased_package || '').trim() === '112' && row?.has_purchased !== false) ||
+          Number(row?.total_sales || 0) >= 600
       )
+    ) {
+      return 'VIP_600';
+    }
+    if (
+      data.some((row: any) => {
+        const pkg = String(row?.last_purchased_package || '').trim();
+        return (pkg === '100' || pkg === '111') && row?.has_purchased !== false;
+      })
     ) {
       return 'VIP_198';
     }
