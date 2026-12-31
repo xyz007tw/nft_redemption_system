@@ -15,6 +15,8 @@ import { AGY_ECOM_PL_EBOOK } from '@/lib/ebookCatalog/agyEcomPlBook';
 import { AGY_HR_PAYROLL_EBOOK } from '@/lib/ebookCatalog/agyHrPayrollBook';
 import { AGY_FREELANCE_CRM_EBOOK } from '@/lib/ebookCatalog/agyFreelanceCrmBook';
 import { AGY_AI_SHEETS_EBOOK } from '@/lib/ebookCatalog/agyAiSheetsBook';
+import { AGY_PROMPT_PACK_EBOOK } from '@/lib/ebookCatalog/agyPromptPackBook';
+import { AGY_CAREER_COACH_EBOOK } from '@/lib/ebookCatalog/agyCareerCoachBook';
 
 // 🔒 $198 頂配教材合輯上限 strictly 10 套名家電子書
 export const VIP_198_BUNDLED_BOOK_IDS = [
@@ -35,6 +37,8 @@ export const VIP_600_ONLY_BOOK_IDS = [
   AGY_HR_PAYROLL_EBOOK.id,
   AGY_FREELANCE_CRM_EBOOK.id,
   AGY_AI_SHEETS_EBOOK.id,
+  AGY_PROMPT_PACK_EBOOK.id,
+  AGY_CAREER_COACH_EBOOK.id,
 ];
 
 export const VIP_600_BUNDLED_BOOK_IDS = [
