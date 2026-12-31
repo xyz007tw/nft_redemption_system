@@ -163,13 +163,13 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 111,
-      name_zh: '🚀 教材 12｜進階持續課 VIP 升級方案（可補差價 $200＋加碼一整套 SaaS 自產書系統，享 $990 等值抵扣額！）',
-      name_en: 'VIP 111 | Continuous Advanced Courses + Full E-Book SaaS Auto-Publisher ($990 Credit Value Included!)',
+      name_zh: '🚀 教材 12｜進階持續課 VIP 升級方案（$198 舊生補差價 $200｜享 +$398 加購原價 $990 SaaS 自產書系統特權）',
+      name_en: 'VIP 111 | Continuous Advanced Courses Pass ($200 Upgrade from $198 · Unlocks +$398 Add-On for $990 E-Book SaaS)',
       amount: 1,
       price: 398,
       discount_text: isChinese
-        ? '🔥 $198 舊生可補差價 $200 升級・加碼贈全套電子書 SaaS 自產書系統（享 $990 等值 10% 服務費抵扣額）＋萬商廣告 1 年'
-        : '🔥 Upgrade from $198 for $200 Diff · Includes Full E-Book SaaS System ($990 Fee Credit Value!) + 1-Yr Ad Studio',
+        ? '🔥 $198 舊生可補差價 $200 升級・含持續進階課＋萬商廣告 1 年・另享 +$398 加購原價 $990 SaaS 系統特權'
+        : '🔥 $200 Diff Upgrade from $198 · Continuous Advanced Courses + 1-Yr Ads · Unlocks +$398 Add-On for $990 SaaS',
       product_type: 'DIRECT_COURSE',
       course_link: 'https://vip.5208.uk/dashboard/',
       promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
@@ -177,15 +177,43 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
     },
     {
       id: 112,
-      name_zh: '👑 教材 13｜終身全站尊榮通行證（全站新課永久免費＋13套全名家電子書自動解鎖＋萬商廣告 3 年）',
-      name_en: 'VIP 112 | All-Access Lifetime Pass (All Future Courses + All 13+ Master E-Books Unlocked + 3-Year Ad Studio)',
+      name_zh: '👑 教材 13｜終身全站尊榮通行證（全站新課＋13套名家書全解鎖＋萬商廣告 3 年｜享 +$298 加購 $990 SaaS 特權）',
+      name_en: 'VIP 112 | All-Access Lifetime Pass (All Courses + 13+ Master Books + 3-Yr Ads · Unlocks +$298 Add-On for $990 SaaS)',
       amount: 1,
       price: 600,
       discount_text: isChinese
-        ? '♾️ 永久免再付費・全站新課＋滿10套後全部名家書自動解鎖＋贈萬商廣告3年＋直升3%推廣級差'
-        : '♾️ Never Pay Again · All Future Courses & All 13+ Master Books Free + 3-Year Ad Studio + Instant 3% Tier',
+        ? '♾️ 全站新課＋滿10套後全部名家書自動解鎖＋3年廣告＋直升3%級差・獨享尊榮 +$298 加購 $990 SaaS 系統'
+        : '♾️ All Future Courses & 13+ Books Free + 3-Yr Ads + 3% Tier · Exclusive +$298 Add-On for $990 E-Book SaaS',
       product_type: 'DIRECT_COURSE',
       course_link: 'https://vip.5208.uk/dashboard/',
+      promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
+      promo_html_en: BIGMONEY_PROMO_HTML_EN
+    },
+    {
+      id: 113,
+      name_zh: '💎 VIP 加購（限 $398 學員）｜+$398 自動開通原價 $990 電子書 SaaS 自產書系統（享 $990 等值抵扣額）',
+      name_en: 'VIP Add-On ($398 Members) | +$398 Full E-Book SaaS Auto-Publisher ($990 Equivalent Fee-Credit Value)',
+      amount: 1,
+      price: 398,
+      discount_text: isChinese
+        ? '🎁 限已購 $398 進階課學員專屬加購・付款自動注入 $990 10% 服務費倒抵金＋首年 3 本配額＋雙站展售'
+        : '🎁 Exclusive Add-On for $398 Members · Auto-Credits $990 Fee Balance + 3-Book Quota + Dual-Site Exhibition',
+      product_type: 'DIRECT_COURSE',
+      course_link: 'https://nft1314.party/studio',
+      promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
+      promo_html_en: BIGMONEY_PROMO_HTML_EN
+    },
+    {
+      id: 114,
+      name_zh: '👑 尊榮加購（限 $600 通行證學員）｜+$298 自動開通原價 $990 電子書 SaaS 自產書系統（享 $990 等值抵扣額）',
+      name_en: 'Supreme Add-On ($600 Members) | +$298 Full E-Book SaaS Auto-Publisher ($990 Equivalent Fee-Credit Value)',
+      amount: 1,
+      price: 298,
+      discount_text: isChinese
+        ? '🏆 限已購 $600 尊榮通行證學員專屬回饋・比 $398 加購再省 $100・自動注入 $990 10% 服務費倒抵金＋3 本配額'
+        : '🏆 Exclusive $600 Pass Reward · Save Extra $100 · Auto-Credits $990 Fee Balance + 3-Book Quota',
+      product_type: 'DIRECT_COURSE',
+      course_link: 'https://nft1314.party/studio',
       promo_html_zh: BIGMONEY_PROMO_HTML_ZH,
       promo_html_en: BIGMONEY_PROMO_HTML_EN
     }
@@ -193,26 +221,22 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
 
   const syncedPriceMap: Record<number, number> = {
     101: 19, 102: 15, 103: 15, 104: 19, 105: 19,
-    106: 19, 107: 6, 108: 12, 109: 9, 110: 19, 100: 198, 111: 398, 112: 600,
+    106: 19, 107: 6, 108: 12, 109: 9, 110: 19, 100: 198, 111: 398, 112: 600, 113: 398, 114: 298,
   };
   const baseCourses = (courses && courses.length > 0 ? courses : fallbackCourses).map((c) => {
-    if (c.id === 100) {
-      return { ...c, ...fallbackCourses.find((f) => f.id === 100), price: 198 };
-    }
-    if (c.id === 111) {
-      return { ...c, ...fallbackCourses.find((f) => f.id === 111), price: 398 };
-    }
-    if (c.id === 112) {
-      return { ...c, ...fallbackCourses.find((f) => f.id === 112), price: 600 };
-    }
+    if (c.id === 100) return { ...c, ...fallbackCourses.find((f) => f.id === 100), price: 198 };
+    if (c.id === 111) return { ...c, ...fallbackCourses.find((f) => f.id === 111), price: 398 };
+    if (c.id === 112) return { ...c, ...fallbackCourses.find((f) => f.id === 112), price: 600 };
+    if (c.id === 113) return { ...c, ...fallbackCourses.find((f) => f.id === 113), price: 398 };
+    if (c.id === 114) return { ...c, ...fallbackCourses.find((f) => f.id === 114), price: 298 };
     return syncedPriceMap[c.id] !== undefined ? { ...c, price: syncedPriceMap[c.id] } : c;
   });
   let displayCourses = baseCourses;
-  if (!displayCourses.some((c) => c.id === 111)) {
-    displayCourses = [...displayCourses, fallbackCourses.find((f) => f.id === 111)!];
-  }
-  if (!displayCourses.some((c) => c.id === 112)) {
-    displayCourses = [...displayCourses, fallbackCourses.find((f) => f.id === 112)!];
+  for (const extraId of [111, 112, 113, 114]) {
+    if (!displayCourses.some((c) => c.id === extraId)) {
+      const found = fallbackCourses.find((f) => f.id === extraId);
+      if (found) displayCourses = [...displayCourses, found];
+    }
   }
   const [selectedCourseId, setSelectedCourseId] = useState<number>(displayCourses[0].id);
   const selectedCourse = displayCourses.find(c => c.id === selectedCourseId) || displayCourses[0];
@@ -674,8 +698,8 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                         </span>
                         <p className="text-amber-100/90">
                           {isChinese
-                            ? '💎 除原有 10 門課（85 講）與後續持續進階課程外，加碼直接升級「一整套電子書 SaaS 自產書系統（享有 $990 等值 10% 平台服務費抵扣額 + 首年 3 本配額 + 官網/雲教室雙站展售）」＋ 萬商廣告系統 1 年！'
-                            : '💎 Includes all 10 Core Courses (85 Lessons), continuous advanced courses, PLUS a Full E-Book SaaS Auto-Publisher Account ($990 equivalent fee-credit balance + 3-book quota + Dual-Site Exhibition) + 1-Year Ad Studio!'}
+                            ? '💎 含原 10 門課（85 講）＋ 後續持續進階課程 ＋ 萬商廣告系統 1 年！完成購買後，另享 VIP 專屬特權：僅需再加碼 +$398（合計 $796）即可自動開通原價 $990 的一整套電子書 SaaS 自產書系統（享 $990 等值 10% 平台服務費抵扣額）！'
+                            : '💎 Includes 10 Core Courses (85 Lessons) + Continuous Advanced Courses + 1-Year Ad Studio! Plus exclusive VIP add-on privilege: add just +$398 (total $796) to unlock the full $990 E-Book SaaS Auto-Publisher with $990 fee-credit value!'}
                         </p>
                       </>
                     )}
@@ -688,8 +712,24 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                         </span>
                         <p className="text-amber-100/90">
                           {isChinese
-                            ? '♾️ 另加贈萬商廣告系統 3 年（1,095 天）並直升 3% 推廣級差資格（註：客戶端 SaaS 自產書維持獨立販售）。'
-                            : '♾️ Plus 3-Year Global Ad Studio (1,095 days) and Instant 3% Affiliate Tier (Note: third-party franchisee SaaS books remain sold independently).'}
+                            ? '♾️ 加贈萬商廣告系統 3 年（1,095 天）＋ 直升 3% 推廣級差，更獨享「尊榮回饋加購價 +$298（比 $398 再省 $100！）」即可自動開通原價 $990 的一整套電子書 SaaS 自產書系統（享 $990 等值抵扣額）！'
+                            : '♾️ Plus 3-Year Global Ad Studio, Instant 3% Tier, and exclusive Supreme Add-On (+$298, saving an extra $100!) to unlock the full $990 E-Book SaaS Auto-Publisher with $990 fee-credit value!'}
+                        </p>
+                      </>
+                    )}
+                    {(selectedCourse.id === 113 || selectedCourse.id === 114) && (
+                      <>
+                        <span className="font-black text-emerald-300 block">
+                          {isChinese
+                            ? selectedCourse.id === 114
+                              ? '👑 $600 尊榮學員專屬加購（+$298）：付款立即自動開通原價 $990 電子書 SaaS 自產書系統！'
+                              : '💎 $398 進階課學員專屬加購（+$398）：付款立即自動開通原價 $990 電子書 SaaS 自產書系統！'
+                            : '💎 Exclusive VIP Add-On: Instant Activation of Full $990 E-Book SaaS Auto-Publisher!'}
+                        </span>
+                        <p className="text-amber-100/90">
+                          {isChinese
+                            ? '✨ 付款完成後系統自動注入 $990 等值 10% 平台服務費抵扣額 ＋ 首年 3 本配額 ＋ 官網與 AI 雲教室雙站聯合展售權限（不破壞原價 $990 獨立加盟商門檻）。'
+                            : '✨ Auto-credits $990 equivalent 10% platform fee balance + 3-book first-year quota + Dual-Site Exhibition on nft1314.party & vip.5208.uk.'}
                         </p>
                       </>
                     )}

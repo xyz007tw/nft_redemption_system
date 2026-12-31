@@ -4,9 +4,11 @@ export type { VipSignedDownloadLinks, VipDownloadLinkItem } from './vipLinks';
 export { toDownloadLinkItems } from './vipLinks';
 
 export const COURSE_NAMES: Record<number, string> = {
-  100: '🏆 教材 11｜全套 10 門核心課 VIP 買斷合輯（85講＋前10套名家書＋贈萬商廣告系統 1 年｜未來調漲至 $248）',
-  111: '🚀 教材 12｜進階持續課 VIP 升級方案（可補差價＋加碼一整套 SaaS 自產書系統，享 $990 等值抵扣額）',
-  112: '👑 教材 13｜終身全站尊榮通行證（未來所有新課＋全套名家書永久免費＋贈萬商廣告系統 3 年）',
+  100: '🏆 教材 11｜全套 10 門核心課 VIP 買斷合輯（85講＋前10套名家書＋萬商廣告 1 年｜未來調漲至 $248）',
+  111: '🚀 教材 12｜進階持續課 VIP 升級方案（可補差價 $200｜享 +$398 加購原價 $990 SaaS 自產書系統特權）',
+  112: '👑 教材 13｜終身全站尊榮通行證（全站新課＋全套名家書免費＋萬商廣告 3 年｜享 +$298 加購 $990 SaaS 特權）',
+  113: '💎 VIP 加購（限 $398 學員）｜+$398 自動開通原價 $990 電子書 SaaS 自產書系統（享 $990 等值抵扣額）',
+  114: '👑 尊榮加購（限 $600 學員）｜+$298 自動開通原價 $990 電子書 SaaS 自產書系統（享 $990 等值抵扣額）',
   101: '20年首席架構師 · AI-ATM 自動商業變現大師班',
   102: 'SaaS-AVME 3.0 雙引擎 · AI 短影音自動化大師手冊',
   103: 'WordPress 多語系 · 自動化 SEO 站群變現術',
@@ -95,14 +97,14 @@ export async function autoEnrollVipStudent(email: string, pkgId: number, txnId: 
         console.error('[VIP Auto-Enroll] Bonus Ad Studio activation error:', adBonusErr);
       }
 
-      // 🎁 $398 (Pkg 111) 自動開通一整套電子書 SaaS 自產書系統，享 $990 等值服務費抵扣額
-      if (numericPkgId === 111) {
-        try {
-          const { grantSaas990CreditForVip398 } = await import('@/lib/ebookSettlement');
-          await grantSaas990CreditForVip398(cleanEmail);
-        } catch (saasErr) {
-          console.error('[VIP Auto-Enroll] $398 SaaS $990 credit provisioning error:', saasErr);
-        }
+      // 🎁 僅於 VIP 專屬加購 Pkg 113 (+$398) 或 $600 尊榮加購 Pkg 114 (+$298) 付款後，自動開通原價 $990 電子書 SaaS 自產書系統
+    }
+    if (cleanEmail.includes('@') && (numericPkgId === 113 || numericPkgId === 114)) {
+      try {
+        const { grantSaas990CreditForVip398 } = await import('@/lib/ebookSettlement');
+        await grantSaas990CreditForVip398(cleanEmail);
+      } catch (saasErr) {
+        console.error('[VIP Auto-Enroll] SaaS $990 add-on credit provisioning error:', saasErr);
       }
     }
 
