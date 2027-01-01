@@ -525,7 +525,12 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                 <button
                   key={course.id}
                   type="button"
-                  onClick={() => setSelectedCourseId(course.id)}
+                  onClick={() => {
+                    setSelectedCourseId(course.id);
+                    setTimeout(() => {
+                      document.getElementById('tutor-course-preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 60);
+                  }}
                   className={`text-left cursor-pointer rounded-2xl p-5 border transition-all duration-300 flex items-center justify-between gap-4 ${
                     isSelected
                       ? 'bg-gradient-to-r from-emerald-900/80 via-teal-900/70 to-cyan-900/80 border-amber-400 shadow-[0_0_30px_rgba(250,204,21,0.3)] scale-[1.01]'
@@ -567,9 +572,33 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
         </div>
 
         {/* 2. AI頂配教材宣傳文案 HTML 或預設三大核心大綱導覽卡片 */}
-        <div className="mb-12 relative z-10">
+        <div id="tutor-course-preview" className="mb-12 relative z-10 scroll-mt-24">
+          {/* 明確的當前預覽課程提示條：切換任何教材皆立即更新標題與快速操作 */}
+          <div className="mb-4 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900/95 to-cyan-950/90 border border-amber-400/50 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_0_25px_rgba(250,204,21,0.18)]">
+            <div className="min-w-0">
+              <div className="text-[11px] font-black text-amber-300 mb-0.5">
+                {isChinese
+                  ? `👁️ 當前正在預覽：頂配教材 ${String(selectedCourseIndex + 1).padStart(2, '0')}${lessonCountMap[selectedCourse.id] ? `（已擴充至 ${lessonCountMap[selectedCourse.id]} 講）` : ''}`
+                  : `👁️ Now Previewing: Course ${String(selectedCourseIndex + 1).padStart(2, '0')}`}
+              </div>
+              <div className="text-sm sm:text-base font-black text-white truncate">
+                {isChinese ? selectedCourse.name_zh : (selectedCourse.name_en || selectedCourse.name_zh)}
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="text-xl font-black font-mono text-amber-400">${selectedCourse.price}</span>
+              <a
+                href="#course-checkout-box"
+                className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition"
+              >
+                {isChinese ? '💳 直接結帳開通 ↓' : '💳 Checkout ↓'}
+              </a>
+            </div>
+          </div>
+
           {customPromoHtml.trim() ? (
             <div
+              key={`${selectedCourse.id}-${lang}`}
               ref={promoContainerRef}
               className="w-full rounded-2xl overflow-hidden"
               dangerouslySetInnerHTML={{ __html: customPromoHtml }}
