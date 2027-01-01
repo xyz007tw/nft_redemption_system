@@ -385,26 +385,26 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
     <div style="margin-bottom: 36px;">
         <div style="text-align: center; margin-bottom: 20px;">
             <h2 style="font-size: 20px; font-weight: 800; color: #ffffff; margin: 0 0 6px 0;" data-bm="deliver_title">實戰交付物：所見即所得</h2>
-            <p style="color: #94a3b8; font-size: 13px; margin: 0;" data-bm="deliver_subtitle">付款後立即解鎖專屬雲端教材資料夾下載 & 支援電郵轉發，無虛假包裝</p>
+            <p style="color: #94a3b8; font-size: 13px; margin: 0;" data-bm="deliver_subtitle">付款 3 秒自動開通雲教室、4 語系下載包、前 10 套名家書與 1 年萬商廣告，絕無虛假包裝</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
             <div class="glow-card">
-                <div style="color: #f87171; font-weight: 800; font-size: 13px; margin-bottom: 4px;">[PDF 檔案 01]</div>
-                <div style="font-weight: 800; font-size: 14px; color: #ffffff; margin-bottom: 4px;" data-bm="d1_t">PayPal Taiwan 設置教學</div>
-                <div style="color: #94a3b8; font-size: 11px; margin-bottom: 8px;">8 Pages · 4.7 MB</div>
-                <div class="high-contrast-text" style="font-size: 12px;" data-bm="d1_d">避開帳號封控與匯率坑，手把手建立支援全球多幣別的個人商務金流。</div>
+                <div style="color: #34d399; font-weight: 800; font-size: 13px; margin-bottom: 4px;" data-bm="d1_tag">[雲教室＋4 語系下載包 01]</div>
+                <div style="font-weight: 800; font-size: 14px; color: #ffffff; margin-bottom: 4px;" data-bm="d1_t">AI 頂配 10 大實戰課程（85 講）</div>
+                <div style="color: #94a3b8; font-size: 11px; margin-bottom: 8px;" data-bm="d1_m">85 講終身觀看 · 4 語系 PDF / HTML / 源碼 .zip</div>
+                <div class="high-contrast-text" style="font-size: 12px;" data-bm="d1_d">付款 3 秒自動開通 VIP 雲教室終身觀看，並於會員中心一鍵下載繁/簡/英/日 4 語系實戰手冊、互動網頁與實戰源碼資產包。</div>
             </div>
             <div class="glow-card">
-                <div style="color: #f87171; font-weight: 800; font-size: 13px; margin-bottom: 4px;">[PDF 檔案 02]</div>
-                <div style="font-weight: 800; font-size: 14px; color: #ffffff; margin-bottom: 4px;" data-bm="d2_t">區塊鏈資產增值實戰手冊</div>
-                <div style="color: #94a3b8; font-size: 11px; margin-bottom: 8px;">3 Pages · 291 KB</div>
-                <div class="high-contrast-text" style="font-size: 12px;" data-bm="d2_d">總工程師私房低風險穩定幣配置、金流撥轉協議與抗通膨複利策略。</div>
+                <div style="color: #f472b6; font-weight: 800; font-size: 13px; margin-bottom: 4px;" data-bm="d2_tag">[名家書櫃自動解鎖 02]</div>
+                <div style="font-weight: 800; font-size: 14px; color: #ffffff; margin-bottom: 4px;" data-bm="d2_t">前 10 套官方名家雙語電子書</div>
+                <div style="color: #94a3b8; font-size: 11px; margin-bottom: 8px;" data-bm="d2_m">10 套專書永久閱讀 · 支援專屬浮水印 PDF 匯出</div>
+                <div class="high-contrast-text" style="font-size: 12px;" data-bm="d2_d">購買 $198 合輯立即於電子書城自動解鎖前 10 套精裝專書（含 Excel 印鈔機、Notion×Canva、AI 短影音、SEO 站群、LINE 貼圖等）。</div>
             </div>
             <div class="glow-card">
-                <div style="color: #f87171; font-weight: 800; font-size: 13px; margin-bottom: 4px;">[PDF 檔案 03]</div>
-                <div style="font-weight: 800; font-size: 14px; color: #ffffff; margin-bottom: 4px;" data-bm="d3_t">雙引擎系統全解析藍圖</div>
-                <div style="color: #94a3b8; font-size: 11px; margin-bottom: 8px;">17 Pages · 1.2 MB</div>
-                <div class="high-contrast-text" style="font-size: 12px;" data-bm="d3_d">內含全自動化架構避坑指南，系統化拆解全流程部署細節。</div>
+                <div style="color: #fbbf24; font-weight: 800; font-size: 13px; margin-bottom: 4px;" data-bm="d3_tag">[流量引擎同步開通 03]</div>
+                <div style="font-weight: 800; font-size: 14px; color: #ffffff; margin-bottom: 4px;" data-bm="d3_t">萬商廣告系統 1 年權限（365 天）</div>
+                <div style="color: #94a3b8; font-size: 11px; margin-bottom: 8px;" data-bm="d3_m">365 天 3x 權重 · 32 ➔ 100 站群文內輪播</div>
+                <div class="high-contrast-text" style="font-size: 12px;" data-bm="d3_d">系統 0 秒同步開通萬商自助廣告通行證並寄送至信箱，學完馬上把自己的商品、服務或推廣連結推上全球站群 24H 自動曝光。</div>
             </div>
         </div>
     </div>
@@ -586,13 +586,19 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             pipe_s3_t: "複利端：區塊鏈護城河",
             pipe_s3_d: "結合萬商自助廣告系統 1 年全球曝光與 25% 聯盟分潤飛輪，讓系統 24H 幫您自動獲客。",
             deliver_title: "實戰交付物：所見即所得",
-            deliver_subtitle: "付款後立即解鎖專屬雲端教材資料夾下載 & 支援電郵轉發，無虛假包裝",
-            d1_t: "PayPal Taiwan 設置教學",
-            d1_d: "避開帳號封控與匯率坑，手把手建立支援全球多幣別的個人商務金流。",
-            d2_t: "區塊鏈資產增值實戰手冊",
-            d2_d: "總工程師私房低風險穩定幣配置、金流撥轉協議與抗通膨複利策略。",
-            d3_t: "雙引擎系統全解析藍圖",
-            d3_d: "內含全自動化架構避坑指南，系統化拆解全流程部署細節。",
+            deliver_subtitle: "付款 3 秒自動開通雲教室、4 語系下載包、前 10 套名家書與 1 年萬商廣告，絕無虛假包裝",
+            d1_tag: "[雲教室＋4 語系下載包 01]",
+            d1_t: "AI 頂配 10 大實戰課程（85 講）",
+            d1_m: "85 講終身觀看 · 4 語系 PDF / HTML / 源碼 .zip",
+            d1_d: "付款 3 秒自動開通 VIP 雲教室終身觀看，並於會員中心一鍵下載繁/簡/英/日 4 語系實戰手冊、互動網頁與實戰源碼資產包。",
+            d2_tag: "[名家書櫃自動解鎖 02]",
+            d2_t: "前 10 套官方名家雙語電子書",
+            d2_m: "10 套專書永久閱讀 · 支援專屬浮水印 PDF 匯出",
+            d2_d: "購買 $198 合輯立即於電子書城自動解鎖前 10 套精裝專書（含 Excel 印鈔機、Notion×Canva、AI 短影音、SEO 站群、LINE 貼圖等）。",
+            d3_tag: "[流量引擎同步開通 03]",
+            d3_t: "萬商廣告系統 1 年權限（365 天）",
+            d3_m: "365 天 3x 權重 · 32 ➔ 100 站群文內輪播",
+            d3_d: "系統 0 秒同步開通萬商自助廣告通行證並寄送至信箱，學完馬上把自己的商品、服務或推廣連結推上全球站群 24H 自動曝光。",
             faq_title: "常見問題解答 (FAQ)",
             q1: "我沒有深厚程式背景，也能跑得動這套系統嗎？",
             a1: "可以。教材包含專為新手設計的避坑清單，核心管線皆模組化，照手冊設定即可跑通。",
@@ -654,13 +660,19 @@ export const BIGMONEY_PROMO_HTML_ZH = `<!-- === BIGMONEY.AI 旗艦教材宣傳�
             pipe_s3_t: "Compounding: Blockchain Moat",
             pipe_s3_d: "Combined with 1-year Global Ad Studio placement and 25% affiliate commissions for 24/7 compounding growth.",
             deliver_title: "What You'll Get: Tangible Deliverables",
-            deliver_subtitle: "Instant cloud folder unlock & email forwarding after checkout. No vanity metrics.",
-            d1_t: "PayPal Taiwan Business Setup Guide",
-            d1_d: "Avoid account freezing and FX losses. Step-by-step setup for cross-border global payments.",
-            d2_t: "Blockchain Asset Growth Guide",
-            d2_d: "Chief Engineer's private playbook for low-risk stablecoin yields and inflation-hedged assets.",
-            d3_t: "Dual Engine Full Architecture Blueprint",
-            d3_d: "Includes end-to-end architecture troubleshooting and scalable deployment blueprints.",
+            deliver_subtitle: "Instant 3-second unlock for Cloud Classroom (85 lessons), 4-lang downloads, Top 10 Authority E-Books & 1-Yr Global Ad Studio.",
+            d1_tag: "[CLASSROOM + 4-LANG PACK 01]",
+            d1_t: "10 Practical AI Master Courses (85 Lessons)",
+            d1_m: "Lifetime Access · 4-Lang PDFs / HTML / Source .zip",
+            d1_d: "Auto-unlocks VIP Cloud Classroom in 3 seconds plus 1-click downloads of ZH-TW/ZH-CN/EN/JA manuals, interactive readers & source code bundles.",
+            d2_tag: "[E-BOOK VAULT UNLOCK 02]",
+            d2_t: "Top 10 Official Bilingual Authority E-Books",
+            d2_m: "10 Books Lifetime Read · Watermarked PDF Export",
+            d2_d: "Instantly unlocks the first 10 flagship bilingual e-books (Excel Money Machine, Notion×Canva, AI Video, SEO Matrix, LINE Stickers & more).",
+            d3_tag: "[TRAFFIC ENGINE INCLUDED 03]",
+            d3_t: "1-Year Global Ad Studio License (365 Days)",
+            d3_m: "365 Days · 3x Priority · 32→100 WP Sites Rotation",
+            d3_d: "Zero-second auto-activation emailed straight to you—publish your own products, services or referral links across our global WP network 24/7.",
             faq_title: "Frequently Asked Questions",
             q1: "Do I need a strong coding background to deploy this?",
             a1: "No. The system includes step-by-step troubleshooting guides and ready-made commercial deployment templates.",
