@@ -242,135 +242,139 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
   const selectedCourse = displayCourses.find(c => c.id === selectedCourseId) || displayCourses[0];
   const selectedCourseIndex = displayCourses.findIndex(c => c.id === selectedCourse.id);
 
-  // AI頂配教材大綱導覽卡片 (AI Master Materials Showcase - 10 Modules)
+  // AI頂配教材大綱導覽卡片 (AI Master Materials Showcase - 10 Modules · 已全面擴充至 85 講)
+  const lessonCountMap: Record<number, number> = {
+    101: 9, 102: 9, 103: 9, 104: 8, 105: 9,
+    106: 9, 107: 8, 108: 8, 109: 8, 110: 8,
+  };
   const curriculumModules = [
     {
-      badge: isChinese ? '教材 01 · 旗艦架構' : 'Master 01 · Flagship Architecture',
+      badge: isChinese ? '教材 01 · 已擴充至 9 講' : 'Master 01 · Expanded to 9 Lessons',
       icon: '👑',
       title: isChinese ? '20年首席架構師 · AI-ATM 自動商業變現' : '20-Year Chief Architect · AI-ATM Commercial Monetization',
       desc: isChinese
-        ? '徹底告別「1份時間賣1次」的傳統思維！結合短影音衝刺、WP-SEO馬拉松長跑與25%人脈裂變三軌流量，在全世界開幾十台24H無人自動販賣機。'
-        : 'Break free from trading time for money. Leverage triple-track traffic (Shorts + SEO + 25% Affiliate) to build global automated money machines.',
+        ? '徹底告別「1份時間賣1次」！結合三軌流量、AGY 6 語系獨立落地頁、PayUni/PayPal 防漏單與 $0 API 控本，打造 24H 無人自動販賣機。'
+        : 'Break free from trading time for money. Triple-track traffic + AGY 6-language landing pages + $0 API cost control.',
       points: isChinese
-        ? ['✓ 三軌流量引擎協同打法', '✓ 平行時間擴展多重被動收入', '✓ 20年工程實戰系統閉環思維']
-        : ['✓ Triple-track traffic engine', '✓ Parallel multi-income expansion', '✓ 20y veteran architectural loop'],
+        ? ['✓ 三軌流量引擎與平行時間多重收入', '✓ NEW：AGY 30分鐘建 6 語系銷售頁＋金流排錯', '✓ NEW：$0 API 4組Key輪替＋營運儀表板驗收']
+        : ['✓ Triple-track traffic & parallel income', '✓ NEW: AGY 6-lang pages & payment troubleshooting', '✓ NEW: $0 API 4-key rotation & ops dashboard'],
       color: 'from-amber-500 to-yellow-600',
       border: 'hover:border-amber-400/60'
     },
     {
-      badge: isChinese ? '教材 02 · 影音產線' : 'Master 02 · Video Automation',
+      badge: isChinese ? '教材 02 · 已擴充至 9 講' : 'Master 02 · Expanded to 9 Lessons',
       icon: '🎬',
       title: isChinese ? 'SaaS-AVME 3.0 雙引擎 AI 短影音自動化' : 'SaaS-AVME 3.0 Dual-Engine AI Short Video Matrix',
       desc: isChinese
-        ? '手把手拆解 Remotion 代碼級無頭渲染＋開口即成片產線，打造日產百支跨國高品質短影音的超級印鈔機。'
-        : 'Headless Remotion rendering + instant AI voiceover to mass-produce 100+ high-converting short videos daily.',
+        ? '手把手拆解 Remotion 無頭渲染＋開口即成片產線，並全新擴充「AI 不露臉 Podcast 語音播客」一魚多吃與 RTX 3060 排錯實務！'
+        : 'Headless Remotion rendering + AI voiceover, now expanded with Faceless AI Podcast channels & GPU troubleshooting!',
       points: isChinese
-        ? ['✓ 零剪輯基礎 24H 自動出片', '✓ 多語系 AI 語音配音與字幕自動合成', '✓ 專屬 QR 導流高轉化漏斗']
-        : ['✓ Zero editing skills required', '✓ Multilingual AI dubbing & auto-subtitles', '✓ High-converting QR funnel setup'],
+        ? ['✓ 零剪輯 24H 自動出片＋前 3 秒爆款鉤子公式', '✓ NEW：AI 不露臉 Podcast × 有聲頻道一魚多吃', '✓ NEW：RTX 3060 顯存排錯＋多品牌分流代營運']
+        : ['✓ Zero-edit 24/7 videos + 3-sec viral hooks', '✓ NEW: Faceless AI Podcast & audio channels', '✓ NEW: GPU VRAM fixes & multi-client ops'],
       color: 'from-emerald-500 to-teal-600',
       border: 'hover:border-emerald-400/60'
     },
     {
-      badge: isChinese ? '教材 03 · 站群長跑' : 'Master 03 · SEO Matrix',
+      badge: isChinese ? '教材 03 · 已擴充至 9 講' : 'Master 03 · Expanded to 9 Lessons',
       icon: '🌐',
       title: isChinese ? 'WordPress 多語系自動化 SEO 站群變現術' : 'WordPress Multilingual Automated SEO Network',
       desc: isChinese
-        ? 'AI 雙大腦自動化造血，自動抓取趨勢熱門話題、去重、翻譯並自動發布至 12 個獨立站台，卡位 Google 長尾自然流量。'
-        : 'Dual-brain AI trend harvesting, deduplication, translation, and automated publishing across 12 independent WP sites.',
+        ? 'AI 雙大腦自動造血發布 12 獨立站，全新擴充「GEO AI 搜尋優化」、「去 AI 味母語質檢」與「AI 翻譯本地化高價接案 SOP」！'
+        : 'Dual-brain automated publishing across 12 WP sites, now expanded with GEO optimization & B2B localization freelancing!',
       points: isChinese
-        ? ['✓ 熱門話題自動採集與造血去重', '✓ 中/英/日多語系站群全自動發布', '✓ 建立被動搜尋流量護城河']
-        : ['✓ Automated trend scraping & deduplication', '✓ Multilingual automated publishing', '✓ Evergreen organic search moat'],
+        ? ['✓ 12 站自動造血去重＋多語系 REST API 發佈', '✓ NEW：GEO 讓 ChatGPT/Perplexity 主動推薦你', '✓ NEW：去 AI 味質檢＋多語系翻譯本地化接案']
+        : ['✓ 12-site auto-publishing & deduplication', '✓ NEW: GEO optimization for AI search engines', '✓ NEW: Native transcreation QA & B2B localization'],
       color: 'from-cyan-500 to-blue-600',
       border: 'hover:border-cyan-400/60'
     },
     {
-      badge: isChinese ? '教材 04 · 智慧客服' : 'Master 04 · AI Agent Support',
+      badge: isChinese ? '教材 04 · 已擴充至 8 講' : 'Master 04 · Expanded to 8 Lessons',
       icon: '🤖',
       title: isChinese ? '24H 零人工看守：AI Agent 智慧客服與 RAG' : '24/7 Zero-Staff AI Agent Support & RAG Engine',
       desc: isChinese
-        ? '將您的產品知識庫、常見問題、分潤規則寫入私有向量資料庫，打造跨時區、跨語系、秒級回應且主動促成轉化的 AI 員工。'
-        : 'Embed knowledge bases into private vector stores to deploy 24/7 multilingual sales and support agents that convert.',
+        ? '將產品知識庫寫入私有 RAG，全新擴充「6 語系三大異議處理話術」、「自動帶 25% 推薦碼派單」與「模型停用自動巡檢鏈」！'
+        : 'Private RAG sales bot, now expanded with 6-language objection handling, refCode checkout routing & model patrol!',
       points: isChinese
-        ? ['✓ 私有 RAG 檢索增強生成架構', '✓ 智能巡檢與最優 CP 值模型容錯', '✓ 跨時區 24H 自動促單成交']
-        : ['✓ Private RAG retrieval architecture', '✓ Model auto-patrol & fallback sequence', '✓ 24/7 automated closing & conversion'],
+        ? ['✓ 私有防幻覺知識庫＋6 語系異議處理話術', '✓ NEW：對話中精準派發結帳頁＋保留 25% 推薦碼', '✓ NEW：模型停用自動巡檢備援鏈（月費趨近 $0）']
+        : ['✓ Anti-hallucination RAG + 6-lang objection scripts', '✓ NEW: Smart checkout links with 25% refCode', '✓ NEW: Self-healing model patrol ($0-tier cost)'],
       color: 'from-purple-500 to-indigo-600',
       border: 'hover:border-purple-400/60'
     },
     {
-      badge: isChinese ? '教材 05 · 裂變金流' : 'Master 05 · Viral Affiliate',
+      badge: isChinese ? '教材 05 · 已擴充至 9 講' : 'Master 05 · Expanded to 9 Lessons',
       icon: '💰',
       title: isChinese ? '25% 聯盟裂變與全球金流自動交付系統' : '25% Viral Affiliate Engine & Global Payments',
       desc: isChinese
-        ? '10% 級差 + 10% 對等 + 5% 全球分紅裂變協議！結合信用卡、PayPal、銀聯與 USDT 雙軌收款，實現無人看守秒級分潤。'
-        : '10% Tier + 10% Matching + 5% Global Pool viral model. Integrated fiat, PayPal, UnionPay, and Web3 crypto auto-payouts.',
+        ? '10% 級差 + 10% 對等 + 5% 全球分紅協議！全新擴充「$1 破冰書裂變漏斗」、「B2B 客製結案尾款認列」與全球合規風控！'
+        : '10% Tier + 10% Matching + 5% Global Pool, now expanded with $1 tripwire funnels & B2B custom deal settlement!',
       points: isChinese
-        ? ['✓ 信用卡、PayPal、銀聯與 USDT 雙軌收單', '✓ 智能推薦鏈路與非推廣者訪客自動歸戶', '✓ 25% 聯盟分潤全自動結算合約']
-        : ['✓ Fiat, PayPal, UnionPay & Web3 crypto payments', '✓ Organic visitor top-tier auto-bind', '✓ 100% automated 25% commission payout'],
+        ? ['✓ 信用卡/PayPal/USDT 雙軌＋自然流量自動歸戶', '✓ NEW：$1 破冰書鎖客＋單書專屬 25% 推薦網', '✓ NEW：B2B 客製尾款結案分潤＋全球合規檢核']
+        : ['✓ Fiat/PayPal/USDT + organic auto-binding', '✓ NEW: $1 tripwire lock-in & per-book 25% links', '✓ NEW: B2B custom deal payouts & compliance'],
       color: 'from-amber-500 to-orange-600',
       border: 'hover:border-amber-400/60'
     },
     {
-      badge: isChinese ? '教材 06 · 電子書 SaaS' : 'Master 06 · EBook SaaS',
+      badge: isChinese ? '教材 06 · 已擴充至 9 講' : 'Master 06 · Expanded to 9 Lessons',
       icon: '📖',
       title: isChinese ? '全球電子書自動交付與 100% 倒抵 SaaS' : 'Global EBook Automated Delivery & 100% Offset SaaS',
       desc: isChinese
-        ? '為全球知識創作者打造的無人看守 SaaS！一次性加盟費 100% 倒抵平台抽成，學員付款後秒級自動發送專屬加密閱讀連結。'
-        : 'Zero-touch SaaS for digital authors: 100% setup fee offset against commissions with automated instant reader delivery.',
+        ? '一次性加盟費 100% 倒抵抽成＋秒級加密交付！全新擴充「Amazon KDP / Etsy 多平台出海」、「動態跨期促銷」與 10 大禁書避坑！'
+        : '100% offset SaaS + instant encrypted delivery, now expanded with Amazon KDP/Etsy multi-platform publishing!',
       points: isChinese
-        ? ['✓ $990 加盟 100% 倒抵零風險機制', '✓ 專屬 Cloudflare R2 加密閱讀與下載', '✓ 中/英/日多語系自選雙語生成']
-        : ['✓ 100% offset risk-free SaaS model', '✓ Dedicated R2 secure reading & download', '✓ Dual-language automatic compilation'],
+        ? ['✓ $990 100% 倒抵＋官網/雲教室雙站聯合展售', '✓ NEW：一稿多賣 Amazon KDP × Etsy × Gumroad', '✓ NEW：Ch 1~2 試閱＋動態多檔期促銷定價心理學']
+        : ['✓ 100% fee offset + Dual-Site Exhibition', '✓ NEW: Multi-platform Amazon KDP & Etsy launch', '✓ NEW: Free preview & dynamic promo scheduling'],
       color: 'from-pink-500 to-rose-600',
       border: 'hover:border-pink-400/60'
     },
     {
-      badge: isChinese ? '教材 07 · 輕量副業' : 'Master 07 · Graphic Creative',
+      badge: isChinese ? '教材 07 · 已擴充至 8 講' : 'Master 07 · Expanded to 8 Lessons',
       icon: '🎨',
       title: isChinese ? 'LINE 貼圖 AI 批量生圖與全自動裁切上架' : 'LINE Sticker AI Batch Generation & Publishing',
       desc: isChinese
-        ? '運用 AI 批量產出高辨識度原創角色，配合自動化批次裁剪、打包與格式轉換腳本，快速攻佔 LINE 貼圖文創被動收入市場。'
-        : 'Leverage generative AI to create viral IP characters with automated cropping, resizing, and one-click store packaging.',
+        ? '零繪畫基礎批量產出原創貼圖！全新擴充「九宮格角色不跑偏秘技」、「Etsy GoodNotes 數位貼紙包」與「$150~$500 客製接案」！'
+        : 'Zero-drawing sticker factory, now expanded with character-sheet consistency, Etsy GoodNotes packs & custom orders!',
       points: isChinese
-        ? ['✓ 提示詞工程打造專屬角色 IP', '✓ Python 自動裁切合規尺寸與透明底', '✓ 快速上架搶佔文創被動分潤']
-        : ['✓ IP prompt engineering blueprint', '✓ Auto-cropping & transparency processing', '✓ Instant submission to LINE store'],
+        ? ['✓ Python 10秒自動去背＋370x320 官方規格打包', '✓ NEW：九宮格角色鎖定＋Etsy 數位貼紙賣美金', '✓ NEW：寵物/店家高價客製接案＋吉祥物短影音']
+        : ['✓ 10-sec Python crop & 370x320 ZIP packer', '✓ NEW: Character sheets + Etsy GoodNotes packs', '✓ NEW: $150-$500 custom orders & mascot Reels'],
       color: 'from-green-500 to-emerald-600',
       border: 'hover:border-green-400/60'
     },
     {
-      badge: isChinese ? '教材 08 · 跨國協銷' : 'Master 08 · LiveGood Automation',
+      badge: isChinese ? '教材 08 · 已擴充至 8 講' : 'Master 08 · Expanded to 8 Lessons',
       icon: '⚡',
-      title: isChinese ? 'LiveGood 智能協辦與 AI 協播自動化' : 'LiveGood Smart Copilot & Automated Broadcasting',
+      title: isChinese ? '全球網購訂閱型變現與 AI 協播自動化' : 'Global Subscription Monetization & AI Copilot',
       desc: isChinese
-        ? '專為國際訂閱制直銷量身打造的自動化協辦系統，AI 自動協播、多語系解說並自動鎖定推薦人，打造全球化拓展利器。'
-        : 'Automated broadcasting, multilingual landing pages, and lead locking tailored for global subscription funnels.',
+        ? '國際訂閱制自動協辦與 24H 無人直播！全新擴充「15 分鐘循環高轉換協播劇本」、「30 天自動留存流」與短影音預熱雙引擎！'
+        : 'Global subscription funnels & 24/7 AI live-streams, expanded with looping sales scripts & 30-day retention flows!',
       points: isChinese
-        ? ['✓ 國際訂閱制漏斗設計與自動追蹤', '✓ 多國語言 AI 影音即時解說', '✓ 自動綁定推薦碼與無漏單分潤']
-        : ['✓ Global subscription funnel setup', '✓ Multilingual AI video presentations', '✓ Referral tracking & lead capture'],
+        ? ['✓ 跨時區無人協播＋自動綁定推薦碼防漏單', '✓ NEW：15分鐘循環互動劇本＋公屏關鍵字秒回', '✓ NEW：30天會員續訂關懷信＋短影音開播預熱']
+        : ['✓ Cross-timezone live-streams + refCode lock', '✓ NEW: 15-min looping scripts & auto-replies', '✓ NEW: 30-day retention & Shorts pre-warming'],
       color: 'from-teal-500 to-cyan-600',
       border: 'hover:border-teal-400/60'
     },
     {
-      badge: isChinese ? '教材 09 · 流量造血' : 'Master 09 · 365 Traffic Moat',
+      badge: isChinese ? '教材 09 · 已擴充至 8 講' : 'Master 09 · Expanded to 8 Lessons',
       icon: '🔍',
       title: isChinese ? '零成本獲客：AI 尋客 365 天自動拓客' : 'Zero-Cost Traffic: 365-Day AI Prospecting Moat',
       desc: isChinese
-        ? '告別昂貴付費廣告！運用自動化找題爬蟲與趨勢雷達，365 天源源不絕製造精準潛在客戶感興趣的解決方案內容。'
-        : 'Say goodbye to expensive ads! Deploy automated trend spiders to generate customer-attracting content 365 days a year.',
+        ? '告別昂貴廣告費！全新擴充「每日全球熱點雷達 6 語系發文」、「免費鉤子轉 $1 破冰漏斗」與「水庫 <=6 自動補水 50 條」！'
+        : 'Say goodbye to ad spend! Now expanded with Global Trend Radar, $1 tripwire funnels & auto-replenishing queues!',
       points: isChinese
-        ? ['✓ 趨勢話題自動監控與庫存補水', '✓ 零歷史依賴動態去重產線', '✓ $0 獲取高精準高轉化商業客戶']
-        : ['✓ Trend radar & auto-replenishment', '✓ Zero-history deduplication engine', '✓ $0 cost for high-intent B2B/B2C leads'],
+        ? ['✓ 跨平台客源採集＋零歷史去重防呆演算法', '✓ NEW：每日全球熱點雷達 × 6 語系自動吸客', '✓ NEW：免費鉤子轉 $1 破冰＋低水位自動補水']
+        : ['✓ Cross-platform prospecting & deduplication', '✓ NEW: Global Trend Radar 6-lang social posts', '✓ NEW: Lead magnet to $1 funnel & auto-refill'],
       color: 'from-sky-500 to-blue-600',
       border: 'hover:border-sky-400/60'
     },
     {
-      badge: isChinese ? '教材 10 · 數位授權' : 'Master 10 · Digital Licensing',
+      badge: isChinese ? '教材 10 · 已擴充至 8 講' : 'Master 10 · Expanded to 8 Lessons',
       icon: '💎',
-      title: isChinese ? '區塊鏈數位版權與自動化合約支付實戰' : 'Digital Copyright & Automated Smart-Contract Checkout',
+      title: isChinese ? 'Web3 NFT 數位憑證與智能合約商務賦能' : 'Web3 Digital Licensing & Smart-Contract Checkout',
       desc: isChinese
-        ? '不可篡改的數位軟體授權系統！結合智能合約實現跨國 USDT 即時結帳、自動化授權開課與數位內容防偽驗證。'
-        : 'Tamper-proof digital software licensing. Integrate smart contracts for global USDT checkout, automated access, and IP protection.',
+        ? '不可篡改的數位軟體授權系統！全新擴充「無錢包法幣刷卡整合」、「實用型商業權益設計」與「企業會員忠誠度升級提案」！'
+        : 'Tamper-proof licensing & smart contracts, expanded with walletless fiat onboarding & B2B loyalty programs!',
       points: isChinese
-        ? ['✓ 企業級智能合約支付開發', '✓ 加密錢包免註冊一鍵授權開課', '✓ 鏈上永久版權與防偽授權碼']
-        : ['✓ Enterprise smart-contract checkout', '✓ 1-click wallet course authorization', '✓ Permanent on-chain IP & license verification'],
+        ? ['✓ 鏈上智能合約支付與防偽授權開課', '✓ NEW：無錢包法幣刷卡確定性綁定落地術', '✓ NEW：實用型商業通行證＋企業會員忠誠度案']
+        : ['✓ Smart-contract checkout & license verification', '✓ NEW: Walletless fiat-to-Web3 onboarding', '✓ NEW: Utility pass design & B2B loyalty deals'],
       color: 'from-violet-500 to-purple-600',
       border: 'hover:border-violet-400/60'
     }
@@ -533,8 +537,13 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-black ${
                         isSelected ? 'bg-amber-400 text-black' : 'bg-white/10 text-gray-300'
                       }`}>
-                        {isChinese ? `🎓 頂配教材 0${idx + 1}` : `🎓 Course 0${idx + 1}`}
+                        {isChinese ? `🎓 頂配教材 ${String(idx + 1).padStart(2, '0')}` : `🎓 Course ${String(idx + 1).padStart(2, '0')}`}
                       </span>
+                      {lessonCountMap[course.id] && (
+                        <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                          {isChinese ? `✨ 已擴充至 ${lessonCountMap[course.id]} 講` : `✨ ${lessonCountMap[course.id]} Lessons`}
+                        </span>
+                      )}
                       <span className="text-xs font-bold text-emerald-300">
                         {course.discount_text || (isChinese ? '享 25% 推廣分潤' : '25% Affiliate Eligible')}
                       </span>

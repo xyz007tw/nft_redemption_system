@@ -193,6 +193,8 @@ export function buildSanitizedEBookStoreResponse(
   }
 
   const isGlobalVip = unlockedSet.has('ALL_VIP');
+  const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL || 'https://nft1314.party').replace(/\/+$/, '');
+  const toAbsUrl = (u?: string) => (u && u.startsWith('/') ? `${siteOrigin}${u}` : u);
 
   const safeBooks: EBookProject[] = (store.books || [])
     .filter((b) => {
@@ -202,7 +204,15 @@ export function buildSanitizedEBookStoreResponse(
       }
       return b.status === 'APPROVED_PUBLISHED';
     })
-    .map((book) => {
+    .map((rawBook) => {
+      const book: EBookProject = {
+        ...rawBook,
+        cover_image_url: toAbsUrl(rawBook.cover_image_url),
+        chapters: (rawBook.chapters || []).map((c) => ({
+          ...c,
+          image_url: toAbsUrl(c.image_url)
+        }))
+      };
       const isBookOwner = Boolean(
         cleanAuthor &&
           cleanAuthor !== 'demo_author' &&
