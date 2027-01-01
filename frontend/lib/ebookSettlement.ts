@@ -17,6 +17,7 @@ import { AGY_FREELANCE_CRM_EBOOK } from '@/lib/ebookCatalog/agyFreelanceCrmBook'
 import { AGY_AI_SHEETS_EBOOK } from '@/lib/ebookCatalog/agyAiSheetsBook';
 import { AGY_PROMPT_PACK_EBOOK } from '@/lib/ebookCatalog/agyPromptPackBook';
 import { AGY_CAREER_COACH_EBOOK } from '@/lib/ebookCatalog/agyCareerCoachBook';
+import { AGY_MULTI_AGENT_SKILL_EBOOK } from '@/lib/ebookCatalog/agyMultiAgentSkillBook';
 
 // 🔒 $198 頂配教材合輯上限 strictly 10 套名家電子書
 export const VIP_198_BUNDLED_BOOK_IDS = [
@@ -32,8 +33,9 @@ export const VIP_198_BUNDLED_BOOK_IDS = [
   AGY_BUFFER_EBOOK.id,
 ];
 
-// 👑 滿 10 套後進階專書：$198 不可解鎖，僅限 $600+ 方案自動解鎖
+// 👑 滿 10 套後進階專書與 $2,000 非賣品贈書：$198/$398 不可解鎖，僅限 $600+ 方案/業績/累積自購自動解鎖
 export const VIP_600_ONLY_BOOK_IDS = [
+  AGY_MULTI_AGENT_SKILL_EBOOK.id,
   AGY_HR_PAYROLL_EBOOK.id,
   AGY_FREELANCE_CRM_EBOOK.id,
   AGY_AI_SHEETS_EBOOK.id,

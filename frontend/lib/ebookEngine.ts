@@ -66,6 +66,8 @@ export interface EBookProject {
   }>;
   price_monthly_sub_usdt: number;
   free_preview_chapters?: number;// 免費試閱章節數 (預設 1，新書可設為 2)
+  gift_only_min_600?: boolean;   // 非賣品僅贈送：不開放單本購買，需推廣業績/直購/累積自購滿 $600 自動解鎖
+  reference_value_usdt?: number; // 非賣品參考價值 (如 $2000)
   chapters: EBookChapter[];
   status: 'DRAFT' | 'PENDING_REVIEW' | 'APPROVED_PUBLISHED' | 'REJECTED_BANNED';
   edit_count?: number;           // 本書累計已修改次數 (含完稿後再修改)

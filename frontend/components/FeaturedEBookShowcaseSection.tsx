@@ -926,20 +926,42 @@ export default function FeaturedEBookShowcaseSection({ initialBooks }: FeaturedE
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <PayUniButton
-                    packageId={selectedPlanMode === 'SINGLE' ? 991 : 992}
-                    priceInUSDT={selectedPlanMode === 'SINGLE' ? effectivePricing.currentPrice : currentBook.price_monthly_sub_usdt}
-                    productType="EBOOK_PURCHASE"
-                    productName={`${selectedPlanMode === 'SINGLE' ? '電子書買斷' : 'VIP電子書月閱'}：${currentLoc.title}`}
-                    bookId={currentBook.id}
-                  />
-                  <PayPalButton
-                    packageId={selectedPlanMode === 'SINGLE' ? 991 : 992}
-                    priceInUSDT={selectedPlanMode === 'SINGLE' ? effectivePricing.currentPrice : currentBook.price_monthly_sub_usdt}
-                    productType="EBOOK_PURCHASE"
-                    productName={`${selectedPlanMode === 'SINGLE' ? 'EBook Buyout' : 'VIP EBook Sub'}: ${currentLoc.title}`}
-                    bookId={currentBook.id}
-                  />
+                  {currentBook.gift_only_min_600 ? (
+                    <div className="p-3.5 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/15 border-2 border-amber-400/70 text-xs text-amber-100 space-y-2">
+                      <div className="font-black text-amber-300 text-sm">
+                        🎁 非賣品・僅贈送（參考價值 ${currentBook.reference_value_usdt || 2000} USD）
+                      </div>
+                      <p className="leading-relaxed text-amber-100/90">
+                        本書為 20 年總工程師壓箱絕學，不開放單本購買！達成以下任一條件即 0 秒自動解鎖全冊：
+                        <br />① 推廣聯盟業績達 <strong>$600</strong> 以上
+                        <br />② 直接選購 <strong>$600</strong> 尊榮通行證
+                        <br />③ 累積自購消費達 <strong>$600</strong> 以上
+                      </p>
+                      <a
+                        href="/#ai-tutor-courses"
+                        className="block w-full text-center py-2.5 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black transition-all"
+                      >
+                        👑 前往解鎖 $600 尊榮方案 / 查看累積資格 ➔
+                      </a>
+                    </div>
+                  ) : (
+                    <>
+                      <PayUniButton
+                        packageId={selectedPlanMode === 'SINGLE' ? 991 : 992}
+                        priceInUSDT={selectedPlanMode === 'SINGLE' ? effectivePricing.currentPrice : currentBook.price_monthly_sub_usdt}
+                        productType="EBOOK_PURCHASE"
+                        productName={`${selectedPlanMode === 'SINGLE' ? '電子書買斷' : 'VIP電子書月閱'}：${currentLoc.title}`}
+                        bookId={currentBook.id}
+                      />
+                      <PayPalButton
+                        packageId={selectedPlanMode === 'SINGLE' ? 991 : 992}
+                        priceInUSDT={selectedPlanMode === 'SINGLE' ? effectivePricing.currentPrice : currentBook.price_monthly_sub_usdt}
+                        productType="EBOOK_PURCHASE"
+                        productName={`${selectedPlanMode === 'SINGLE' ? 'EBook Buyout' : 'VIP EBook Sub'}: ${currentLoc.title}`}
+                        bookId={currentBook.id}
+                      />
+                    </>
+                  )}
                 </div>
 
                 <div className="pt-2 border-t border-white/10 flex flex-col gap-2">

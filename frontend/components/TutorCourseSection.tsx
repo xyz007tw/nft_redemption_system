@@ -707,13 +707,13 @@ export default function TutorCourseSection({ courses }: TutorCourseSectionProps)
                       <>
                         <span className="font-black text-amber-300 block">
                           {isChinese
-                            ? '👑 $600 終身全站尊榮通行證：全站所有課程永久免費 ＋ 滿 10 套後全部官方名家電子書（現已 13 套）自動解鎖！'
-                            : '👑 $600 All-Access Lifetime Pass: All Future Courses Free Forever + All 13+ Official Master E-Books Auto-Unlocked!'}
+                            ? '👑 $600 終身全站尊榮通行證：全站所有課程永久免費 ＋ 全部 15+ 套官方名家電子書自動解鎖！'
+                            : '👑 $600 All-Access Lifetime Pass: All Future Courses Free Forever + All 15+ Official Master E-Books Auto-Unlocked!'}
                         </span>
                         <p className="text-amber-100/90">
                           {isChinese
-                            ? '♾️ 加贈萬商廣告系統 3 年（1,095 天）＋ 直升 3% 推廣級差，更獨享「尊榮回饋加購價 +$298（比 $398 再省 $100！）」即可自動開通原價 $990 的一整套電子書 SaaS 自產書系統（享 $990 等值抵扣額）！'
-                            : '♾️ Plus 3-Year Global Ad Studio, Instant 3% Tier, and exclusive Supreme Add-On (+$298, saving an extra $100!) to unlock the full $990 E-Book SaaS Auto-Publisher with $990 fee-credit value!'}
+                            ? '🎁 好康大放送：加碼自動解鎖 20 年總工程師壓箱非賣品《掌控多工多 AI Agent 分工對話框實戰技能書 (SKILL)》（參考價值 $2,000，不對外單賣，凡推廣業績／直購／累積自購滿 $600 即免費解鎖）！另贈萬商廣告系統 3 年＋直升 3% 級差＋獨享 +$298 尊榮加購原價 $990 SaaS 自產書系統！'
+                            : '🎁 Exclusive Bonus: Auto-unlocks our $2,000-value Not-For-Sale "Multi-Agent Commander SKILL Vault" (free at $600+ affiliate sales, direct pass, or cumulative purchases)! Plus 3-Year Global Ad Studio, Instant 3% Tier, and exclusive +$298 Add-On for $990 E-Book SaaS!'}
                         </p>
                       </>
                     )}
